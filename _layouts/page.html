@@ -21,7 +21,7 @@ elsewhere). The table of contents is built from the page's h2 headings (kramdown
       <p class="page__lead">{{ page.lead }}</p>
       {%- endif %}
       {%- if page.dated %}
-      <p class="page__date">Effective date: {{ site.effective_date }}</p>
+      <p class="page__date">Effective date: {{ page.effective_date | default: site.effective_date }}</p>
       {%- endif %}
       {%- if page.hero_screen %}
       {% include store-badge.html %}
