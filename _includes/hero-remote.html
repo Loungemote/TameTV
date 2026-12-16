@@ -1,0 +1,500 @@
+{%- assign st = t.hero.stage -%}
+{%- assign tv_name = st.tv_name | default: "OLED TV" -%}
+{%- assign connected_label = st.connected | default: "Connected" -%}
+{%- assign receipt_ready = st.receipt_ready | default: "Ready over local Wi-Fi" -%}
+{%- assign touchpad_hint = st.touchpad_hint | default: "Swipe to move · Tap for OK" -%}
+{%- assign kb_placeholder = st.keyboard_placeholder | default: "Type to search on TV..." -%}
+{%- assign tabs_t = st.tabs -%}
+{%- assign ui = st.ui -%}
+{%- assign ua = ui.aria -%}
+{%- assign sleep_chip = ui.sleep_chip | default: "Sleep" -%}
+{%- assign ch_short = ui.ch_short | default: "CH" -%}
+{%- assign ok_short = ui.ok_short | default: "OK" -%}
+{%- assign local_wifi = ui.local_wifi | default: "Local Wi-Fi" -%}
+{%- assign default_search = ui.default_search | default: "Cosmos" -%}
+{%- assign kb_title = "Keyboard" -%}
+{%- if st.modes -%}
+  {%- for m in st.modes -%}
+    {%- if m.id == "keyboard" -%}
+      {%- assign kb_title = m.label -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+<div class="live-stage" data-live-stage data-mode="remote" data-power="on" data-tv-name="{{ tv_name | escape }}" data-receipt-ready="{{ receipt_ready | escape }}">
+  <div class="live-stage__canvas">
+    <div class="live-stage__bar">
+      <div class="live-stage__bar-meta" aria-hidden="true">
+        <span class="live-stage__bar-dot"></span>
+        <span>{{ tv_name }}</span>
+      </div>
+
+      <div
+        class="segmented segmented--stage"
+        role="tablist"
+        focusgroup="tablist nomemory"
+        aria-label="{{ t.nav.features | default: 'Remote modes' }}"
+      >
+        {%- if st.modes %}
+          {%- for m in st.modes %}
+          <button
+            type="button"
+            role="tab"
+            class="segmented__tab"
+            id="stage-tab-{{ m.id }}"
+            data-stage-tab="{{ m.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            {% if forloop.first %}focusgroupstart{% endif %}
+          >{{ m.label }}</button>
+          {%- endfor %}
+        {%- else %}
+          <button type="button" role="tab" class="segmented__tab" id="stage-tab-remote" data-stage-tab="remote" aria-selected="true" tabindex="0" focusgroupstart>Remote</button>
+          <button type="button" role="tab" class="segmented__tab" id="stage-tab-apps" data-stage-tab="apps" aria-selected="false" tabindex="-1">Apps</button>
+          <button type="button" role="tab" class="segmented__tab" id="stage-tab-cast" data-stage-tab="cast" aria-selected="false" tabindex="-1">Cast</button>
+          <button type="button" role="tab" class="segmented__tab" id="stage-tab-keyboard" data-stage-tab="keyboard" aria-selected="false" tabindex="-1">Keyboard</button>
+        {%- endif %}
+      </div>
+
+      <div class="live-stage__bar-hint" aria-hidden="true">{{ local_wifi }}</div>
+    </div>
+
+    <div class="live-stage__body">
+      <div class="live-stage__aura" aria-hidden="true"></div>
+      <div class="live-stage__halos" aria-hidden="true">
+        <span class="live-stage__halo live-stage__halo--1"></span>
+        <span class="live-stage__halo live-stage__halo--2"></span>
+        <span class="live-stage__halo live-stage__halo--3"></span>
+      </div>
+      <div class="live-stage__pulse" aria-hidden="true" data-signal-pulse></div>
+
+      <div class="live-stage__grid">
+      <!-- Left / Foreground: Tactile Interactive 1.6.3 iPhone -->
+      <div class="remote-phone" data-remote-phone>
+        <div class="remote-phone__bezel">
+          <div class="remote-phone__display">
+            <div class="remote-phone__status" aria-hidden="true">
+              <span class="remote-phone__time">9:41</span>
+              <span class="remote-phone__island"></span>
+              <span class="remote-phone__sys">
+                <svg width="46" height="12" viewBox="0 0 65 14" fill="currentColor" aria-hidden="true">
+                  <rect y="8" width="3" height="5" rx="1"></rect>
+                  <rect x="4.5" y="6" width="3" height="7" rx="1"></rect>
+                  <rect x="9" y="3.5" width="3" height="9.5" rx="1"></rect>
+                  <rect x="13.5" y="1" width="3" height="12" rx="1"></rect>
+                  <path d="M21 5q8-7.7 16 0l-1.7 1.8q-6.3-6-12.6 0zm3 3q5-5 10 0l-1.7 1.6q-3.3-3-6.6 0zm2.8 2.8q2.2-2.3 4.4 0L29 13z"></path>
+                  <rect x="41" y="1.5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.65"></rect>
+                  <rect x="42.6" y="3" width="18.8" height="8" rx="1.8"></rect>
+                  <rect x="64" y="5" width="1" height="4" rx="0.5"></rect>
+                </svg>
+              </span>
+            </div>
+
+            <div class="remote-phone__views">
+              <!-- VIEW 1: 1.6.3 Remote -->
+              <div
+                class="remote-view remote-view--remote"
+                role="tabpanel"
+                aria-labelledby="stage-tab-remote"
+                data-stage-panel="remote"
+                tabindex="0"
+              >
+                <div class="r-header">
+                  <div class="r-room-tile" aria-hidden="true">{% include icon.html name="sofa" %}</div>
+                  <div class="r-device">
+                    <div class="r-device__name">
+                      <span>{{ tv_name }}</span>
+                      {% include icon.html name="chev-down" class="r-device__chev" %}
+                    </div>
+                    <div class="r-status" data-status-pill>
+                      <span class="r-status__dot" aria-hidden="true"></span>
+                      <span data-status-text>{{ connected_label }}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="r-round r-power" data-act="power" aria-label="{{ ua.power | default: 'Power' | escape }}" aria-pressed="false">
+                    {% include icon.html name="power" %}
+                  </button>
+                </div>
+
+                <p class="r-receipt" aria-live="polite" data-receipt>✓ {{ receipt_ready }}</p>
+
+                <div class="r-chips">
+                  <button type="button" class="r-chip" data-act="input" data-input-label>
+                    {% include icon.html name="input" %}
+                    <span>HDMI 2</span>
+                  </button>
+                  <button type="button" class="r-chip" data-act="sleep" data-sleep-label>
+                    {% include icon.html name="moon" %}
+                    <span>{{ sleep_chip }}</span>
+                  </button>
+                  <button type="button" class="r-round r-round--sm r-hash" data-act="numpad" aria-label="{{ ua.numpad | default: 'Number keys' | escape }}">
+                    {% include icon.html name="hash" %}
+                  </button>
+                </div>
+
+                <div class="r-keyrow">
+                  <button type="button" class="r-round" data-act="back" aria-label="{{ ua.back | default: 'Back' | escape }}">{% include icon.html name="back" %}</button>
+                  <button type="button" class="r-round" data-act="home" aria-label="{{ ua.home | default: 'Home' | escape }}">{% include icon.html name="home" %}</button>
+                  <button type="button" class="r-round r-round--text" data-act="toggle-ch" aria-label="{{ ua.ch_toggle | default: 'Channel toggle' | escape }}" aria-pressed="false">{{ ch_short }}</button>
+                  <button type="button" class="r-round" data-act="open-keyboard" aria-label="{{ ua.keyboard | default: 'Keyboard' | escape }}">{% include icon.html name="keyboard" %}</button>
+                  <button type="button" class="r-round" data-act="mute" aria-label="{{ ua.mute | default: 'Mute' | escape }}" aria-pressed="false">{% include icon.html name="mute" %}</button>
+                </div>
+
+                <div class="r-center" data-center-mode="dpad">
+                  <div class="r-wheel" data-dpad>
+                    <button type="button" class="r-wheel__dir r-wheel__dir--up" data-act="up" aria-label="{{ ua.up | default: 'Up' | escape }}">{% include icon.html name="chev-up" %}</button>
+                    <button type="button" class="r-wheel__dir r-wheel__dir--right" data-act="right" aria-label="{{ ua.right | default: 'Right' | escape }}">{% include icon.html name="chev-right" %}</button>
+                    <button type="button" class="r-wheel__dir r-wheel__dir--down" data-act="down" aria-label="{{ ua.down | default: 'Down' | escape }}">{% include icon.html name="chev-down" %}</button>
+                    <button type="button" class="r-wheel__dir r-wheel__dir--left" data-act="left" aria-label="{{ ua.left | default: 'Left' | escape }}">{% include icon.html name="chev-left" %}</button>
+                    <button type="button" class="r-wheel__hub" data-act="ok" aria-label="{{ ua.ok | default: 'OK' | escape }}">{{ ok_short }}</button>
+                  </div>
+
+                  <div class="r-touchpad" data-touchpad hidden role="application" aria-label="{{ ua.touchpad | default: 'Swipe touchpad' | escape }}">
+                    <div class="r-touchpad__trail" data-touchpad-trail aria-hidden="true"></div>
+                    <div class="r-touchpad__cursor" data-touchpad-cursor aria-hidden="true"></div>
+                    <span class="r-touchpad__hint">{{ touchpad_hint }}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="r-round r-round--sm r-pad-toggle"
+                    data-act="toggle-pad"
+                    aria-label="{{ ua.toggle_touchpad | default: 'Toggle touchpad' | escape }}"
+                    aria-pressed="false"
+                  >
+                    <span class="r-pad-toggle__to-pad">{% include icon.html name="touchpad" %}</span>
+                    <span class="r-pad-toggle__to-dpad" hidden>{% include icon.html name="dpad" %}</span>
+                  </button>
+                </div>
+
+                <div class="r-transport">
+                  <div class="r-pill" data-media-pill>
+                    <button type="button" class="r-pill__btn" data-act="rewind" aria-label="{{ ua.rewind | default: 'Rewind' | escape }}">{% include icon.html name="rewind" %}</button>
+                    <button type="button" class="r-pill__btn r-pill__btn--mid" data-act="playpause" aria-label="{{ ua.play_pause | default: 'Play or Pause' | escape }}">{% include icon.html name="playpause" %}</button>
+                    <button type="button" class="r-pill__btn" data-act="forward" aria-label="{{ ua.forward | default: 'Fast forward' | escape }}">{% include icon.html name="forward" %}</button>
+                  </div>
+
+                  <div class="r-pill r-pill--ch" data-ch-pill hidden>
+                    <button type="button" class="r-pill__btn" data-act="ch-down" aria-label="{{ ua.ch_down | default: 'Channel down' | escape }}">{% include icon.html name="chev-down" %}</button>
+                    <span class="r-pill__label" aria-hidden="true">{{ ch_short }}</span>
+                    <button type="button" class="r-pill__btn" data-act="ch-up" aria-label="{{ ua.ch_up | default: 'Channel up' | escape }}">{% include icon.html name="chev-up" %}</button>
+                  </div>
+
+                  <button type="button" class="r-round r-mic" data-act="mic" aria-label="{{ ua.voice | default: 'Voice search' | escape }}">
+                    {% include icon.html name="mic" %}
+                  </button>
+
+                  <div class="r-pill">
+                    <button type="button" class="r-pill__btn" data-act="vol-down" aria-label="{{ ua.vol_down | default: 'Volume down' | escape }}">{% include icon.html name="minus" %}</button>
+                    <span class="r-pill__icon" aria-hidden="true">{% include icon.html name="speaker" %}</span>
+                    <button type="button" class="r-pill__btn" data-act="vol-up" aria-label="{{ ua.vol_up | default: 'Volume up' | escape }}">{% include icon.html name="plus" %}</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- VIEW 2: 1.6.3 Apps Launcher -->
+              <div
+                class="remote-view remote-view--apps"
+                role="tabpanel"
+                aria-labelledby="stage-tab-apps"
+                data-stage-panel="apps"
+                hidden="until-found"
+              >
+                <div class="r-subhead">
+                  <span class="r-subhead__title">{{ tabs_t.apps | default: "Apps" }}</span>
+                  <span class="r-chip r-chip--static">{% include icon.html name="tv" %}<span>{{ tv_name }}</span></span>
+                </div>
+
+                <button type="button" class="r-search-trigger" data-act="open-keyboard">
+                  {% include icon.html name="search" %}
+                  <span>{{ kb_placeholder }}</span>
+                </button>
+
+                <div class="r-appgrid" data-app-grid>
+                  <button type="button" class="r-app" data-launch-app="0" data-app-name="Streamly" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--streamly">{% include icon.html name="f-play" %}</span>
+                    <span class="r-app__name">Streamly</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="1" data-app-name="Tubeview" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--tubeview">{% include icon.html name="play" %}</span>
+                    <span class="r-app__name">Tubeview</span>
+                  </button>
+                  <button type="button" class="r-app is-active" data-launch-app="2" data-app-name="Cinemo" aria-pressed="true">
+                    <span class="r-app__tile r-app__tile--cinemo">{% include icon.html name="film" %}</span>
+                    <span class="r-app__name">Cinemo</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="3" data-app-name="Kidzone" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--kidzone">{% include icon.html name="star" %}</span>
+                    <span class="r-app__name">Kidzone</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="4" data-app-name="Newsnow" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--newsnow">{% include icon.html name="globe" %}</span>
+                    <span class="r-app__name">Newsnow</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="5" data-app-name="Soundwave" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--soundwave">{% include icon.html name="waves" %}</span>
+                    <span class="r-app__name">Soundwave</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="6" data-app-name="Fitloop" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--fitloop">{% include icon.html name="bolt" %}</span>
+                    <span class="r-app__name">Fitloop</span>
+                  </button>
+                  <button type="button" class="r-app" data-launch-app="7" data-app-name="Gamebox" aria-pressed="false">
+                    <span class="r-app__tile r-app__tile--gamebox">{% include icon.html name="dpad" %}</span>
+                    <span class="r-app__name">Gamebox</span>
+                  </button>
+                </div>
+
+                <p class="r-receipt r-receipt--sub" aria-live="polite" data-apps-receipt>✓ Cinemo</p>
+              </div>
+
+              <!-- VIEW 3: 1.6.3 Local Wi-Fi Cast -->
+              <div
+                class="remote-view remote-view--cast"
+                role="tabpanel"
+                aria-labelledby="stage-tab-cast"
+                data-stage-panel="cast"
+                hidden="until-found"
+              >
+                <div class="r-subhead">
+                  <span class="r-subhead__title">{{ tabs_t.cast | default: "Cast" }}</span>
+                  <span class="r-chip r-chip--static">{% include icon.html name="wifi" %}<span>DLNA</span></span>
+                </div>
+
+                <div class="r-cast-preview" data-cast-preview>
+                  <img
+                    class="r-cast-preview__img"
+                    src="{{ '/assets/img/v163/tv-alpine.webp' | relative_url }}"
+                    alt=""
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    data-cast-preview-img
+                  >
+                  <span class="r-cast-badge">{% include icon.html name="cast" %}<span>{{ tv_name }}</span></span>
+                </div>
+
+                <div class="r-cast-meta">
+                  <span class="r-cast-meta__count" data-cast-count>2 / 3</span>
+                  <span class="r-cast-meta__sub">{{ local_wifi }}</span>
+                </div>
+
+                <div class="r-cast-thumbs" data-cast-thumbs>
+                  <button type="button" class="r-thumb" data-cast-idx="0" data-cast-src="{{ '/assets/img/v163/tv-road.webp' | relative_url }}" aria-label="{{ ua.photo_road | default: 'Sunset road photo' | escape }}" aria-pressed="false">
+                    <img src="{{ '/assets/img/v163/tv-road.webp' | relative_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="r-thumb is-active" data-cast-idx="1" data-cast-src="{{ '/assets/img/v163/tv-alpine.webp' | relative_url }}" aria-label="{{ ua.photo_alpine | default: 'Alpine lake photo' | escape }}" aria-pressed="true">
+                    <img src="{{ '/assets/img/v163/tv-alpine.webp' | relative_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="r-thumb" data-cast-idx="2" data-cast-src="{{ '/assets/img/v163/tv-cosmos.webp' | relative_url }}" aria-label="{{ ua.photo_cosmos | default: 'Cosmos photo' | escape }}" aria-pressed="false">
+                    <img src="{{ '/assets/img/v163/tv-cosmos.webp' | relative_url }}" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                  </button>
+                </div>
+
+                <div class="r-cast-controls">
+                  <button type="button" class="r-round r-round--sm" data-cast-step="-1" aria-label="{{ ua.prev_photo | default: 'Previous photo' | escape }}">{% include icon.html name="prev" %}</button>
+                  <button type="button" class="r-round r-cast-play" data-cast-toggle aria-label="{{ ua.slideshow_toggle | default: 'Play or pause slideshow' | escape }}" aria-pressed="false">{% include icon.html name="playpause" %}</button>
+                  <button type="button" class="r-round r-round--sm" data-cast-step="1" aria-label="{{ ua.next_photo | default: 'Next photo' | escape }}">{% include icon.html name="next" %}</button>
+                </div>
+              </div>
+
+              <!-- VIEW 4: 1.6.3 Phone Keyboard Sheet -->
+              <div
+                class="remote-view remote-view--keyboard"
+                role="tabpanel"
+                aria-labelledby="stage-tab-keyboard"
+                data-stage-panel="keyboard"
+                hidden="until-found"
+              >
+                <div class="r-subhead">
+                  <span class="r-subhead__title">{{ kb_title }}</span>
+                  <div class="r-status">
+                    <span class="r-status__dot" aria-hidden="true"></span>
+                    <span>{{ tv_name }}</span>
+                  </div>
+                </div>
+
+                <div class="r-kb-modes" role="group" aria-label="{{ ua.input_type | default: 'Input type' | escape }}">
+                  <button type="button" class="r-kb-mode is-active" data-kb-type="text" aria-pressed="true">{{ ui.kb_text | default: "Text" }}</button>
+                  <button type="button" class="r-kb-mode" data-kb-type="password" aria-pressed="false">{{ ui.kb_pass | default: "Pass" }}</button>
+                  <button type="button" class="r-kb-mode" data-kb-type="clear">{{ ui.kb_clear | default: "Clear" }}</button>
+                </div>
+
+                <label class="r-kb-field">
+                  <span class="visually-hidden">{{ kb_placeholder }}</span>
+                  <input
+                    type="text"
+                    class="r-kb-input"
+                    value="{{ default_search | escape }}"
+                    placeholder="{{ kb_placeholder | escape }}"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="28"
+                    data-kb-input
+                  >
+                </label>
+
+                <div class="r-kb-chips">
+                  {%- if st.keyboard_chips %}
+                    {%- for chip in st.keyboard_chips %}
+                    <button type="button" class="r-chip r-chip--sm" data-kb-chip="{{ chip | escape }}">{{ chip }}</button>
+                    {%- endfor %}
+                  {%- else %}
+                    <button type="button" class="r-chip r-chip--sm" data-kb-chip="Sci-Fi">Sci-Fi</button>
+                    <button type="button" class="r-chip r-chip--sm" data-kb-chip="Live Sports">Live Sports</button>
+                    <button type="button" class="r-chip r-chip--sm" data-kb-chip="Cooking">Cooking</button>
+                  {%- endif %}
+                </div>
+
+                <div class="r-kb-keys" aria-hidden="true">
+                  <div class="r-kb-row"><span>Q</span><span>W</span><span>E</span><span>R</span><span>T</span><span>Y</span><span>U</span><span>I</span><span>O</span><span>P</span></div>
+                  <div class="r-kb-row"><span>A</span><span>S</span><span>D</span><span>F</span><span>G</span><span>H</span><span>J</span><span>K</span><span>L</span></div>
+                  <div class="r-kb-row"><span>Z</span><span>X</span><span>C</span><span>V</span><span>B</span><span>N</span><span>M</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating 5-Tab Liquid Glass Bottom Bar (1.6.3) -->
+            <div class="r-tabbar" role="toolbar" aria-label="{{ ua.app_tabs | default: 'TameTV app tabs' | escape }}">
+              <button type="button" class="r-tab is-active" data-phone-tab="remote" aria-pressed="true">
+                {% include icon.html name="remote" %}
+                <span>{{ tabs_t.remote | default: "Remote" }}</span>
+              </button>
+              <button type="button" class="r-tab" data-phone-tab="apps" aria-pressed="false">
+                {% include icon.html name="grid" %}
+                <span>{{ tabs_t.apps | default: "Apps" }}</span>
+              </button>
+              <button type="button" class="r-tab" data-phone-tab="cast" aria-pressed="false">
+                {% include icon.html name="cast" %}
+                <span>{{ tabs_t.cast | default: "Cast" }}</span>
+              </button>
+              <button type="button" class="r-tab" data-phone-tab="keyboard" aria-pressed="false">
+                {% include icon.html name="gear" %}
+                <span>{{ tabs_t.tools | default: "Tools" }}</span>
+              </button>
+              <button type="button" class="r-tab" data-phone-tab="settings" aria-pressed="false">
+                {% include icon.html name="more" %}
+                <span>{{ tabs_t.more | default: tabs_t.settings | default: "More" }}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right / Backdrop: Live 4K OLED TV -->
+      <div class="oled-tv" data-oled-tv data-power="on">
+        <div class="oled-tv__frame">
+          <div class="oled-tv__screen">
+            <!-- Art Layers (smooth crossfade) -->
+            <img
+              class="oled-tv__art oled-tv__art--road is-visible"
+              src="{{ '/assets/img/v163/tv-road.webp' | relative_url }}"
+              alt=""
+              width="1280"
+              height="720"
+              fetchpriority="high"
+              decoding="async"
+              data-tv-art="road"
+            >
+            <img
+              class="oled-tv__art oled-tv__art--cosmos"
+              src="{{ '/assets/img/v163/tv-cosmos.webp' | relative_url }}"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              data-tv-art="cosmos"
+            >
+            <img
+              class="oled-tv__art oled-tv__art--alpine"
+              src="{{ '/assets/img/v163/tv-alpine.webp' | relative_url }}"
+              alt=""
+              width="1280"
+              height="720"
+              loading="lazy"
+              decoding="async"
+              data-tv-art="alpine"
+            >
+
+            <!-- Top-right transient OSD pill (HDMI / CH / Sleep / Voice) -->
+            <div class="tv-osd tv-osd--top" data-tv-osd-top aria-hidden="true"></div>
+
+            <!-- Live Volume / Mute HUD -->
+            <div class="tv-vol" data-tv-vol aria-hidden="true">
+              <span class="tv-vol__icon" data-tv-vol-icon>{% include icon.html name="speaker" %}</span>
+              <span class="tv-vol__track"><span class="tv-vol__fill" data-tv-vol-fill style="transform: scaleX(0.48);"></span></span>
+              <span class="tv-vol__num" data-tv-vol-num>48</span>
+            </div>
+
+            <!-- Active App / Mode Header Banner (Apps & Remote OK launch) -->
+            <div class="tv-banner" data-tv-banner>
+              <span class="tv-banner__tile r-app__tile--cinemo" data-tv-banner-tile>{% include icon.html name="film" %}</span>
+              <span class="tv-banner__name" data-tv-banner-name>Cinemo</span>
+            </div>
+
+            <!-- Live TV Search Overlay (Keyboard Mode) -->
+            <div class="tv-search" data-tv-search aria-hidden="true">
+              {% include icon.html name="search" %}
+              <span class="tv-search__text" data-tv-search-text>{{ default_search }}</span>
+              <span class="tv-search__caret" aria-hidden="true"></span>
+            </div>
+
+            <!-- Cast Status Overlay (Cast Mode) -->
+            <div class="tv-cast-hud" data-tv-cast-hud aria-hidden="true">
+              {% include icon.html name="cast" %}
+              <span data-tv-cast-label>{{ tv_name }} · 2 / 3</span>
+            </div>
+
+            <!-- Playback Scrubber Bar (Remote Mode) -->
+            <div class="tv-scrubber" data-tv-scrubber>
+              <span class="tv-scrubber__state" data-tv-playstate>{% include icon.html name="play" %}</span>
+              <span class="tv-scrubber__track"><span class="tv-scrubber__fill" data-tv-progress style="transform: scaleX(0.36);"></span></span>
+              <span class="tv-scrubber__time" data-tv-time>14:20</span>
+            </div>
+
+            <!-- Focusable 4-Card TV App / Media Rail (Remote & Apps Mode) -->
+            <div class="tv-rail" data-tv-rail>
+              <div class="tv-card tv-card--streamly" data-tv-card="0">
+                {% include icon.html name="f-play" %}
+                <span>Streamly</span>
+              </div>
+              <div class="tv-card tv-card--tubeview" data-tv-card="1">
+                {% include icon.html name="play" %}
+                <span>Tubeview</span>
+              </div>
+              <div class="tv-card tv-card--cinemo is-focused" data-tv-card="2">
+                {% include icon.html name="film" %}
+                <span>Cinemo</span>
+              </div>
+              <div class="tv-card tv-card--kidzone" data-tv-card="3">
+                {% include icon.html name="star" %}
+                <span>Kidzone</span>
+              </div>
+            </div>
+
+            <!-- Power Standby Veil -->
+            <div class="oled-tv__standby" aria-hidden="true">
+              <span class="oled-tv__led"></span>
+            </div>
+          </div>
+        </div>
+        <div class="oled-tv__feet" aria-hidden="true">
+          <span class="oled-tv__foot oled-tv__foot--l"></span>
+          <span class="oled-tv__foot oled-tv__foot--r"></span>
+        </div>
+      </div>
+
+      {%- if st.hint %}
+      <p class="live-stage__hint">{{ st.hint }}</p>
+      {%- endif %}
+    </div>
+    </div>
+  </div>
+
+  {%- if ui %}
+  <script type="application/json" data-stage-i18n>{{ ui | jsonify | replace: "</", "<\/" }}</script>
+  {%- endif %}
+</div>

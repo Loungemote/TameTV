@@ -1,10 +1,20 @@
+{%- assign html_lang = page.lang | default: site.lang -%}
+{%- if page.i18n -%}
+  {%- for lang_item in site.data.languages -%}
+    {%- if lang_item.i18n == page.i18n -%}
+      {%- assign html_lang = lang_item.hreflang -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang }}">
+<html lang="{{ html_lang }}">
 <head>
 {% include head.html %}
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
-<a class="skip-link" href="#main">{{ site.data.home[page.i18n].skip | default: "Skip to content" }}</a>
+<a class="skip-link" href="#main">{{ site.data.home[page.i18n].skip_to_content | default: "Skip to content" }}</a>
+<div class="header-sentinel" aria-hidden="true" data-header-sentinel></div>
 {% include header.html %}
 <main id="main">
 {{ content }}

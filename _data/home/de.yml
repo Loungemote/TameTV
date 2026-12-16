@@ -1,193 +1,275 @@
-# Texte der Startseite (Deutsch) für TameTV 1.5.0. Die Schlüssel sind genau die von en.yml. Release-Stand, Funktionen je
-# Plattform und Datenschutz-Fakten mit den anderen Sprachen und den 1.5.0-Storetexten abgleichen (im App-Repo
-# docs/app-store/metadata.json und android/docs/play-store). Markennamen in lateinischer Schrift, wie in der App.
-title: "TameTV: Kostenlose TV-Fernbedienung für Samsung, LG, Sony & Fire TV"
-description: Kostenlose WLAN-Fernbedienung für Android, iPhone und iPad. Steuert Samsung, LG, Sony, Fire TV, Google TV, Apple TV, Panasonic und mehr. Ohne Werbung, ohne Konto.
-skip: Zum Inhalt springen
+# Home page copy (German) aligned with TameTV 1.6.3.
+title: "TameTV: Universelle WLAN-TV-Fernbedienung für iOS & Android"
+description: "WLAN-Fernbedienung, TV-Apps mit einem Tipp, lokales Streamen und Großelternmodus für 13 Smart-TV-Plattformen. Ohne Werbung oder Konto."
+skip_to_content: "Zum Inhalt springen"
+
 nav:
-  tune: Optimierung
-  family: Familie
-  features: Funktionen
-  tvs: Fernseher
-  pro: Gratis & Pro
-  faq: FAQ
-  support: Hilfe
-  get: App laden
-  menu: Menü
+  features: "Funktionen"
+  tvs: "Fernseher"
+  pricing: "Preise"
+  support: "Hilfe"
+  download: "Laden"
+  language: "Sprache"
+  menu: "Menü"
+  primary_label: "Hauptnavigation"
+
 hero:
-  title: "Dein Handy ist <em>die Fernbedienung</em>."
-  lead: Eine kostenlose WLAN-Fernbedienung für Samsung, LG, Roku, Fire&nbsp;TV, Google&nbsp;TV, Apple&nbsp;TV, Panasonic und mehr.
-  works_with: Funktioniert mit
-  trust: ["Grundtasten gratis", "Keine Werbung", "Kein Konto"]
-  alt: "Die TameTV-Fernbedienung: ein Steuerkreuz mit OK-Taste sowie Tasten für Lautstärke, Sender und Wiedergabe."
-# Die spielbare Fernbedienung oben. Fernseher heißen nach ihrer Art, nicht nach dem Zimmer (meist gibt es nur einen),
-# und nicht nach dem Modell einer echten Marke.
-demo:
-  label: Fernbedienung ausprobieren
-  tv_label: Ein Fernseher, der auf die Fernbedienung reagiert
-  tv: OLED-TV
-  status: Verbunden
-  model: 4K
-  heard: Beim TV angekommen
-  volume: Lautstärke {n}
-  muted: Stumm
-  asleep: Standby
-  press: OK drücken
-  listening: Hört zu …
-  said: Kochsendungen
-  said_note: „Kochsendungen“
-  typed: Dokus
-  typed_note: Auf dem Handy getippt
-  search: Suchen
-  touch_hint: Wischen zum Bewegen · Tippen für OK
-  more: Sleep-Timer, Fernbedienung finden, Szenen und mehr
-  keys:
-    power: Ein/Aus
-    back: Zurück
-    home: Home
-    channel: Nächster Sender
-    mute: Stumm
-    up: Hoch
-    down: Runter
-    left: Links
-    right: Rechts
-    ok: OK
-    voldown: Leiser
-    volup: Lauter
-    rewind: Zurückspulen
-    playpause: Wiedergabe oder Pause
-    forward: Vorspulen
-    mic: Sprachsuche
-    dpad: Steuerkreuz
-    touchpad: Touchpad
-    keyboard: Tastatur
-    apps: Apps
-    more: Mehr
-connect:
-  title: Öffnen. Läuft.
-  lead: TameTV findet deinen Fernseher im WLAN von selbst. Einmal zulassen, und die Tasten, die du jeden Abend drückst, sind kostenlos.
-  searching: Suche in diesem WLAN
-  awake: An
-  others: ["4K-TV", "HD-TV"]
-  steps:
-    - { title: "Findet deinen Fernseher", text: "Selbes WLAN, mehr nicht. Kein Infrarot-Adapter, kein Hub, keine Anmeldung." }
-    - { title: "Einmal zulassen", text: "Wähle am Fernseher „Zulassen“ oder scanne den angezeigten Code mit der Kamera." }
-    - { title: "Alle Grundtasten gratis", text: "Steuerkreuz, Lautstärke, Ein/Aus und Wiedergabe, ohne Testphase. Viele Fernseher melden deinem Handy, dass sie dich gehört haben." }
-  note: Nicht gefunden? Wähle deine Marke, und TameTV zeigt dir, welche Einstellung du einschalten musst.
-tune:
-  title: Hol dir deinen Fernseher <em>zurück</em>.
-  lead: Smart-TVs teilen, was du schaust, und füllen den Startbildschirm mit Werbung. Die Optimierung führt dich Schritt für Schritt durch die Menüs deines Fernsehers, um das abzuschalten. Kostenlos für Samsung, LG, Roku, Google TV und mehr.
-  checks: ["Sehdaten nicht mehr teilen", "Werbe-Tracking einschränken", "Bewegungsglättung ausschalten", "Netzwerk-Debugging ist aus"]
-  alt: "Optimierung: sieben von zehn Punkten erledigt, mit Prüfungen für Datenschutz, Bild und Ton und den nächsten Schritten."
-  items:
-    - { icon: "camera", title: "Kamera-Assistent", text: "Richte dein Handy auf das Menü des Fernsehers. Er zeigt dir, welche Taste als Nächstes kommt." }
-    - { icon: "eyeoff", title: "Diesen Fernseher aufräumen", text: "Schalte auf Google TV und Android TV die Werbe- und Tracking-Apps aus, die du nicht nutzt. Nichts wird gelöscht." }
-    - { icon: "shield", title: "Sehen, was dein Router blockiert", text: "Prüfe, welche Tracking-Adressen deines Fernsehers dein Heimnetz schon blockiert, und wie du den Rest blockierst." }
-    - { icon: "bell", title: "Ein Hinweis, wenn es zählt", text: "Nach einer ADB-Bereinigung prüfen, ob Streamen noch geht. Und ein Hinweis, wenn Netzwerk-Debugging an bleibt." }
-family:
-  title: Einfach für alle zu Hause.
-  lead: Für alle, die nur fernsehen wollen, und für alle, die dich anrufen, wenn es nicht klappt.
-  cards:
-    - { kind: "help", title: "Familie helfen per FaceTime", text: "Während eines Anrufs drückst du vom Handy aus Tasten am Fernseher deiner Angehörigen. Wer Hilfe bekommt, zahlt nichts.", note: "iPhone und iPad" }
-    - { kind: "simple", title: "Großelternmodus", text: "Große Tasten mit ihrem Namen darauf, und sonst nichts auf dem Bildschirm, in dem man sich verirrt.", key: "Lauter" }
-    - { kind: "kids", title: "TV-Zeit für Kinder", text: "Eine Schlafenszeit vor Schultagen, eine fürs Wochenende. Der Fernseher geht pünktlich aus.", time: "20:30", note: "Auf dem iPhone mit einer Automation in Kurzbefehle" }
-features:
-  title: Mehr als eine Fernbedienung.
-  lead: TameTV Pro kann, was eine Plastikfernbedienung nie konnte.
-  watch:
-    title: Ein Tipp zum Fernsehen
-    text: TameTV schaltet den Fernseher ein, wählt den richtigen Eingang und weckt dein Apple TV oder Roku. Die Lautstärke bleibt beim Fernseher.
-    button: Ansehen
-    steps: ["Fernseher an", "HDMI 2", "Apple TV wach"]
-  cells:
-    - { screen: "talk", title: "Sprechen per Tippen", text: "Sag eine App, eine Serie oder zwei Dinge auf einmal.", alt: "Sprechen per Tippen: Die Wörter erscheinen, während sie erkannt werden." }
-    - { screen: "keyboard", title: "Die Tastatur öffnet sich selbst", text: "Fragt der Fernseher nach Text, tippst du ihn auf dem Handy, mit automatischem Ausfüllen.", alt: "Die Handytastatur, von selbst geöffnet, als die Suche des Fernsehers nach Text gefragt hat." }
-    - { screen: "lock-screen", title: "Fernbedienung auf dem Sperrbildschirm", text: "Pausieren und leiser stellen, ohne zu entsperren. Unter Android in den Schnelleinstellungen.", alt: "Eine Mini-Fernbedienung auf dem iPhone-Sperrbildschirm mit Stumm, Lautstärke und Wiedergabe." }
-    - { screen: "quiet-ads", title: "Leise Werbung", text: "Laute Werbung stellt den Fernseher leiser, die Sendung wieder lauter. Es hört nur auf die Lautstärke.", alt: "Leise Werbung: ein Lautstärkeverlauf und die Werbung, die zwei Stufen leiser wurde." }
-    - { art: "scenes", title: "Filmabend", text: "Fernseher, Box und auf dem iPhone das Licht, mit einem Tipp.", pills: ["Filmabend", "Schlafenszeit", "Alle Fernseher aus"] }
-    - { art: "link", title: "Ab auf den Fernseher", text: "Teile ein YouTube-Video vom Handy. Es läuft in der App des Fernsehers." }
-    - { art: "devices", title: "Einmal koppeln", text: "Koppel auf dem iPhone, und iPad und Mac haben den Fernseher per iCloud auch." }
-pro:
-  title: Gratis, wo es zählt.
-  lead: Die Tasten, die du jeden Abend drückst, sind kostenlos. TameTV Pro bringt den Rest.
-  free_title: Gratis
-  free:
-    - Steuerkreuz, OK, Zurück und Home
-    - Lautstärke, Stumm und Sender
-    - Ein/Aus und Wiedergabetasten
-    - Ein einfaches Layout mit großen Tasten
-    - Jeder Fernseher im Haus, einen Tipp entfernt
-    - Anleitungen für Optimierung und Kamera-Assistent
-    - Hilfe bekommen per FaceTime
-  pro_title: TameTV Pro
-  pro_intro: Alles oben, dazu
-  pro:
-    - Apps mit einem Tippen
-    - Wisch-Touchpad
-    - Fotos, Videos und Links streamen
-    - Zifferntasten, Eingänge und Menüs
-    - Am Handy hören, bei Roku
-    - Siri und Kurzbefehle
-    - Fernbedienung finden und Sleep-Timer
-    - Erinnerungen vor Spiel oder Sendung
-  note: Familie helfen, die Fernbedienung auf dem Sperrbildschirm, Siri und Kurzbefehle gibt es auf iPhone und iPad. Pro gibt es als Wochenabo mit 3 Tagen gratis für berechtigte Neukunden, als Jahresabo oder als einmaligen Kauf auf Lebenszeit. Die Preise siehst du vor dem Bezahlen.
-privacy:
-  title: "Kein Konto. <em>Keine Werbung.</em>"
-  lead: Eine Fernbedienung muss nicht wissen, wer du bist.
-  link: Datenschutzerklärung lesen (Englisch)
-  items:
-    - { icon: "wifi", title: "Tasten bleiben in deinem WLAN", text: "Sie gehen direkt vom Handy zum Fernseher, außer während du der Familie per FaceTime hilfst." }
-    - { icon: "mic", title: "Kamera und Mikrofon arbeiten auf dem Handy", text: "Kamera-Assistent und Leise Werbung laufen auf dem Handy und speichern weder Bilder noch Ton. Die Sprachsuche nutzt die Spracherkennung deines Handys." }
-    - { icon: "lock", title: "Die Kopplung bleibt bei dir", text: "Kopplungsschlüssel liegen im iOS-Schlüsselbund oder im Android Keystore. Sie werden nie an uns gesendet." }
-  note: Auf iPhone und iPad sind Nutzungsstatistiken und Absturzberichte standardmäßig an; du schaltest sie unter Einstellungen > Datenschutz > Nutzungsdaten teilen aus. Unter Android werden sie nur gesendet, wenn du diese Einstellung einschaltest. Google Cast und unter Android die Texterkennung von Google senden eigene Diagnosedaten an Google.
+  h1_line1: "Dein Handy als"
+  h1_line2: "TV-Fernbedienung."
+  sub: "13 TV-Plattformen per WLAN: Apps, Streamen & Tastatur. Ohne Werbung, ohne Konto."
+  cta_label: "TameTV laden"
+  platform_note: "iOS 17+ · Android 8.0+ · Kostenlos starten"
+  stage:
+    modes:
+      - id: "remote"
+        label: "Steuern"
+      - id: "apps"
+        label: "Apps"
+      - id: "cast"
+        label: "Streamen"
+      - id: "keyboard"
+        label: "Tastatur"
+    hint: "Tippe Tasten an oder wechsle den Modus"
+    tv_name: "OLED TV"
+    connected: "Verbunden"
+    receipt_ready: "Bereit im Heim-WLAN"
+    touchpad_hint: "Wischen zum Bewegen · Tippen für OK"
+    keyboard_placeholder: "Am TV suchen..."
+    keyboard_chips:
+      - "Sci-Fi"
+      - "Live-Sport"
+      - "Kochen"
+    tabs:
+      remote: "Steuern"
+      apps: "Apps"
+      cast: "Cast"
+      tools: "Tools"
+      more: "Mehr"
+    ui:
+      sleep_chip: "Timer"
+      ch_short: "CH"
+      ok_short: "OK"
+      local_wifi: "Heim-WLAN"
+      kb_text: "Text"
+      kb_pass: "Pass"
+      kb_clear: "Leeren"
+      default_search: "Kosmos"
+      standby: "Standby"
+      awake_fmt: "{tv} aktiv"
+      standby_fmt: "{tv} im Standby"
+      sleep_off: "Sleep-Timer aus"
+      sleep_set_fmt: "Sleep-Timer {time}"
+      sleep_osd_off: "Timer aus"
+      sleep_osd_fmt: "Timer {time}"
+      channel_fmt: "Sender {ch}"
+      ch_osd_fmt: "CH {ch}"
+      ch_rocker: "Senderwippe"
+      media_controls: "Mediensteuerung"
+      muted: "Stumm"
+      volume_fmt: "Lautstärke {vol}"
+      opened_fmt: "{app} geöffnet"
+      back: "Zurück"
+      home: "Home"
+      playing: "Wiedergabe"
+      paused: "Pausiert"
+      rewind: "10 s zurück"
+      forward: "10 s vor"
+      voice_sample: "Sprache: Sci-Fi-Filme"
+      touchpad: "Wisch-Touchpad"
+      dpad: "Steuerkreuz"
+      slideshow_paused: "Diashow pausiert"
+      slideshow_playing: "Diashow läuft"
+      aria:
+        power: "Ein/Aus"
+        numpad: "Zifferntasten"
+        back: "Zurück"
+        home: "Home"
+        ch_toggle: "Senderwippe umschalten"
+        keyboard: "Tastatur"
+        mute: "Stummschalten"
+        up: "Hoch"
+        right: "Rechts"
+        down: "Runter"
+        left: "Links"
+        ok: "OK"
+        touchpad: "Wisch-Touchpad"
+        toggle_touchpad: "Touchpad umschalten"
+        rewind: "Zurückspulen"
+        play_pause: "Wiedergabe oder Pause"
+        forward: "Vorspulen"
+        ch_down: "Vorheriger Sender"
+        ch_up: "Nächster Sender"
+        voice: "Sprachsuche"
+        vol_down: "Leiser"
+        vol_up: "Lauter"
+        photo_road: "Foto: Sonnenuntergang an der Straße"
+        photo_alpine: "Foto: Bergsee"
+        photo_cosmos: "Foto: Sternenhimmel"
+        prev_photo: "Vorheriges Foto"
+        slideshow_toggle: "Diashow starten oder pausieren"
+        next_photo: "Nächstes Foto"
+        input_type: "Eingabeart"
+        app_tabs: "TameTV App-Tabs"
+
+chapters:
+  apps:
+    line1: "TV-Apps mit"
+    line2: "einem Tipp öffnen."
+    lead: "Starte installierte TV-Apps oder suche Sendungen direkt vom Handy, statt dich durch träge TV-Menüs zu klicken."
+    image: "/assets/img/v163/apps-screen.webp"
+    tv_image: "/assets/img/v163/tv-cosmos.webp"
+    alt: "TameTV 1.6.3 Apps-Ansicht mit Suchleiste und direkt startbaren TV-App-Symbolen."
+  cast:
+    line1: "Fotos und Videos"
+    line2: "auf dem Fernseher."
+    lead: "Sende Fotos, Diashows, Videos, Dateien und Links direkt über dein Heim-WLAN, ganz ohne Cloud-Upload."
+    image: "/assets/img/v163/cast-screen.webp"
+    tv_image: "/assets/img/v163/tv-alpine.webp"
+    alt: "TameTV 1.6.3 Streamen-Ansicht mit Karten für Fotos, Videos, Dateien und Links im lokalen WLAN."
+  everyday:
+    h2_line1: "Schneller als"
+    h2_line2: "Plastiktasten."
+    lead: "Durchdachte Alltagswerkzeuge für entspanntes Fernsehen."
+    items:
+      - id: "keyboard"
+        tab: "Handytastatur"
+        title: "Tippen mit dem Handy."
+        body: "Nutze deine Handytastatur, AutoFill, Einfügen und lokale Sprachsuche direkt für den Fernseher."
+        image: "/assets/img/v163/type-visual.webp"
+        alt: "TameTV-Tastatur beim direkten Eingeben einer Suchanfrage in einen OLED-Fernseher."
+      - id: "swipe"
+        tab: "Wisch-Touchpad"
+        title: "Wischen statt tippen."
+        body: "Steuere per Geste über das Touchpad, tippe für OK oder wische und halte zum schnellen Scrollen."
+        image: "/assets/img/v163/swipe-visual.webp"
+        alt: "TameTV 1.6.3 Wisch-Touchpad mit leuchtender Gestenspur."
+      - id: "lock"
+        tab: "Sperrbildschirm"
+        title: "Pause direkt am Sperrbildschirm."
+        body: "Pausiere, schalte stumm oder regle die Lautstärke über iOS-Sperrbildschirm, Dynamic Island und Kontrollzentrum."
+        image: "/assets/img/v163/lock-visual.webp"
+        alt: "TameTV-Mini-Fernbedienung auf dem iPhone-Sperrbildschirm mit Stumm-, Lautstärke- und Wiedergabetasten."
+      - id: "box"
+        tab: "TV + Box"
+        title: "Eine Fernbedienung für TV und Box."
+        body: "Steuere TV-Lautstärke, Eingänge und Apple TV, Roku, Fire TV oder Google TV in einer Ansicht."
+        image: "/assets/img/v163/box-visual.webp"
+        alt: "TameTV steuert ein Apple TV 4K auf einem OLED-Fernseher mit Status Bereit zum Ansehen."
+  grandparent:
+    line1: "Große Tasten."
+    line2: "Einfache Bedienung."
+    lead: "Wechsle zu einer kontrastreichen hellen Ansicht mit extra großen Tasten für Ein/Aus, Lautstärke, Sender und zwei Lieblings-Apps."
+    footnote: "Halte die Schloss-Taste 3 Sekunden lang gedrückt, um zu entsperren. Hilf der Familie aus der Ferne per FaceTime auf iPhone und iPad."
+    image: "/assets/img/v163/grandparent-screen.webp"
+    alt: "TameTV 1.6.3 Großelternmodus mit großen Tasten für Ein/Aus, Leiser, Lauter, Sender und zwei Lieblings-Apps."
+
 tvs:
-  title: Funktioniert mit deinem Fernseher.
-  lead: TameTV spricht die Netzwerksprache jedes Fernsehers, du musst also nichts anschließen.
-  footnote: Roku TV-, Google TV- und Fire TV-Modelle von TCL, Insignia, Toshiba, Sharp und anderen funktionieren auch. Streamen geht nicht auf Fire TV; Apple TV empfängt Fotos und Videos per AirPlay. Samsung-Fernseher von 2014 und 2015 und Fernseher, die nur Infrarot verstehen, werden nicht unterstützt.
-  # In the order of _data/platforms.yml.
-  items:
-    - { name: "Roku", detail: "Roku TVs und Roku-Player" }
-    - { name: "Samsung", detail: "Smart-TVs ab 2016 und von 2010 bis 2013" }
-    - { name: "LG", detail: "Smart TVs mit webOS" }
-    - { name: "Android TV und Google TV", detail: "Fernseher und Streaming-Geräte, auch Philips-TVs mit Google TV" }
-    - { name: "Amazon Fire TV", detail: "Fire-TV-Streaming-Geräte und Fernseher" }
-    - { name: "Vizio", detail: "SmartCast-Fernseher" }
-    - { name: "Sony", detail: "Bravia-Fernseher" }
-    - { name: "Panasonic", detail: "VIERA-Fernseher ab 2011" }
-    - { name: "Xiaomi", detail: "Fernseher mit PatchWall" }
-    - { name: "Hisense", detail: "Fernseher mit VIDAA" }
-    - { name: "Philips", detail: "Fernseher mit Titan OS oder Saphi" }
-    - { name: "Apple TV", detail: "Apple TV HD und Apple TV 4K" }
+  h2: "Funktioniert mit 13 Smart-TV-Plattformen."
+  lead: "Kommuniziert direkt über dein Heim-WLAN ohne Infrarot-Sender oder Herstellerkonto. Wähle eine Marke für Einrichtungshinweise."
+  subbrands_note: "Funktioniert auch mit Modellen von TCL, Sharp, Insignia, onn, Philco und AOC mit Roku TV, Google TV oder Fire TV sowie mit Geräten von Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken und Medion auf Vestel-Basis. Reine Infrarot-Fernseher und Samsung-Modelle von 2014 bis 2015 werden nicht unterstützt."
+  platforms:
+    roku-remote:
+      name: "Roku"
+      detail: "Roku TVs und Roku Streaming-Player"
+    samsung-tv-remote:
+      name: "Samsung"
+      detail: "Tizen-TVs (ab 2016) und Smart-TVs von 2010–2013"
+    lg-tv-remote:
+      name: "LG"
+      detail: "Smart-TVs mit webOS"
+    android-tv-remote:
+      name: "Android TV und Google TV"
+      detail: "Fernseher und Streaming-Sticks (TCL, Sony, Philips, Chromecast u. v. m.)"
+    fire-tv-remote:
+      name: "Amazon Fire TV"
+      detail: "Fire TV Streaming-Geräte und Fernseher"
+    vizio-tv-remote:
+      name: "Vizio"
+      detail: "SmartCast-Fernseher"
+    sony-tv-remote:
+      name: "Sony"
+      detail: "Bravia-Fernseher"
+    panasonic-tv-remote:
+      name: "Panasonic"
+      detail: "VIERA-Fernseher (ab 2011)"
+    xiaomi-tv-remote:
+      name: "Xiaomi"
+      detail: "Fernseher mit PatchWall"
+    hisense-tv-remote:
+      name: "Hisense"
+      detail: "Fernseher mit VIDAA"
+    philips-tv-remote:
+      name: "Philips"
+      detail: "Fernseher mit Titan OS oder Saphi"
+    vestel-tv-remote:
+      name: "Vestel"
+      detail: "Smart-TVs von Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken und Medion"
+    apple-tv-remote:
+      name: "Apple TV"
+      detail: "Apple TV HD und Apple TV 4K"
+
+pricing:
+  h2: "Kostenlos starten. Klare Pro-Optionen."
+  lead: "Ohne Werbung in der App und ohne Konto. Ein Upgrade brauchst du nur für unbegrenzte Tasten und Pro-Funktionen."
+  free:
+    title: "Kostenlos"
+    summary: "Kein Konto, keine Werbung, kein Zeitlimit"
+    items:
+      - "10 kostenlose Basis-Tastendrücke pro Tag (Steuerkreuz, OK, Zurück, Home, Lautstärke, Stumm, Sender, Ein/Aus, Wiedergabe und Eingang)"
+      - "Automatische WLAN-Erkennung, TV-Kopplung, Wechsel zwischen Fernsehern und voller Demo-TV"
+      - "Einfaches Großtasten-Layout, Wake-on-LAN, nächtliche Lautstärkegrenze und TV-Erkennung per Foto"
+      - "Datenschutz-Optimierung, Diesen Fernseher aufräumen und Datenschutz im Heimnetz"
+      - "Empfang von FaceTime-Hilfe durch die Familie auf iPhone und iPad"
+  pro:
+    title: "TameTV Pro"
+    summary: "Wöchentlich, jährlich oder einmaliger Lifetime-Kauf"
+    items:
+      - "Unbegrenzte Tastendrücke für jeden gespeicherten Fernseher"
+      - "Handytastatur mit AutoFill, Sprachsuche, TV-Apps mit einem Tipp und Wisch-Touchpad"
+      - "Lokales WLAN-Streamen für Fotos, Diashows, Videos, Dateien und Links"
+      - "Großelternmodus, Gemeinsam schauen (TV + Box), TV-Zeit für Kinder, Sleep-Timer und Szenen"
+      - "iOS-Sperrbildschirm, Dynamic Island, Kontrollzentrum, Siri, Kurzbefehle, iCloud-Sync und Apple Familienfreigabe (bis zu 6 Personen)"
+  note: "Lokale Preise und eventuelle Angebote werden vor dem Kauf im App Store oder bei Google Play angezeigt. Käufe sind nicht zwischen iOS und Android übertragbar."
+  privacy:
+    title: "Lokale WLAN-Steuerung, ohne Konto"
+    body: "Steuerbefehle bleiben direkt in deinem Heim-WLAN, und Kopplungsdaten liegen im iOS-Schlüsselbund oder Android Keystore. Optionale Firebase- und Sentry-Diagnosen lassen sich unter Einstellungen > Datenschutz > Nutzungsdaten teilen abschalten (unter Android standardmäßig aus, unter iOS an). Die App-Store-Version enthält Kaufverwaltung und eine über Apples Tracking-Abfrage (ATT) gesteuerte Zuordnung; Google Cast erhebt eigene Diagnosedaten."
+    link_label: "Vollständige Datenschutzerklärung lesen"
+
 faq:
-  title: Häufige Fragen
-  more: Noch Fragen? Schreib uns an
+  h2: "Häufige Fragen"
   items:
-    - q: "Ist TameTV kostenlos?"
-      a: "Ja. Die Fernbedienung mit allen Grundtasten ist kostenlos, ohne Werbung und ohne Testzeitraum. Steuerkreuz, OK, Zurück, Home, Lautstärke, Stumm, Sender, Ein/Aus und Wiedergabetasten, das einfache Layout, die Optimierung und der geführte Modus des Kamera-Assistenten kosten nichts. TameTV Pro bringt Sprachsuche, Handytastatur, Apps, Touchpad, Streamen, Leise Werbung und mehr. Zur Wahl stehen ein Wochenabo mit 3 Tagen Probezeit für berechtigte Neukunden, ein Jahresabo oder ein einmaliger Kauf auf Lebenszeit. Preise und Angebote werden vor der Zahlung angezeigt."
-    - q: "Welche Fernseher werden unterstützt?"
-      a: "Samsung-Smart-TVs von 2010 bis 2013 und ab 2016, LG-Fernseher mit webOS, Sony Bravia, Panasonic VIERA ab 2011, Xiaomi-Fernseher mit PatchWall, Hisense-Fernseher mit VIDAA, Philips-Fernseher mit Titan OS oder Saphi, Android-TV- und Google-TV-Geräte, Roku, Amazon Fire TV, Vizio SmartCast sowie Apple TV HD und Apple TV 4K. Roku TV-, Google TV- und Fire TV-Modelle anderer Marken wie TCL, Insignia, Toshiba und Sharp funktionieren auch. Samsung-Fernseher von 2014 und 2015 und Fernseher, die nur Infrarot verstehen, werden nicht unterstützt."
-    - q: "Die App findet meinen Fernseher nicht. Was tun?"
-      a: "Lass den Fernseher eingeschaltet und verbinde ihn mit demselben WLAN wie dein Handy; Gastnetzwerke können die Suche blockieren. Erlaube unter Android „Geräte in der Nähe“, wenn die App fragt. Aktiviere unter iOS TameTV in Einstellungen > Datenschutz & Sicherheit > Lokales Netzwerk. Erscheint der Fernseher immer noch nicht, wähle in der App seine Marke, um die passende Einstellung zu sehen, oder füge ihn per IP-Adresse hinzu."
-    - q: "Kann ich den Fernseher mit dem Handy einschalten?"
-      a: "Bei vielen Fernsehern ja. Schalte vorher am Fernseher das Einschalten über das Netzwerk ein, zum Beispiel Power On with Mobile bei Samsung, Turn on via Wi-Fi bei LG, Fast TV start bei Roku TV oder Powered On by Apps bei Panasonic. Samsung-Fernseher von 2010 bis 2013 lassen sich nicht über das Netzwerk einschalten. Die Namen können je nach Modell und Sprache abweichen."
-    - q: "Was ändert die Optimierung an meinem Fernseher?"
-      a: "Von selbst nichts. Die Optimierung zeigt dir den Menüpfad für jede Einstellung, etwa die, mit der dein Fernseher teilt, was du siehst, und sagt dir, was du verlierst, wenn du sie ausschaltest. Du änderst sie mit der Fernbedienung, und der Kamera-Assistent kann dir die nächste Taste zeigen. Im automatischen Modus von Pro drückt TameTV die Tasten und fragt vor der letzten Änderung nach."
-    - q: "Welche Daten erhebt TameTV?"
-      a: "Kein Konto und keine Werbung. Befehle gehen direkt vom Handy zum Fernseher, Kopplungsdaten bleiben auf deinem Gerät. Unter iOS sind Firebase-Nutzungsstatistiken und Absturzberichte standardmäßig an und lassen sich unter Einstellungen > Datenschutz > Nutzungsdaten teilen ausschalten; unter Android werden sie nur gesendet, wenn du diese Einstellung einschaltest. Google Cast erhebt eigene Diagnosedaten. Details stehen in der Datenschutzerklärung."
-cta:
-  title: Leg die Fernbedienung weg.
-  meta: Android 8.0+ · iOS 17+ · iPadOS 17+
-  scan_android: Android · Zum Laden scannen
-  scan_ios: iPhone und iPad · Zum Laden scannen
+    - q: "Was ist in TameTV kostenlos und was erfordert TameTV Pro?"
+      a: "TV-Einrichtung, Demo-TV, einfaches Layout, Wake-on-LAN, nächtliche Lautstärkegrenze, TV-Erkennung per Foto, Datenschutz-Optimierung, Diesen Fernseher aufräumen, Datenschutz im Heimnetz, Empfang von FaceTime-Hilfe sowie 10 Basis-Tastendrücke pro Tag sind dauerhaft kostenlos und werbefrei. TameTV Pro schaltet unbegrenzte Tastendrücke sowie Handytastatur, Sprachsuche, Apps, Touchpad, lokales Streamen, Großelternmodus, Gemeinsam schauen (TV + Box) und iOS-Sperrbildschirm-Steuerung per Wochen-, Jahres- oder einmaligem Lifetime-Kauf frei (mit Apple Familienfreigabe unter iOS)."
+    - q: "Welche Fernseher und Streaming-Boxen werden unterstützt?"
+      a: "TameTV unterstützt 13 Plattformen: Roku, Samsung (Tizen ab 2016 sowie 2010–2013), LG webOS, Android TV und Google TV, Amazon Fire TV, Vizio SmartCast, Sony Bravia, Panasonic VIERA (ab 2011), Xiaomi PatchWall, Hisense VIDAA, Philips (Titan OS und Saphi), Vestel (Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken, Medion) sowie Apple TV (HD und 4K). Auch Roku-TV-, Google-TV- und Fire-TV-Geräte von TCL, Sharp, Insignia, onn, Philco und AOC funktionieren. Reine Infrarot-Fernseher und Samsung-TVs von 2014 bis 2015 werden nicht unterstützt."
+    - q: "Warum findet TameTV meinen Fernseher nicht?"
+      a: "Der Fernseher muss eingeschaltet und mit demselben WLAN wie dein Handy verbunden sein (kein Gastnetzwerk). Erlaube unter iOS Lokales Netzwerk und unter Android Geräte in der Nähe. Stelle bei Roku die Steuerung durch mobile Apps auf Standard (Default) oder Offen (Permissive) und aktiviere bei Vestel-Geräten Virtual Remote oder SmartCenter. Alternativ kannst du jeden Fernseher per IP-Adresse hinzufügen."
+    - q: "Kann TameTV meinen Fernseher per WLAN einschalten?"
+      a: "Ja, bei Fernsehern mit Netzwerk-Weckfunktion. Aktiviere am TV Power On with Mobile (Samsung), Turn on via Wi-Fi oder Mobile TV On (LG), Fast TV start (Roku TV) oder Powered On by Apps (Panasonic). Samsung-Fernseher von 2010 bis 2013 lassen sich nicht über WLAN einschalten."
+    - q: "Kann ich Fotos und Videos auf Fire TV oder Apple TV streamen?"
+      a: "TameTV sendet lokale Fotos, Diashows, Videos, Dateien und Links über das Heim-WLAN an Chromecast, Google Cast, Roku, LG und DLNA-Empfänger. Streamen auf Fire TV wird nicht unterstützt; auf Apple TV überträgst du Medien stattdessen über Apple AirPlay."
+  support_prompt: "Brauchst du Hilfe bei deinem Fernseher?"
+  support_link: "Hilfeseite öffnen"
+  email_link_prefix: "oder schreib an"
+
+download:
+  h2: "TameTV herunterladen"
+  sub: "Für iPhone, iPad (iOS 17+) und Android (8.0+)."
+  qr_title: "Zum Laden scannen"
+  qr_note: "Für iOS & Android"
+  qr_ios: "iPhone und iPad · Zum Laden scannen"
+  qr_android: "Android · Zum Laden scannen"
+
 badge:
-  stores_label: App-Downloads
-  play_label: TameTV für Android auf Google Play laden
-  app_store_label: TameTV für iPhone und iPad im App Store laden
-  ios_soon: Version für iPhone und iPad folgt bald
+  stores_label: "App-Downloads"
+  play_label: "TameTV für Android auf Google Play laden"
+  app_store_label: "TameTV für iPhone und iPad im App Store laden"
+  ios_soon: "Version für iPhone und iPad folgt bald"
+
 footer:
-  tagline: Eine kostenlose WLAN-Fernbedienung für Android, iPhone und iPad.
-  product: Produkt
-  help: Hilfe
-  legal: Rechtliches
-  language: Sprache
-  all_tvs: Alle Fernseher
+  tagline: "Universelle WLAN-TV-Fernbedienung und lokales Streamen für iPhone, iPad und Android."
+  nav_label: "Fußzeilennavigation"
+  support: "Hilfe"
+  privacy: "Datenschutz"
+  terms: "Nutzungsbedingungen"
+  contact: "Kontakt"

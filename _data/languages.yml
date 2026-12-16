@@ -1,18 +1,81 @@
-# Translated home pages. Each has its text in _data/home/<i18n>.yml and a page in <url>index.html.
-# The English home page is the default (x-default). Add a row here and the hreflang links, the header's language menu
-# (`short` is its label there) and the footer follow.
+# Official TameTV website and App Store languages (matching ios/project.yml CFBundleLocalizations).
+# Each entry maps to _data/home/<i18n>.yml and a page at <url>index.html.
+# `en` (/) is the default (x-default). Add a row here and hreflang links, the header language menu
+# (`short` is its compact trigger label), the footer switcher, store badges, and tests follow.
+- i18n: en
+  hreflang: en
+  og_locale: en_US
+  label: English
+  short: EN
+  url: /
+  badge_lang: en
 - i18n: zh
   hreflang: zh-Hans
+  og_locale: zh_CN
   label: 简体中文
   short: 中文
   url: /zh/
+  badge_lang: zh
+- i18n: zh-hant
+  hreflang: zh-Hant
+  og_locale: zh_TW
+  label: 繁體中文
+  short: 繁中
+  url: /zh-hant/
+  badge_lang: en
 - i18n: ja
   hreflang: ja
+  og_locale: ja_JP
   label: 日本語
   short: 日本語
   url: /ja/
+  badge_lang: ja
+- i18n: ko
+  hreflang: ko
+  og_locale: ko_KR
+  label: 한국어
+  short: 한국어
+  url: /ko/
+  badge_lang: en
 - i18n: de
   hreflang: de
+  og_locale: de_DE
   label: Deutsch
   short: DE
   url: /de/
+  badge_lang: de
+- i18n: fr
+  hreflang: fr
+  og_locale: fr_FR
+  label: Français
+  short: FR
+  url: /fr/
+  badge_lang: en
+- i18n: es
+  hreflang: es
+  og_locale: es_ES
+  label: Español
+  short: ES
+  url: /es/
+  badge_lang: en
+- i18n: pt-br
+  hreflang: pt-BR
+  og_locale: pt_BR
+  label: Português (Brasil)
+  short: PT
+  url: /pt-br/
+  badge_lang: en
+- i18n: ru
+  hreflang: ru
+  og_locale: ru_RU
+  label: Русский
+  short: RU
+  url: /ru/
+  badge_lang: en
+- i18n: id
+  hreflang: id
+  og_locale: id_ID
+  label: Bahasa Indonesia
+  short: ID
+  url: /id/
+  badge_lang: en

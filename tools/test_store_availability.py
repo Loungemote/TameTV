@@ -15,7 +15,23 @@ from check_site import Page
 ROOT = Path(__file__).resolve().parents[1]
 PLAY = "https://play.google.com/store/apps/details?id=com.pesafy.loungemote"
 APPLE = "https://apps.apple.com/app/id1234567890"
-HOMES = ["index.html", "zh/index.html", "ja/index.html", "de/index.html"]
+
+
+def discover_homes():
+    """Read all localized homepage output paths from _data/languages.yml."""
+    homes = []
+    for line in (ROOT / "_data/languages.yml").read_text(encoding="utf-8").splitlines():
+        stripped = line.strip()
+        if stripped.startswith("url:"):
+            url = stripped.split(":", 1)[1].split("#")[0].strip().strip("\"'")
+            rel = url.lstrip("/")
+            homes.append(f"{rel}index.html" if rel else "index.html")
+    if "index.html" not in homes:
+        homes.insert(0, "index.html")
+    return homes
+
+
+HOMES = discover_homes()
 
 
 class Downloads(HTMLParser):
@@ -47,9 +63,9 @@ class Downloads(HTMLParser):
 class StoreAvailabilityTests(unittest.TestCase):
     def test_store_states_do_not_cross_platforms(self):
         qrs = json.loads((ROOT / "_data/store_qr.json").read_text())
-        live_apple = qrs["app_store"]["url"]
+        download_qr = qrs["download"]
         for play_url, apple_url in [(PLAY, ""), (PLAY, APPLE), ("", APPLE), ("", ""),
-                                    (PLAY + "&hl=de", ""), (PLAY, live_apple), ("", live_apple)]:
+                                    (PLAY + "&hl=de", "")]:
             android, ios = bool(play_url), bool(apple_url)
             with self.subTest(play=play_url, apple=apple_url), tempfile.TemporaryDirectory() as directory:
                 directory = Path(directory)
@@ -66,7 +82,7 @@ class StoreAvailabilityTests(unittest.TestCase):
                 ], cwd=ROOT, capture_output=True, text=True)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-                routes = HOMES + ["support/index.html"] + [
+                routes = HOMES + ["download/index.html", "support/index.html"] + [
                     f"{path.stem}/index.html" for path in (ROOT / "_remotes").glob("*.md")
                 ]
                 expected = ({play_url} if android else set()) | ({apple_url} if ios else set())
@@ -79,13 +95,15 @@ class StoreAvailabilityTests(unittest.TestCase):
                         self.assertEqual(bool(downloads.placeholders), not ios)
                         self.assertTrue(all(downloads.placeholders))
 
+                download_html = (built / "download/index.html").read_text()
+                self.assertIn(f"var playUrl = {json.dumps(play_url)};", download_html)
+                self.assertIn(f"var appStoreUrl = {json.dumps(apple_url)};", download_html)
+
                 for route in HOMES:
                     page = Page()
                     page.feed((built / route).read_text())
-                    for store, url in [("google_play", play_url), ("app_store", apple_url)]:
-                        qr = qrs[store]
-                        qr_images = [img for img in page.imgs if img["src"].endswith(qr["image"])]
-                        self.assertEqual(len(qr_images), 1 if url == qr["url"] else 0, store)
+                    qr_images = [img for img in page.imgs if img["src"].endswith(download_qr["image"])]
+                    self.assertEqual(len(qr_images), 1 if (android or ios) else 0, route)
                     graph = json.loads(page.jsonld[0])["@graph"]
                     apps = {node["@id"].split("#")[-1]: node for node in graph
                             if node["@type"] == "MobileApplication"}
@@ -102,6 +120,51 @@ class StoreAvailabilityTests(unittest.TestCase):
                     if android:
                         self.assertNotIn("Siri", " ".join(apps["android-app"]["featureList"]))
                     self.assertEqual(bool(page.meta.get("apple-itunes-app")), ios)
+
+    def test_stale_download_qr_is_hidden_when_site_url_changes(self):
+        qrs = json.loads((ROOT / "_data/store_qr.json").read_text())
+        download_qr = qrs["download"]
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            config = directory / "domain.yml"
+            config.write_text(json.dumps({
+                "url": "https://tametv.example.com",
+                "baseurl": "",
+            }))
+            built = directory / "site"
+            result = subprocess.run([
+                "bundle", "exec", "jekyll", "build", "--config",
+                f"{ROOT / '_config.yml'},{config}", "--destination", str(built),
+            ], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            for route in HOMES:
+                page = Page()
+                page.feed((built / route).read_text())
+                qr_images = [img for img in page.imgs if img["src"].endswith(download_qr["image"])]
+                self.assertEqual(len(qr_images), 0, route)
+
+    def test_download_qr_renders_in_local_jekyll_serve_preview(self):
+        qrs = json.loads((ROOT / "_data/store_qr.json").read_text())
+        download_qr = qrs["download"]
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            config = directory / "local.yml"
+            config.write_text(json.dumps({
+                "url": "http://localhost:4000",
+            }))
+            built = directory / "site"
+            result = subprocess.run([
+                "bundle", "exec", "jekyll", "build", "--config",
+                f"{ROOT / '_config.yml'},{config}", "--destination", str(built),
+            ], cwd=ROOT, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            for route in HOMES:
+                page = Page()
+                page.feed((built / route).read_text())
+                qr_images = [img for img in page.imgs if img["src"].endswith(download_qr["image"])]
+                self.assertEqual(len(qr_images), 1, route)
 
 
 if __name__ == "__main__":

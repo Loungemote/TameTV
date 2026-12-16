@@ -1,12 +1,12 @@
 # Supported platforms, shown on the home page and the support page. Brand names are plain text only (no logos).
-# Keep this list in step with the app's About screen and support.md. `page` is the platform's page in _remotes/.
+# Keep this list in step with the app's Supported TVs screen (13 TV platforms) and support.md. `page` is the platform's page in _remotes/.
 - name: Roku
   page: /roku-remote/
   detail: Roku TVs and Roku streaming players
   pairing: Connects directly
 - name: Samsung
   page: /samsung-tv-remote/
-  detail: Smart TVs from 2016 on, and from 2010 to 2013
+  detail: Tizen TVs (2016+) and 2010–2013 smart TVs
   pairing: Select Allow on the TV
 - name: LG
   page: /lg-tv-remote/
@@ -14,7 +14,7 @@
   pairing: Select Allow on the TV
 - name: Android TV and Google TV
   page: /android-tv-remote/
-  detail: TVs and streaming devices, including Philips sets with Google TV
+  detail: TVs and streaming sticks (TCL, Sony, Philips, Chromecast, and more)
   pairing: Code on the TV
 - name: Amazon Fire TV
   page: /fire-tv-remote/
@@ -30,7 +30,7 @@
   pairing: Code on the TV
 - name: Panasonic
   page: /panasonic-tv-remote/
-  detail: VIERA TVs from 2011 on
+  detail: VIERA TVs (2011+)
   pairing: Code on newer TVs
 - name: Xiaomi
   page: /xiaomi-tv-remote/
@@ -44,6 +44,10 @@
   page: /philips-tv-remote/
   detail: TVs with Titan OS or Saphi
   pairing: Code on Titan OS
+- name: Vestel
+  page: /vestel-tv-remote/
+  detail: Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken, and Medion smart TVs
+  pairing: Connects directly
 - name: Apple TV
   page: /apple-tv-remote/
   detail: Apple TV HD and Apple TV 4K

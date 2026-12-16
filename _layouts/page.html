@@ -1,49 +1,44 @@
 ---
 layout: default
 ---
-{%- comment -%} Text pages. The head starts with a link back (to the TV list on a platform page, to the home page
-elsewhere). The table of contents is built from the page's h2 headings (kramdown gives each an id). {%- endcomment -%}
 <article class="page">
-  {%- comment -%}
-    `hero_screen` (the platform pages) adds the app, the download badge and the trust line to the head. A page can set its
-    own `trust` line and `hero_alt`, the screen's description; both default to the home page's.
-  {%- endcomment %}
-  <header class="page__head{% if page.hero_screen %} page__head--hero{% endif %}">
+  <header class="page__head{% if page.hero_screen %} page__head--split{% endif %}">
     <div class="container">
-      {%- if page.hero_screen %}<div class="page__hero-copy">{% endif %}
-      {%- if page.collection == "remotes" %}
-      <a class="page__crumb" href="{{ '/' | relative_url }}#tvs">{% include icon.html name="arrow" %}{{ site.data.home.en.footer.all_tvs }}</a>
-      {%- else %}
-      <a class="page__crumb" href="{{ '/' | relative_url }}">{% include icon.html name="arrow" %}{{ site.title }}</a>
-      {%- endif %}
-      <h1>{{ page.title }}</h1>
-      {%- if page.lead %}
-      <p class="page__lead">{{ page.lead }}</p>
-      {%- endif %}
-      {%- if page.dated %}
-      <p class="page__date">Effective date: {{ page.effective_date | default: site.effective_date }}</p>
-      {%- endif %}
-      {%- if page.hero_screen %}
-      {% include store-badge.html %}
-      <ul class="hero__trust">
-        {%- assign trust = page.trust | default: site.data.home.en.hero.trust %}
-        {%- for item in trust %}
-        <li>{% include icon.html name="check" %}{{ item }}</li>
-        {%- endfor %}
-      </ul>
+      <div class="page__head-copy">
+        {%- if page.collection == "remotes" %}
+        <a class="page__crumb" href="{{ '/' | relative_url }}#tvs">{% include icon.html name="arrow" class="page__crumb-icon" %}<span>All supported TVs</span></a>
+        {%- else %}
+        <a class="page__crumb" href="{{ '/' | relative_url }}">{% include icon.html name="arrow" class="page__crumb-icon" %}<span>{{ site.title }}</span></a>
+        {%- endif %}
+        <h1>{{ page.title }}</h1>
+        {%- if page.lead %}
+        <p class="page__lead">{{ page.lead }}</p>
+        {%- endif %}
+        {%- if page.dated %}
+        <p class="page__date">Effective date: {{ page.effective_date | default: site.effective_date }}</p>
+        {%- endif %}
+        {%- if page.hero_screen %}
+        <div class="page__badges">
+          {% include store-badge.html %}
+        </div>
+        {%- endif %}
       </div>
-      <div class="page__hero-art">
-        {%- assign hero_alt = page.hero_alt | default: site.data.home.en.hero.alt %}
-        {% include phone.html screen=page.hero_screen alt=hero_alt priority=true %}
+
+      {%- if page.hero_screen %}
+      <div class="page__head-art">
+        {%- assign hero_alt = page.hero_alt | default: "The TameTV remote screen." %}
+        {% include phone.html screen=page.hero_screen alt=hero_alt priority=true class="device-frame--subpage" %}
       </div>
       {%- endif %}
     </div>
   </header>
+
   <div class="container page__body">
+    {%- assign parts = content | split: '<h2 id="' -%}
+    {%- if parts.size > 1 %}
     <nav class="toc" aria-label="On this page">
-      <h2>On this page</h2>
+      <p class="toc__title">On this page</p>
       <ol>
-        {%- assign parts = content | split: '<h2 id="' -%}
         {%- for part in parts offset: 1 -%}
         {%- assign heading = part | split: '</h2>' | first -%}
         {%- assign id = heading | split: '">' | first -%}
@@ -52,6 +47,7 @@ elsewhere). The table of contents is built from the page's h2 headings (kramdown
         {%- endfor %}
       </ol>
     </nav>
+    {%- endif %}
     <div class="prose">
       {{ content }}
     </div>

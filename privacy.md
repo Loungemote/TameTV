@@ -1,25 +1,27 @@
 ---
 layout: page
 title: Privacy Policy
+seo_title: "Privacy Policy: Local Wi-Fi TV Remote App · TameTV"
 permalink: /privacy/
 dated: true
-effective_date: "November 19, 2026"
-lead: TameTV is a TV remote for iPhone, iPad and Android. This policy explains the data used by each version.
-description: How TameTV uses TV data, show search, iCloud Keychain, casting, purchases, and optional usage and troubleshooting reports.
+last_modified_at: 2026-12-16
+lead: TameTV is a Wi-Fi TV remote for iPhone, iPad, and Android. This policy explains what data each version uses and the controls you have.
+description: How TameTV handles local TV control, camera and microphone features, show search, iCloud Keychain, casting, purchases, diagnostics, and attribution.
 ---
 
 ## Summary
 
 <div class="summary" markdown="1">
 
-- TameTV has no app accounts or advertising.
-- Remote commands go directly from your phone to the selected TV on your local network. We do not relay them through our servers. When family helps you over FaceTime (iPhone and iPad, from version 1.5.0), their key presses reach your phone through Apple's SharePlay.
-- From version 1.5.0, TameTV can use the camera to read your TV's screen and the microphone to hear you. TameTV does not save the images or the sound, and does not send them to us. Voice search and voice typing use your phone's own speech recognition.
-- In Apps, TameTV sends show search terms to Wikidata to find films and series.
-- On iPhone and iPad, **Share Usage Data** controls Firebase usage and crash reports and, from version 1.5.1, Sentry troubleshooting logs. It is on by default and you can turn it off in the app. On Android, Firebase reporting starts only if you turn on Share Usage Data, which is off by default.
-- When iCloud sync is on for TameTV Pro, Apple's iCloud Keychain syncs saved TVs and pairing data across your devices.
-- Google Cast, and on Android Google's text recognition, have their own diagnostic collection. Share Usage Data does not control that SDK data.
-- Apple processes iOS purchases. Google Play processes Android purchases.
+- TameTV has no app accounts and shows no in-app advertising.
+- Remote commands go directly from your phone to the selected TV on your local network. We do not relay them through our servers. When family helps you over FaceTime on iPhone or iPad, their key presses reach your phone through Apple's SharePlay.
+- TameTV can use the camera to read your TV's screen and the microphone for voice features or Quiet Ads. TameTV does not save camera images or audio, and does not send them to us.
+- In Apps, show search queries go to Wikidata. In Reminders, show schedule lookups go to TVmaze.
+- **Share Usage Data** controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. On iPhone and iPad it is on by default and can be turned off in the app; on Android it is off by default and starts only if you turn it on.
+- App Store builds include a purchase management SDK (BearKit) to load plans and verify purchases, plus Adjust and Facebook SDK for install and purchase attribution. Advertising identifier (IDFA) collection is gated by Apple's App Tracking Transparency (ATT) prompt; if you decline, TameTV keeps working normally without IDFA.
+- When iCloud sync is enabled for TameTV Pro on Apple devices, Apple's iCloud Keychain syncs saved TVs and pairing records across your devices.
+- Google Cast, and on Android Google's ML Kit text recognition, collect their own SDK diagnostics that Share Usage Data does not control.
+- Apple processes iOS payments. Google Play processes Android payments.
 
 </div>
 
@@ -27,185 +29,183 @@ This policy covers TameTV on iOS and Android. The Android package is `com.pesafy
 
 ## Camera and microphone {#camera-and-microphone}
 
-From version 1.5.0, TameTV can use your phone's camera and microphone, on Android, iPhone and iPad. It asks for each permission the first time a feature needs it. If you say no, the rest of the app keeps working.
+TameTV can use your phone's camera and microphone on Android, iPhone, and iPad. It asks for each permission the first time a feature needs it. If you decline, the rest of the app keeps working.
 
 ### Camera
 
-The camera reads your TV's screen:
+The camera reads your TV's screen or label:
 
-- to read the pairing code that the TV shows, so you don't have to type it,
-- in Camera Assist, to find its way through the TV's settings menus and show you the next key, or press it for you.
+- to scan a pairing code shown on the TV so you do not have to type it,
+- in Camera Assist, to read TV settings menus and guide or press the next key,
+- in TV Photo ID, to identify a TV brand or model from a photo of its label.
 
-The text is recognized on your phone: by Apple's Vision framework on iPhone and iPad, and by Google's ML Kit text recognition, part of Google Play services, on Android. TameTV does not save the camera's picture or the text it reads, and does not send them to us or to anyone else. ML Kit does not send images or recognized text to Google, but it sends Google its own performance and usage metrics, with your device model and Android version. Share Usage Data does not control it. See [Google's ML Kit terms](https://developers.google.com/ml-kit/terms).
+Text recognition runs on your device: Apple's Vision framework on iPhone and iPad, and Google's ML Kit text recognition (part of Google Play services) on Android. TameTV does not save camera images or recognized text and does not send them to us. ML Kit does not send images or recognized text to Google, but it sends Google its own performance and usage metrics (including device model and Android version). Share Usage Data does not control ML Kit diagnostics. See [Google's ML Kit terms](https://developers.google.com/ml-kit/terms).
 
 ### Microphone
 
-- **Camera Assist.** While TameTV presses your TV's keys for you, it listens for you to say "Stop". The words are recognized on your phone. If your phone can't recognize speech on the device, TameTV doesn't listen.
-- **Quiet Ads** (TameTV Pro). While Quiet Ads is on, TameTV listens to how loud the TV is, on your phone, and turns the TV down during loud ads. It measures loudness only and does not recognize words.
-- **Voice search** (TameTV Pro). Your phone's speech recognition turns what you say into text, and TameTV types the text into the TV's search.
-- **Voice typing.** On the keyboard screen, the microphone opens your phone's own voice typing: on Android, your phone's speech service, such as Google's; on iPhone and iPad, Apple's dictation. TameTV receives only the text and sends it to the TV like typed text.
+- **Camera Assist.** While TameTV presses keys for you, it listens on-device for the word "Stop". If on-device speech recognition is unavailable, it does not listen.
+- **Quiet Ads** (TameTV Pro). Measures ambient TV loudness on your phone to turn down loud commercials. It measures volume level only and does not recognize words or record audio.
+- **Voice search** (TameTV Pro). Your phone's speech recognition converts speech into text, and TameTV sends the resulting text to your TV.
+- **Voice typing.** On the keyboard screen, the microphone opens your system's dictation service. TameTV receives only the resulting text and sends it to the TV.
 
-TameTV does not save sound and does not send it to us. For voice search and voice typing, the speech recognition comes from Apple on iPhone and iPad and from your phone's speech service on Android. It may run on that company's servers, under its own privacy policy, for example [Apple's](https://www.apple.com/legal/privacy/) or [Google's](https://policies.google.com/privacy).
+TameTV does not save audio and does not send audio to our servers. For voice search and voice typing, system speech recognition is provided by Apple on iPhone and iPad or your device's speech service on Android, under that provider's own privacy policy, such as [Apple's](https://www.apple.com/legal/privacy/) or [Google's](https://policies.google.com/privacy).
 
-You can turn camera and microphone access off at any time in your phone's settings: on iPhone and iPad under TameTV in the Settings app, and on Android in the app's permissions.
+You can revoke camera or microphone permissions at any time in your phone's system settings.
 
-## Show search {#show-search}
+## Show search and reminders {#show-search}
 
-When you search for a film or series in **Apps**, TameTV sends the words you enter and your search language to Wikidata, a service run by the Wikimedia Foundation. Wikidata can record the request, including the search terms and your public IP address, under its own privacy policy. We do not receive those requests on our servers or include the search words in our usage reports or Sentry logs. Text entered in the remote keyboard to type on a TV goes to that TV. Turning off **Share Usage Data** does not change how this search works. See the [Wikimedia Foundation privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy) and its [request log documentation](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/Webrequest).
+When you search for a film or series in **Apps**, TameTV sends the search words and your language to Wikidata, operated by the Wikimedia Foundation. When you use **Reminders** to look up show schedules, TameTV sends the show query to TVmaze. Those services can log the request, including the search terms and your public IP address, under their own privacy policies. We do not receive those queries on our servers or include search words in our analytics or Sentry logs. Text entered on the remote keyboard goes directly to your TV. Turning off **Share Usage Data** does not change how Apps search or Reminders lookups work. See the [Wikimedia Foundation privacy policy](https://foundation.wikimedia.org/wiki/Policy:Privacy_policy), its [request log documentation](https://wikitech.wikimedia.org/wiki/Data_Platform/Data_Lake/Traffic/Webrequest), and the [TVmaze privacy policy](https://www.tvmaze.com/site/privacy).
 
 ## Android privacy
 
 ### Local data and TV control
 
-The Android app stores saved TV names, local network addresses, settings and playlists on the device. Pairing records use AES-GCM with a non-exportable key in Android Keystore; for an Apple TV they include the keys that the app and the Apple TV exchange when you pair them. Android TV client keys also stay in Android Keystore. The app excludes these records from Android backups.
+The Android app stores saved TV names, local network addresses, settings, and playlists on your device. Pairing records use AES-GCM with a non-exportable key in Android Keystore; for an Apple TV they include the keys exchanged when pairing. Android TV client keys also stay in Android Keystore. The app excludes these records from Android backups.
 
-Remove a TV in the app to remove its saved pairing records. Clear recent links and playlists in the app to remove those entries. Android's app-data deletion controls remove the app's local records.
+Remove a TV in the app to delete its saved pairing records. Clear recent links and playlists in the app to remove those entries. Android's app-data controls remove all local app records.
 
-Remote keys and typed text go to the selected TV. For local media casting, the selected receiver reads the chosen media from a temporary HTTP server on your Android device. Keep the app open during local playback; the server stops when the app leaves the foreground. Some TV protocols and local media routes use unencrypted local transports. The app does not claim that all local traffic is encrypted.
+Remote keys and typed text go directly to the selected TV over your local Wi-Fi (or over Bluetooth HID if you use Bluetooth Backup on Android 9.0+). For local media casting, the receiver loads the chosen file from a temporary HTTP server on your Android device while TameTV stays in the foreground. Some TV protocols and local media routes use unencrypted local network transport.
 
-From version 1.5.0, if you save Tune-up's share card, the app adds that one image to your pictures.
+If you save a Tune-up share card, the app saves that single image to your photos.
 
 ### Google Cast
 
-Google Cast can send anonymous discovery, session, mobile-device and app information to Google for SDK analytics and performance improvement. Google states that these logs use encrypted transport and that apps and users cannot disable or delete this SDK data. The Share Usage Data switch does not control it. See [Google's Cast SDK disclosure](https://developers.google.com/cast/docs/android_sender/data_disclosure) and [Google's privacy policy](https://policies.google.com/privacy).
+Google Cast can send anonymous discovery, session, mobile-device, and app information to Google for SDK analytics and performance improvement. Google states that these logs use encrypted transport and that apps and users cannot disable or delete this SDK data. The Share Usage Data switch does not control it. See [Google's Cast SDK disclosure](https://developers.google.com/cast/docs/android_sender/data_disclosure) and [Google's privacy policy](https://policies.google.com/privacy).
 
-### Usage data and crash reports {#android-usage-data-and-crash-reports}
+### Usage data, crash reports, and troubleshooting logs {#android-usage-data-and-crash-reports}
 
-Android releases before 1.5.0 do not include a Firebase configuration, and they send no usage statistics or crash reports. From version 1.5.0, the Android app can use Google Analytics for Firebase and Firebase Crashlytics, services of Google, but only after you turn on **Settings > Privacy > Share Usage Data**. It is off by default, and the Firebase SDK does not start until you turn it on. One switch covers both usage statistics and crash reports.
+On Android, **Settings > Privacy > Share Usage Data** is off by default. Until you turn it on, the app does not start Firebase Analytics, Firebase Crashlytics, or Sentry troubleshooting logs. One switch controls all three.
 
 When it is on, the Android app sends:
 
-- events about how you use the app, for example which screen you open, whether a connection to a TV succeeds or fails, how many remote keys you press in a session (the total, not which keys), whether a cast starts, and how Tune-up, Camera Assist and the check after a TV cleanup end (for example which checks found something to fix),
-- the TV platform, for example Google TV or Fire TV, and the TV brand that you choose in the app's setup guide,
-- crash reports: the crash location in the code, the app and Android versions, your device model, and the app events just before the crash,
-- data that the Firebase SDK adds by itself: identifiers created at random for this installation, your device model and Android version, and a coarse location (country or region) that Google derives from your IP address.
+- usage events to Firebase Analytics, such as which screen opens, whether a TV connection succeeds or fails, session press totals (not specific keys), whether a cast starts, and Tune-up or cleanup check outcomes,
+- the TV platform (such as Google TV or Fire TV) and brand selected in setup guides,
+- crash reports to Firebase Crashlytics: crash stack traces, app and Android versions, device model, and recent app events before the crash,
+- troubleshooting logs to Sentry: app actions, TV platform, button categories, timings, and error categories grouped under a random diagnostic session ID,
+- SDK metadata added by Firebase: a random installation identifier, device model, Android version, and coarse country or region derived from IP address.
 
-Android Firebase reports exclude TV names or model numbers, IP or MAC addresses, Wi-Fi network names, serial numbers, text you type or say, messages you show on the TV, the names of apps you open on the TV, what the camera sees or the text it reads, the names or contents of photos, videos, files and links you cast, pairing codes or keys, your Google account, email address or purchase tokens.
+Android analytics and Sentry reports exclude TV names or model numbers, IP or MAC addresses, Wi-Fi network names, serial numbers, typed or spoken text, TV messages, launched TV app names, camera images or OCR text, cast file names or links, pairing codes or keys, Google Account details, email addresses, and purchase tokens.
 
-The app does not use the advertising ID and turns off Google's advertising features, so this data is not used for ads. We do not link it to your identity. Google keeps event-level data for no more than 14 months and crash reports for 90 days. When you turn off **Share Usage Data**, the app stops sending usage statistics and crash reports. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
+The Android app does not use the advertising ID and turns off Google's advertising features. Google retains event-level data for up to 14 months and crash reports for 90 days. Turning off **Share Usage Data** stops further reporting. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 ### Google Play purchases and support
 
-Google Play processes Android payments. The app receives product, purchase-state, purchase-token and signature information to verify purchases and restore Pro access. It verifies the purchase signature and acknowledges completed purchases. We do not receive your payment-card details.
+Google Play processes Android payments. The app receives product, purchase-state, purchase-token, and signature information to verify purchases and restore Pro access. We do not receive your payment-card details.
 
-Cancel an Android subscription through Google Play before its next renewal. Deleting the app does not cancel a subscription. Restore with the Google account used for the purchase. Google Play handles payment and refund requests.
-
-The support address is [{{ site.email }}](mailto:{{ site.email }}). You can review a support message before sending it. A message discloses your email address and the information you include. The app can prepare diagnostics with private TV identifiers removed. We use support correspondence only to respond and you can ask us to delete it.
+The support address is [{{ site.email }}](mailto:{{ site.email }}). You can review a support message before sending it. The app can attach a diagnostics file with private TV identifiers removed. We use support email only to reply, and you can ask us to delete it.
 
 ## iPhone and iPad privacy
 
-The iPhone and iPad app is available on the App Store. The following sections describe the iOS version. The camera and microphone, show search, website, children and contact sections apply to both platforms.
+The iPhone and iPad app is distributed on the App Store. The sections below describe iOS and iPadOS specifics. Camera and microphone, show search and reminders, website, children, and contact sections apply to both platforms.
 
 ## iOS: local network access {#local-network-access}
 
-The app asks for Local Network permission. It uses this permission to:
+The app requests Local Network permission to:
 
-- find TVs and streaming devices on your Wi-Fi network,
-- send remote control commands to the TV that you select,
-- turn on a TV with Wake-on-LAN, if you use this feature,
-- send photos, videos and links that you choose to a TV or cast device.
+- discover TVs and streaming devices on your Wi-Fi network,
+- send remote control commands to the TV you select,
+- wake a compatible TV with Wake-on-LAN,
+- serve photos, videos, and links that you choose to cast.
 
-Remote control commands stay on your local network, between your iPhone and your TV. The exception is help over FaceTime, described below.
+Remote control commands stay on your local network between your Apple device and your TV, except when helping family over FaceTime.
 
 ## iOS: casting {#casting}
 
-When you cast a photo or video from your iPhone, the app serves that one file to the TV over your Wi-Fi network while it plays. The app serves the selected media to the receiver without uploading it to our servers. When you cast a link, or from version 1.5.0 open a video link in the TV's own app, the TV loads the link from the internet by itself.
+When you cast a local photo or video from iPhone or iPad, TameTV serves that selected file over your local Wi-Fi while it plays without uploading it to our servers. When you cast a web link or open a video link in the TV's own app, the TV loads the URL directly from the host site.
 
-Links you played recently and playlists you add are stored only on your iPhone. You can clear them in the app.
+Recent links and playlists are stored only on your device and can be cleared in the app.
 
-To cast to Chromecast and other Google Cast devices, the app uses Google's Cast SDK. The SDK starts only when you use casting. It sends Google diagnostic data, usage data about the cast session, a device identifier and a coarse location derived from your IP address. Google does not link this data to you, and it is not used for tracking. See [Google's privacy policy](https://policies.google.com/privacy).
+Casting to Chromecast and Google Cast devices uses Google's Cast SDK, which starts only when you cast. It sends Google diagnostic and cast-session data, a device identifier, and a coarse location derived from IP address. See [Google's privacy policy](https://policies.google.com/privacy).
 
-## iOS: usage data and crash reports {#usage-data-and-crash-reports}
+## iOS: usage data, crash reports, and remote configuration {#usage-data-and-crash-reports}
 
-The app uses Google Analytics for Firebase and Firebase Crashlytics, services of Google, to learn which features are used, which TV platforms connect reliably, where people get stuck, and why the app crashes. This is on when you first install the app. You can turn it off at any time in the app in **Settings > Privacy > Share Usage Data**. The same switch controls Sentry troubleshooting logs from version 1.5.1.
+The iOS app uses Google Analytics for Firebase and Firebase Crashlytics to understand feature usage, connection reliability, and crashes, and Firebase Remote Config to fetch non-personal app configuration (such as update notices and daily free key allowance). **Share Usage Data** is on by default on iPhone and iPad, and you can turn it off at any time in **Settings > Privacy > Share Usage Data**. The same switch controls Sentry troubleshooting logs.
 
-When it is on, the app sends the following to Firebase:
+When **Share Usage Data** is on, the app sends to Firebase:
 
-- events about how you use the app, for example which screen you open, whether a connection to a TV succeeds or fails and with which error, how many remote keys you press in a session (the total, not which keys), and whether a cast starts,
-- from version 1.5.0, also how Tune-up, Camera Assist and the check after a TV cleanup end (for example which checks found something to fix), the TV brand that you choose in the app's setup guide, and when help over FaceTime starts and ends, with how long it lasted and how many keys were pressed,
-- the TV platform, for example Roku or Samsung, and the model number that the TV reports, for example QN65Q80,
-- app settings, for example the remote layout and the app language, and whether you use the free version or TameTV Pro, with which plan,
-- purchases that you make in the app: the product, price and currency,
-- crash reports: the crash location in the code, the app and iOS versions, your device model, and the app events just before the crash,
-- data that the Firebase SDK adds by itself: an app instance identifier created at random for this installation, your device model and iOS version, and a coarse location (country or region) that Google derives from your IP address.
+- app usage events, such as screens opened, connection success or error codes, session key press counts (totals, not specific keys), cast starts, Tune-up or cleanup outcomes, setup guide brand selections, and FaceTime help session duration and press counts,
+- the TV platform (such as Roku or Samsung) and model identifier reported by the TV,
+- app settings (such as layout and language) and Pro plan status,
+- purchase events (product identifier, price, and currency),
+- crash reports (stack trace, app and iOS versions, device model, and pre-crash breadcrumbs),
+- Firebase SDK metadata (random app instance ID, device model, iOS version, and coarse country or region from IP address).
 
-iOS Firebase reports exclude TV names, IP or MAC addresses, Wi-Fi network names, serial numbers, text you type or say for the TV, messages you show on the TV, the names of apps you open on the TV, what an Apple TV is playing, what the camera sees or the text it reads, the names or contents of photos, videos, files and links you cast, pairing codes or keys, your Apple Account, email address or transaction IDs.
+iOS Firebase reports exclude TV names, IP or MAC addresses, Wi-Fi names, serial numbers, typed or spoken words, TV messages, launched TV app names, Apple TV Now Playing titles, camera frames or OCR text, cast media filenames or links, pairing keys, Apple Account details, email addresses, and transaction IDs.
 
-The app does not use the advertising identifier (IDFA), does not ask to track you, and turns off Google's advertising features, so this data is not used for ads. We do not link it to your identity. Google keeps event-level data for no more than 14 months and crash reports for 90 days.
-
-When you turn off **Share Usage Data**, the app stops sending immediately, deletes crash reports that have not been sent, and does not start the Firebase SDK again until you turn it back on. Nothing that happens while it is off is sent later. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
+Google retains event-level data for up to 14 months and crash reports for 90 days. Turning off **Share Usage Data** stops Firebase Analytics and Crashlytics immediately and clears unsent crash reports. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
 ## iOS: troubleshooting logs {#troubleshooting-logs}
 
-From version 1.5.1, when **Share Usage Data** is on, TameTV sends logs to Sentry, our troubleshooting service provider. We use these logs to investigate issues such as a TV that does not connect, a slow or failed remote command, or a problem with a purchase. The logs can include app actions, the TV platform, the type of button pressed, action results, timings, error categories, and purchase plan and outcome. The app groups logs from the same session with a random diagnostic session ID.
+When **Share Usage Data** is on, TameTV sends diagnostic logs to Sentry so we can troubleshoot connection failures, slow commands, or purchase errors. Logs can include app actions, TV platform, button categories, timings, error categories, and purchase outcomes grouped under a random diagnostic session ID.
 
-The logs exclude TV names and model numbers, TV network addresses, pairing data, typed or spoken words, show search terms, media and links. TameTV does not put your email address or Apple Account in these logs. If you choose to email a support report with the diagnostic session ID, we may use it to find the logs for your request. We use these logs for troubleshooting and support.
+Sentry logs exclude TV names and model numbers, local network addresses, pairing credentials, typed or spoken words, show search terms, media filenames and links, email addresses, and Apple Account details. Turning off **Settings > Privacy > Share Usage Data** stops Sentry log transmission and clears the local unsent log cache. If you include a diagnostic session ID in a support email, we can locate or delete logs associated with that ID on request.
 
-Turn off **Settings > Privacy > Share Usage Data** in TameTV to stop sending logs and clear the app's unsent Sentry log cache. Logs already sent are kept under our Sentry project's retention settings. Contact us if you have a question or want to request deletion, and include the diagnostic session ID if you have it.
+## iOS: purchases and install attribution {#purchases}
+
+Apple processes all iOS payments through the App Store. We do not receive your payment card details, Apple Account, or email address.
+
+App Store builds link a purchase management SDK (BearKit) to load available Pro plans, verify StoreKit orders, and record purchase outcomes so Pro access stays reliable across launches and restores. This purchase infrastructure runs independently of the Share Usage Data toggle.
+
+App Store builds also include Adjust and the Facebook SDK to measure install sources and purchase conversions from marketing campaigns. On first launch, iOS asks for your permission through Apple's App Tracking Transparency (ATT) prompt before allowing access to Apple's advertising identifier (IDFA). If you choose **Ask App Not to Track**, IDFA collection stays off and TameTV continues working normally. You can change this choice at any time in **Settings > Privacy & Security > Tracking** on your iPhone or iPad.
 
 ## iOS: help over FaceTime {#help-over-facetime}
 
-From version 1.5.0, someone on a FaceTime call with you can press the keys of your TV from their own TameTV, after you allow it. This uses Apple's SharePlay:
+On a FaceTime call, a family member using TameTV can press keys and type on your TV after you approve the request. This runs over Apple's SharePlay:
 
-- your iPhone or iPad shares with them the name of the TV that you allow, its platform, whether it is connected and which keys it has. It never shares the TV's address or pairing data.
-- their key presses, and text they type for the TV, travel through SharePlay to your iPhone or iPad, which sends them to your TV over your Wi-Fi.
+- your device shares the allowed TV's display name, platform, connection status, and supported keys, never its IP address or pairing keys,
+- key presses and typed text travel through Apple's SharePlay to your device, which relays them to your TV over local Wi-Fi.
 
-These messages go through Apple's FaceTime and SharePlay service, not through our servers, and TameTV does not keep them. Either of you can end the help at any time, and it ends with the call. See [Apple's privacy policy](https://www.apple.com/legal/privacy/).
+These messages pass through Apple's FaceTime and SharePlay service, not our servers, and TameTV does not store them. Either participant can stop help at any time, and it ends automatically when the call ends. See [Apple's privacy policy](https://www.apple.com/legal/privacy/).
 
-## iOS: saved TVs and iCloud Keychain {#data-stored-on-your-device}
+## iOS: saved TVs, HomeKit, Calendars, and iCloud Keychain {#data-stored-on-your-device}
 
-To reconnect to your TVs quickly, the app keeps this data on your device:
+To reconnect quickly, the app stores on your device:
 
-- the name, model, platform, IP address and MAC address of each TV that you add,
-- pairing data from the TV, for example an access token and a certificate fingerprint,
-- for Android TV and Google TV, a security key and certificate that the app creates on your iPhone,
-- for Apple TV, the keys that the app and the Apple TV exchange when you pair them.
+- the name, model, platform, IP address, and MAC address of each saved TV,
+- pairing credentials (such as access tokens, certificate fingerprints, Android TV client keys, or Apple TV pairing keys) stored in the iOS Keychain.
 
-The app uses these records to reconnect to your TVs. It keeps pairing data in the iOS Keychain. With TameTV Pro and **Use on iPad and Mac** enabled, it uses Apple's end-to-end encrypted iCloud Keychain to sync saved TV details and pairing records across your devices on the same Apple Account. TameTV does not send the synced records to our servers. See [Apple's iCloud data security overview](https://support.apple.com/en-us/102651).
+With TameTV Pro and **Use on iPad and Mac** enabled, Apple's end-to-end encrypted iCloud Keychain syncs saved TVs and pairing records across devices signed into your Apple Account. TameTV does not send those records to our servers. See [Apple's iCloud data security overview](https://support.apple.com/en-us/102651).
 
-You can turn off the sync switch in TameTV under **Settings > Use on iPad and Mac** (on iPad, **Use on iPhone and Mac**). Turning it off keeps your local records and leaves copies on your other devices. iOS can keep Keychain data after you delete an app. To remove a TV's pairing data, use **Settings > TVs > Forget This TV**. If sync is on, removing a TV also updates the list on your other synced devices.
+Optional iOS integrations request permission only when you enable them:
 
-From version 1.5.0, if you save Tune-up's share card, the app adds that one image to your photos. The app sees only the photos and videos that you choose to cast, never the rest of your library.
+- **HomeKit:** lets optional TameTV Scenes trigger your Home app lighting scenes alongside TV power. HomeKit data stays on your device.
+- **Calendars:** lets optional Game & Show Reminders schedule on-device alerts.
+- **Photos (Add Only):** saves a Tune-up summary card only when you tap Save. Casting accesses only the specific photos or videos you pick.
+
+To remove a TV's pairing data, open **Settings > TVs > Forget This TV** in the app.
 
 ## iOS: support emails {#support-emails}
 
-If you choose **Contact Support** or **Report Problem** in the app, the app opens an email to us. It can attach a diagnostics file: the app version, iOS version, TV platforms and recent connection errors. The app removes IP addresses, MAC addresses, TV names and serial numbers from this file first. On iOS 1.5.1 and later, the report can include a diagnostic session ID. You see the email before you send it.
-
-When you email us, we receive your email address and whatever you write. We use them only to answer you. You can ask us to delete your messages at any time.
-
-## iOS: purchases {#purchases}
-
-Apple processes all payments. We do not receive your name, email address or payment details. The app receives transaction information from Apple, for example which product you bought and when your subscription renews. The app uses transaction information to manage Pro access. When **Share Usage Data** is on, it also reports purchase information as described above.
+If you choose **Contact Support** or **Report Problem** in the app, it drafts an email to [{{ site.email }}](mailto:{{ site.email }}) and can attach a diagnostics file (app version, iOS version, TV platforms, recent connection errors, and optional diagnostic session ID). IP addresses, MAC addresses, TV names, and serial numbers are stripped before attaching, and you can inspect the email before sending. We use support correspondence only to respond and will delete it on request.
 
 ## iOS: diagnostics from Apple {#diagnostics-from-apple}
 
-If you turn on **Share With App Developers** in iOS Settings, Apple can share crash reports and usage statistics with us. This data does not identify you. You control this setting in **Settings > Privacy & Security > Analytics & Improvements**.
+If you enable **Share With App Developers** in iOS **Settings > Privacy & Security > Analytics & Improvements**, Apple may share anonymized crash logs and usage metrics with us.
 
 ## This website
 
-This website has no cookies, no analytics and no advertising, and it loads nothing from other sites. It is hosted on GitHub Pages. Like every web host, GitHub receives technical data when you open a page, for example your IP address. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+This website uses no cookies, no analytics, and no advertising, and loads no third-party scripts or fonts. It is hosted on GitHub Pages. Like any web host, GitHub receives standard request logs such as your IP address. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
-## iOS: your choices and rights {#your-ios-choices-and-rights}
+## Your choices and rights {#your-ios-choices-and-rights}
 
-TameTV has no app account. Firebase reports use an app installation identifier. If you include a diagnostic session ID in a support email, we can use it to find that session's Sentry logs. You can:
+TameTV has no app accounts. You can:
 
-- turn off **Settings > Privacy > Share Usage Data** in the app to stop usage statistics, crash reports and Sentry troubleshooting logs,
-- turn off **Use on iPad and Mac** (on iPad, **Use on iPhone and Mac**) in TameTV settings to stop syncing from this device,
-- remove a TV in the app to delete its pairing data,
-- clear recent links and playlists in the app,
-- turn off Local Network access in **Settings > Privacy & Security > Local Network**,
-- turn off camera, microphone or speech recognition access under TameTV in the Settings app,
-- delete the app to remove its other data.
+- turn off **Settings > Privacy > Share Usage Data** in the app to stop Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs,
+- decline or revoke tracking permission in iOS **Settings > Privacy & Security > Tracking** to block IDFA collection,
+- turn off **Use on iPad and Mac** (or **Use on iPhone and Mac**) in TameTV settings to stop iCloud Keychain sync,
+- forget a TV in the app to delete its saved pairing data, or clear recent links and playlists,
+- revoke Local Network, Camera, Microphone, Speech Recognition, HomeKit, or Calendar permissions in your device's system settings,
+- delete the app to remove its local data.
 
-If you have emailed us, you can ask for a copy of that correspondence or ask us to delete it. Privacy laws in some places, for example the European Economic Area, the United Kingdom and California, give you further rights over personal data. To use them, email us.
+If you have emailed us, you can ask for a copy of your messages or ask us to delete them. Depending on where you live (including the EEA, UK, and California), you may have additional rights under local privacy law. Email us to make a request.
 
 ## Children
 
-The app is not directed to children under 13. We do not knowingly collect data from children.
+The app is not directed to children under 13, and we do not knowingly collect personal data from children.
 
 ## Changes to this policy
 
-If we change how the app uses data, we will update this page and the effective date.
+If we change how TameTV handles data, we will update this page and revise the effective date above.
 
 ## Contact
 

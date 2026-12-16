@@ -1,12 +1,17 @@
 {%- comment -%}
-  An app screen in a CSS device frame. Usage:
-  {% include phone.html screen="remote" alt="…" class="phone--tune" priority=true %}
-  Screens are assets/img/screens/*.webp (780 × 1688, 390 × 844 at 2×), drawn from the app's 1.5.0 design boards by
-  tools/render_assets.py, with the status bar; the frame and the Dynamic Island are CSS (`.phone`).
+  Crisp architectural phone presentation for 780x1688 app screens.
+  Accepts either `src` (site-relative path like `/assets/img/screens/remote.webp`)
+  or `screen` (bare name like `remote`).
 {%- endcomment -%}
-<div class="phone{% if include.class %} {{ include.class }}{% endif %}">
-  <div class="phone__screen">
-    <img src="{{ '/assets/img/screens/' | append: include.screen | append: '.webp' | relative_url }}" alt="{{ include.alt | escape }}" width="780" height="1688"{% if include.priority %} fetchpriority="high"{% elsif include.eager %}{% else %} loading="lazy"{% endif %} decoding="async">
-    <span class="phone__island" aria-hidden="true"></span>
+{%- if include.src -%}
+  {%- assign img_url = include.src | relative_url -%}
+{%- else -%}
+  {%- assign img_url = '/assets/img/screens/' | append: include.screen | append: '.webp' | relative_url -%}
+{%- endif -%}
+{%- assign img_w = include.width | default: 780 -%}
+{%- assign img_h = include.height | default: 1688 -%}
+<div class="device-frame{% if include.class %} {{ include.class }}{% endif %}">
+  <div class="device-frame__screen">
+    <img src="{{ img_url }}" alt="{{ include.alt | escape }}" width="{{ img_w }}" height="{{ img_h }}"{% if include.priority %} fetchpriority="high"{% elsif include.eager %}{% else %} loading="lazy"{% endif %} decoding="async">
   </div>
 </div>

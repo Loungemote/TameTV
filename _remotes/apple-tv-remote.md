@@ -3,7 +3,9 @@ title: Apple TV Remote App for Android and iOS
 seo_title: Apple TV Remote App for Android and iOS · TameTV
 brand: Apple TV
 platform: Apple TV
-description: Apple TV Wi-Fi remote for Android and iOS, on Google Play and the App Store. Setup, pairing, what's playing, Pro features and compatibility.
+last_modified_at: 2026-12-16
+hero_alt: "TameTV Wi-Fi remote screen controlling an Apple TV 4K with playback and navigation keys."
+description: Wi-Fi remote for Apple TV HD and Apple TV 4K on Android, iPhone, and iPad. Now Playing, keyboard, voice search, and one-tap apps. No ads, no account.
 lead: TameTV turns your phone or tablet into a remote for Apple TV HD and Apple TV 4K. It works over your Wi-Fi, needs no Apple Account, and shows what the Apple TV is playing.
 faq:
 - q: Which Apple TV models work?
@@ -20,26 +22,28 @@ faq:
 
 Free, with no ads:
 
-- D-pad, OK, Back and Home, volume, mute, channel, power and playback keys
+- 10 free basic remote presses each day (D-pad, OK, Back, Home, volume, mute, power, and playback keys)
 - Skip back or forward 10 seconds
-- What's playing: the title and artwork, then play, pause, skip or seek
+- Now Playing: view the current title and artwork, then play, pause, skip, or seek
 - Power: wake the Apple TV or put it to sleep
-- A simple layout with big keys
-- Every TV at home, a tap apart
+- A simple layout with big keys and Night Volume Limit
+- Switch between saved TVs in one tap, plus TV Photo ID
 - Demo TV, to try the remote without a TV
 
 With TameTV Pro:
 
+- Unlimited remote presses
 - Voice search: tap the mic once and say what to watch, and TameTV types it into the TV's search
-- Phone keyboard with AutoFill for searches, passwords and codes
+- Phone keyboard with AutoFill for searches, passwords, and codes
 - Apps in one tap: open the TV's apps from your phone
 - Swipe touchpad for one-handed navigation
 - Quiet Ads: turns the TV down when a loud ad starts, listening for loudness only
+- Grandparent Mode, Kids' TV Time, and Scenes
 - Open Settings on the Apple TV
 - Links to videos open in the Apple TV's own app
-- On iPhone and iPad: a Lock Screen remote, Help Family over FaceTime, and Siri and Shortcuts to turn the TV on or off, mute it or open an app by voice
+- On iPhone and iPad: a Lock Screen and Dynamic Island remote, Control Center controls, Help Family over FaceTime, iCloud sync, and Siri and Shortcuts to turn the TV on or off, mute it, or open an app by voice
 
-TameTV Pro is a weekly plan with a 3-day free trial for eligible new subscribers, a yearly plan or a one-time lifetime purchase. Prices appear before you pay. Some features depend on the Apple TV's software and the app that is playing.
+TameTV Pro is available as a weekly subscription, a yearly subscription, or a one-time Lifetime purchase (with Apple Family Sharing on iOS). Local prices and any eligible offers appear before you confirm. Some features depend on the Apple TV's software and the app that is playing.
 
 ## Set up in three steps
 

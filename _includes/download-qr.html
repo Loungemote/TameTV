@@ -1,20 +1,37 @@
-{%- comment -%}
-  A desktop QR code for one store: include.store is "google_play" or "app_store" (keys in _data/store_qr.json).
-  Hide stale QR artwork when the configured store URL changes.
-{%- endcomment -%}
-{%- assign qr = site.data.store_qr[include.store] -%}
-{%- if include.store == "app_store" -%}
-  {%- assign store_url = site.app_store_url -%}
-  {%- assign store_label = t.badge.app_store_label -%}
-  {%- assign scan_label = t.cta.scan_ios -%}
-{%- else -%}
-  {%- assign store_url = site.google_play_url -%}
-  {%- assign store_label = t.badge.play_label -%}
-  {%- assign scan_label = t.cta.scan_android -%}
+{%- assign qr = site.data.store_qr.download -%}
+{%- assign d = site.data.home[page.i18n].download | default: site.data.home.en.download -%}
+{%- assign has_android = false -%}
+{%- assign has_ios = false -%}
+{%- if site.google_play_url and site.google_play_url != "" -%}{%- assign has_android = true -%}{%- endif -%}
+{%- if site.app_store_url and site.app_store_url != "" -%}{%- assign has_ios = true -%}{%- endif -%}
+{%- assign download_url = '/download/' | absolute_url -%}
+{%- assign download_path = '/download/' | relative_url -%}
+{%- assign is_local_preview = false -%}
+{%- if site.url contains '://localhost' or site.url contains '://127.0.0.1' or site.url contains '://0.0.0.0' -%}
+  {%- assign is_local_preview = true -%}
 {%- endif -%}
-{%- if store_url and store_url != "" and qr.url == store_url -%}
-<a class="download-qr" href="{{ store_url | escape }}" aria-label="{{ store_label | escape }}" rel="noopener">
-  <img class="download-qr__image" src="{{ qr.image | relative_url }}" alt="" width="200" height="200" loading="lazy" decoding="async">
-  <span class="download-qr__label">{{ scan_label }}</span>
+{%- assign qr_matches = false -%}
+{%- if qr and qr.url == download_url -%}
+  {%- assign qr_matches = true -%}
+{%- elsif is_local_preview and qr and qr.url contains download_path -%}
+  {%- assign qr_matches = true -%}
+{%- endif -%}
+{%- if has_android or has_ios -%}
+  {%- if qr_matches -%}
+    {%- assign scan_title = d.qr_title | default: "Scan to download" -%}
+    {%- if has_android and has_ios -%}
+      {%- assign scan_note = d.qr_note | default: "For iOS & Android" -%}
+    {%- elsif has_ios -%}
+      {%- assign scan_note = d.qr_ios | default: "iPhone and iPad · Scan to download" -%}
+    {%- else -%}
+      {%- assign scan_note = d.qr_android | default: "Android · Scan to download" -%}
+    {%- endif -%}
+<a class="download-qr" href="{{ download_path }}">
+  <img class="download-qr__image" src="{{ qr.image | relative_url }}" alt="" width="112" height="112" loading="lazy" decoding="async">
+  <span class="download-qr__copy">
+    <span class="download-qr__title">{{ scan_title }}</span>
+    <span class="download-qr__note">{{ scan_note }}</span>
+  </span>
 </a>
+  {%- endif -%}
 {%- endif -%}

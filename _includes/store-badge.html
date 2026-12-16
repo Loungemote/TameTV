@@ -5,18 +5,26 @@
   URL is empty its badge is left out; without the App Store, a text line says the iOS version is coming.
 {%- endcomment -%}
 {%- assign b = site.data.home[page.i18n].badge | default: site.data.home.en.badge -%}
-{%- assign badge_lang = page.i18n | default: "en" -%}
+{%- assign badge_lang = "en" -%}
+{%- if page.i18n -%}
+  {%- for lang_item in site.data.languages -%}
+    {%- if lang_item.i18n == page.i18n and lang_item.badge_lang -%}
+      {%- assign badge_lang = lang_item.badge_lang -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 <div class="store-links" aria-label="{{ b.stores_label | default: 'App downloads' }}">
   {%- if site.google_play_url and site.google_play_url != "" %}
   <a class="store-play" href="{{ site.google_play_url | escape }}" rel="noopener">
-    <img src="{{ '/assets/img/badges/google-play-' | append: badge_lang | append: '.webp' | relative_url }}" alt="{{ b.play_label | escape }}" width="188" height="56" decoding="async">
+    <img src="{{ '/assets/img/badges/google-play-' | append: badge_lang | append: '.webp' | relative_url }}" alt="{{ b.play_label | escape }}" width="188" height="56"{%- if include.lazy %} loading="lazy"{% endif %} decoding="async">
   </a>
   {%- endif %}
   {%- if site.app_store_url and site.app_store_url != "" %}
   {%- comment -%} Apple's badges are 40 units high; the Chinese and Japanese ones are narrower. {%- endcomment -%}
   {%- if badge_lang == "zh" or badge_lang == "ja" %}{% assign apple_width = 152 %}{% else %}{% assign apple_width = 168 %}{% endif %}
   <a class="store-badge" href="{{ site.app_store_url | escape }}" rel="noopener">
-    <img src="{{ '/assets/img/badges/app-store-' | append: badge_lang | append: '.svg' | relative_url }}" alt="{{ b.app_store_label | escape }}" width="{{ apple_width }}" height="56" decoding="async">
+    <img src="{{ '/assets/img/badges/app-store-' | append: badge_lang | append: '.svg' | relative_url }}" alt="{{ b.app_store_label | escape }}" width="{{ apple_width }}" height="56"{%- if include.lazy %} loading="lazy"{% endif %} decoding="async">
   </a>
   {%- else %}
   <p class="store-soon">{{ b.ios_soon | default: 'iPhone and iPad version coming soon' }}</p>

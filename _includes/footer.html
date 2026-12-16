@@ -5,53 +5,31 @@
 {%- if page.i18n %}{% assign here = page.url | relative_url %}{% endif -%}
 <footer class="site-footer">
   <div class="container">
-    <div class="site-footer__grid">
+    <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand" href="{{ here }}" aria-label="{{ site.title | escape }}">
-          {% include logo.html id="footer" size=30 %}
-          <span>{{ site.title | escape }}</span>
+        <a class="brand" href="{{ here }}">
+          {% include logo.html id="footer" size=24 %}
+          <span class="brand__name">{{ site.title | escape }}</span>
         </a>
-        <p>{{ f.tagline }}</p>
+        <p class="site-footer__tagline">{{ f.tagline }}</p>
       </div>
-      <nav aria-label="{{ f.product }}">
-        <h2>{{ f.product }}</h2>
-        <ul>
-          <li><a href="{{ here }}#download">{{ n.get }}</a></li>
-          <li><a href="{{ here }}#tune-up">{{ n.tune }}</a></li>
-          <li><a href="{{ here }}#family">{{ n.family }}</a></li>
-          <li><a href="{{ here }}#features">{{ n.features }}</a></li>
-          <li><a href="{{ here }}#pro">{{ n.pro }}</a></li>
-          <li><a href="{{ here }}#faq">{{ n.faq }}</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="{{ n.tvs }}">
-        <h2>{{ n.tvs }}</h2>
-        <ul>
-          {%- for p in site.data.platforms limit: 6 %}
-          <li><a href="{{ p.page | relative_url }}" hreflang="en">{{ p.name }}</a></li>
-          {%- endfor %}
-          <li><a href="{{ here }}#tvs">{{ f.all_tvs }}</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="{{ f.help }}">
-        <h2>{{ f.help }}</h2>
-        <ul>
-          <li><a href="{{ '/support/' | relative_url }}" hreflang="en">{{ n.support }}</a></li>
-          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-          <li><a href="{{ '/privacy/' | relative_url }}" hreflang="en">Privacy Policy</a></li>
-          <li><a href="{{ '/terms/' | relative_url }}" hreflang="en">Terms of Use</a></li>
-        </ul>
+
+      <nav class="site-footer__links" aria-label="{{ f.nav_label | default: 'Footer' | escape }}">
+        <a href="{{ '/support/' | relative_url }}"{% if page.i18n and page.i18n != "en" %} hreflang="en"{% endif %}>{{ f.support | default: "Support" }}</a>
+        <a href="{{ '/privacy/' | relative_url }}"{% if page.i18n and page.i18n != "en" %} hreflang="en"{% endif %}>{{ f.privacy | default: "Privacy" }}</a>
+        <a href="{{ '/terms/' | relative_url }}"{% if page.i18n and page.i18n != "en" %} hreflang="en"{% endif %}>{{ f.terms | default: "Terms" }}</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       </nav>
     </div>
-    <div class="site-footer__bottom">
-      <nav class="site-footer__langs" aria-label="{{ f.language }}">
-        {% include icon.html name="globe" %}
-        <a href="{{ home }}" hreflang="en" lang="en"{% if page.i18n == nil or page.i18n == "en" %} aria-current="page"{% endif %}>English</a>
-        {%- for lang in site.data.languages %}
-        <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.hreflang }}" lang="{{ lang.hreflang }}"{% if page.i18n == lang.i18n %} aria-current="page"{% endif %}>{{ lang.label }}</a>
-        {%- endfor %}
-      </nav>
-      <p class="site-footer__legal">{% include trademarks.html %} &copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. Apple, iPhone, iPad and App Store are trademarks of Apple Inc. Google Play is a trademark of Google LLC.</p>
+
+    <nav class="site-footer__langs" aria-label="{{ n.language | default: 'Language' | escape }}">
+      {%- for lang in site.data.languages %}
+      <a href="{{ lang.url | relative_url }}" hreflang="{{ lang.hreflang }}" lang="{{ lang.hreflang }}"{% if page.url == lang.url %} aria-current="page"{% endif %}>{{ lang.label }}</a>
+      {%- endfor %}
+    </nav>
+
+    <div class="site-footer__legal">
+      <p>{% include trademarks.html %} &copy; {{ site.time | date: "%Y" }} {{ site.title | escape }}. Apple, iPhone, iPad, and App Store are trademarks of Apple Inc. Android and Google Play are trademarks of Google LLC.</p>
     </div>
   </div>
 </footer>

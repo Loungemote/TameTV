@@ -1,6 +1,21 @@
 {%- assign t = site.data.home[page.i18n] -%}
-{%- if page.seo_title or t.title -%}
-  {%- assign full_title = page.seo_title | default: t.title -%}
+{%- assign html_lang = page.lang | default: site.lang -%}
+{%- assign current_og_locale = page.og_locale | default: "en_US" -%}
+{%- if page.i18n -%}
+  {%- for lang_item in site.data.languages -%}
+    {%- if lang_item.i18n == page.i18n -%}
+      {%- assign html_lang = lang_item.hreflang -%}
+      {%- if lang_item.og_locale -%}
+        {%- assign current_og_locale = lang_item.og_locale -%}
+      {%- endif -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{%- if page.seo_title and page.seo_title != "" -%}
+  {%- assign full_title = page.seo_title -%}
+{%- elsif t.title and t.title != "" -%}
+  {%- assign full_title = t.title -%}
 {%- elsif page.title -%}
   {%- assign full_title = page.title | append: " · " | append: site.title -%}
 {%- else -%}
@@ -10,24 +25,58 @@
 {%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{%- if page.smart_download %}
+<script>
+(function () {
+  var playUrl = {{ site.google_play_url | default: "" | jsonify }};
+  var appStoreUrl = {{ site.app_store_url | default: "" | jsonify }};
+  var ua = navigator.userAgent || "";
+  var uaPlatform = (navigator.userAgentData && navigator.userAgentData.platform) || "";
+  var isWindowsPhone = /Windows Phone|IEMobile/i.test(ua);
+  var isAndroid = !isWindowsPhone && (/Android/i.test(ua) || /^Android$/i.test(uaPlatform));
+  var isIOS = !isWindowsPhone && !isAndroid && (
+    /iPhone|iPad|iPod/i.test(ua) ||
+    ((/Macintosh/i.test(ua) || navigator.platform === "MacIntel") && navigator.maxTouchPoints > 1)
+  );
+  var isInAppAndroid = isAndroid && /MicroMessenger|QQ\/|Weibo|BytedanceWebview|DingTalk|AlipayClient/i.test(ua);
+  var platform = isIOS ? "ios" : (isAndroid ? "android" : "other");
+  var target = "";
+  if (platform === "ios" && appStoreUrl) {
+    target = appStoreUrl;
+  } else if (platform === "android" && playUrl) {
+    target = playUrl;
+  }
+  window.__TAMETV_DOWNLOAD__ = {
+    platform: platform,
+    target: target,
+    inAppBlocked: isInAppAndroid && Boolean(target)
+  };
+  if (target && !isInAppAndroid && !/[?&]stay=1(?:&|$)/.test(location.search)) {
+    window.location.replace(target);
+  }
+})();
+</script>
+{%- endif %}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ description | escape }}">
+{%- unless page.noindex %}
 <link rel="canonical" href="{{ canonical }}">
+{%- endunless %}
 {%- if page.alternates %}
-<link rel="alternate" hreflang="en" href="{{ '/' | absolute_url }}">
 {%- for lang in site.data.languages %}
 <link rel="alternate" hreflang="{{ lang.hreflang }}" href="{{ lang.url | absolute_url }}">
 {%- endfor %}
 <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
 {%- endif %}
 {%- if page.noindex %}
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 {%- endif %}
 <meta name="theme-color" content="#07080C">
 <meta name="color-scheme" content="dark">
 {%- if site.app_store_id and site.app_store_id != "" %}
 <meta name="apple-itunes-app" content="app-id={{ site.app_store_id }}">
 {%- endif %}
+{%- unless page.noindex %}
 
 <meta property="og:site_name" content="{{ site.title }}">
 <meta property="og:type" content="website">
@@ -35,14 +84,24 @@
 <meta property="og:description" content="{{ description | escape }}">
 <meta property="og:url" content="{{ canonical }}">
 <meta property="og:image" content="{{ page.image | absolute_url }}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{ site.title }}: your phone is the TV remote.">
-<meta property="og:locale" content="{{ page.og_locale | default: 'en_US' }}">
+<meta property="og:image:alt" content="{{ full_title | escape }}">
+<meta property="og:locale" content="{{ current_og_locale }}">
+{%- if page.alternates %}
+{%- for lang in site.data.languages %}
+{%- unless lang.og_locale == current_og_locale %}
+<meta property="og:locale:alternate" content="{{ lang.og_locale }}">
+{%- endunless %}
+{%- endfor %}
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ full_title | escape }}">
 <meta name="twitter:description" content="{{ description | escape }}">
 <meta name="twitter:image" content="{{ page.image | absolute_url }}">
+<meta name="twitter:image:alt" content="{{ full_title | escape }}">
+{%- endunless %}
 
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
 <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
@@ -50,12 +109,29 @@
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
 {%- if page.preload_image %}
 <link rel="preload" as="image" href="{{ page.preload_image | relative_url }}" type="image/webp" fetchpriority="high">
+{%- elsif page.i18n %}
+<link rel="preload" as="image" href="{{ '/assets/img/v163/tv-road.webp' | relative_url }}" type="image/webp" fetchpriority="high">
+{%- elsif page.hero_screen %}
+<link rel="preload" as="image" href="{{ '/assets/img/screens/' | append: page.hero_screen | append: '.webp' | relative_url }}" type="image/webp" fetchpriority="high">
 {%- endif %}
 <link rel="preload" href="{{ '/assets/fonts/inter-latin-opsz.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
-<script>(function(r){r.classList.add("js");setTimeout(function(){if(!r.classList.contains("is-live"))r.classList.remove("js")},4000)})(document.documentElement)</script>
+{%- unless page.noindex %}
 {%- if page.alternates %}
 {%- assign faq = t.faq.items %}
+{%- assign org_same_as = "" | split: "" -%}
+{%- if site.google_play_url and site.google_play_url != "" -%}
+  {%- assign org_same_as = org_same_as | push: site.google_play_url -%}
+{%- endif -%}
+{%- if site.app_store_url and site.app_store_url != "" -%}
+  {%- assign org_same_as = org_same_as | push: site.app_store_url -%}
+{%- endif -%}
+{%- assign app_screenshots = "" | split: "" -%}
+{%- assign s1 = '/assets/img/v163/apps-screen.webp' | absolute_url -%}
+{%- assign s2 = '/assets/img/v163/cast-screen.webp' | absolute_url -%}
+{%- assign s3 = '/assets/img/v163/grandparent-screen.webp' | absolute_url -%}
+{%- assign s4 = '/assets/img/screens/remote.webp' | absolute_url -%}
+{%- assign app_screenshots = app_screenshots | push: s1 | push: s2 | push: s3 | push: s4 -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,58 +141,79 @@
       "@id": "{{ '/' | absolute_url }}#organization",
       "name": "{{ site.title }}",
       "url": "{{ '/' | absolute_url }}",
-      "logo": "{{ '/assets/img/icon-512.png' | absolute_url }}",
-      "email": "{{ site.email }}"
+      "logo": {
+        "@type": "ImageObject",
+        "url": "{{ '/assets/img/icon-512.png' | absolute_url }}",
+        "width": 512,
+        "height": 512
+      },
+      "email": "{{ site.email }}"{% if org_same_as.size > 0 %},
+      "sameAs": {{ org_same_as | jsonify }}{% endif %}
     },
     {
       "@type": "WebSite",
+      "@id": "{{ '/' | absolute_url }}#website",
       "name": "{{ site.title }}",
       "url": "{{ '/' | absolute_url }}",
-      "inLanguage": {{ page.lang | default: site.lang | jsonify }},
+      "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }},
       "publisher": { "@id": "{{ '/' | absolute_url }}#organization" }
     },
-    {%- if site.google_play_url and site.google_play_url != "" %}
+    {
+      "@type": "WebPage",
+      "@id": "{{ canonical }}#webpage",
+      "url": {{ canonical | jsonify }},
+      "name": {{ full_title | jsonify }},
+      "description": {{ description | jsonify }},
+      "inLanguage": {{ html_lang | jsonify }},
+      "isPartOf": { "@id": "{{ '/' | absolute_url }}#website" }
+    }
+    {%- if site.google_play_url and site.google_play_url != "" %},
     {
       "@type": "MobileApplication",
       "@id": "{{ '/' | absolute_url }}#android-app",
       "name": "{{ site.title }}",
-      "alternateName": "TameTV TV Remote",
+      "alternateName": "TameTV: Universal TV Remote",
       "description": {{ description | jsonify }},
       "url": "{{ '/' | absolute_url }}",
       "image": "{{ '/assets/img/icon-512.png' | absolute_url }}",
+      "screenshot": {{ app_screenshots | jsonify }},
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Android 8.0 or later",
-      "inLanguage": ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "id"],
+      "softwareVersion": {{ site.data.app.android_version | jsonify }},
+      "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }},
       "featureList": {{ site.data.app.features | concat: site.data.app.android_features | jsonify }},
       "isAccessibleForFree": true,
       "publisher": { "@id": "{{ '/' | absolute_url }}#organization" },
       "downloadUrl": {{ site.google_play_url | jsonify }},
       "installUrl": {{ site.google_play_url | jsonify }},
       "sameAs": [{{ site.google_play_url | jsonify }}],
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download on Google Play. The basic remote is free; TameTV Pro adds voice search, the phone keyboard, apps, casting and more, and its weekly plan has a 3-day trial for eligible new subscribers." }
-    },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free to start on Google Play with 10 daily basic remote presses, Privacy Tune-up, and the Simple layout. TameTV Pro is available as a weekly, yearly, or one-time lifetime purchase." }
+    }
     {%- endif %}
-    {%- if site.app_store_url and site.app_store_url != "" %}
+    {%- if site.app_store_url and site.app_store_url != "" %},
     {
       "@type": "MobileApplication",
       "@id": "{{ '/' | absolute_url }}#ios-app",
       "name": "{{ site.title }}",
-      "alternateName": "TameTV - TV Remote Control",
+      "alternateName": "TameTV - Universal TV Remote",
       "description": {{ description | jsonify }},
       "url": "{{ '/' | absolute_url }}",
       "image": "{{ '/assets/img/icon-512.png' | absolute_url }}",
+      "screenshot": {{ app_screenshots | jsonify }},
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "iOS 17.0 or later, iPadOS 17.0 or later",
-      "inLanguage": ["en", "zh-Hans", "zh-Hant", "ja", "ko", "de", "fr", "es", "pt-BR", "ru", "id"],
+      "softwareVersion": {{ site.data.app.ios_version | jsonify }},
+      "inLanguage": {{ site.data.languages | map: "hreflang" | jsonify }},
       "featureList": {{ site.data.app.features | concat: site.data.app.ios_features | jsonify }},
       "downloadUrl": {{ site.app_store_url | jsonify }},
       "installUrl": {{ site.app_store_url | jsonify }},
       "sameAs": [{{ site.app_store_url | jsonify }}],
       "publisher": { "@id": "{{ '/' | absolute_url }}#organization" },
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free download on the App Store. The basic remote is free; TameTV Pro adds voice search, the phone keyboard, apps, casting and more, and its weekly plan has a 3-day trial for eligible new subscribers." }
-    },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free to start on the App Store with 10 daily basic remote presses, Privacy Tune-up, and the Simple layout. TameTV Pro is available as a weekly, yearly, or one-time lifetime purchase with Apple Family Sharing." }
+    }
     {%- endif %}
+    {%- if faq and faq.size > 0 %},
     {
       "@type": "FAQPage",
       "mainEntity": [
@@ -124,16 +221,16 @@
         {
           "@type": "Question",
           "name": {{ item.q | jsonify }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | strip_newlines | strip | jsonify }} }
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | replace: "&gt;", ">" | replace: "&lt;", "<" | replace: "&amp;", "&" | replace: "&quot;", '"' | replace: "&#39;", "'" | strip_newlines | strip | jsonify }} }
         }{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]
     }
+    {%- endif %}
   ]
 }
 </script>
-{%- elsif page.collection == "remotes" or page.faq %}
-{%- comment -%} The platform pages, and any other page with a `faq` in its front matter. {%- endcomment %}
+{%- elsif page.layout == "page" or page.layout == "remote" or page.collection == "remotes" or page.faq %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -141,10 +238,35 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "{{ site.title }}", "item": "{{ '/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ '/' | absolute_url }}" },
+        {%- if page.collection == "remotes" or page.layout == "remote" %}
+        { "@type": "ListItem", "position": 2, "name": "Supported TVs", "item": "{{ '/#tvs' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ canonical }}" }
+        {%- else %}
         { "@type": "ListItem", "position": 2, "name": {{ page.title | jsonify }}, "item": "{{ canonical }}" }
+        {%- endif %}
       ]
-    },
+    }
+    {%- if page.schema_type == "ContactPage" %},
+    {
+      "@type": "ContactPage",
+      "@id": "{{ canonical }}#contactpage",
+      "url": {{ canonical | jsonify }},
+      "name": {{ full_title | jsonify }},
+      "description": {{ description | jsonify }},
+      "inLanguage": {{ html_lang | jsonify }},
+      "isPartOf": { "@id": "{{ '/' | absolute_url }}#website" },
+      "publisher": { "@id": "{{ '/' | absolute_url }}#organization" },
+      "mainEntity": {
+        "@type": "Organization",
+        "@id": "{{ '/' | absolute_url }}#organization",
+        "name": {{ site.title | jsonify }},
+        "url": "{{ '/' | absolute_url }}",
+        "email": {{ site.email | jsonify }}
+      }
+    }
+    {%- endif %}
+    {%- if page.faq and page.faq.size > 0 %},
     {
       "@type": "FAQPage",
       "mainEntity": [
@@ -152,12 +274,14 @@
         {
           "@type": "Question",
           "name": {{ item.q | jsonify }},
-          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | strip_newlines | strip | jsonify }} }
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | replace: "&gt;", ">" | replace: "&lt;", "<" | replace: "&amp;", "&" | replace: "&quot;", '"' | replace: "&#39;", "'" | strip_newlines | strip | jsonify }} }
         }{% unless forloop.last %},{% endunless %}
         {%- endfor %}
       ]
     }
+    {%- endif %}
   ]
 }
 </script>
 {%- endif %}
+{%- endunless %}

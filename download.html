@@ -1,0 +1,291 @@
+---
+layout: default
+title: Download
+description: Download TameTV for iPhone, iPad (iOS 17+), or Android (8.0+) from the App Store or Google Play.
+permalink: /download/
+smart_download: true
+---
+<section class="band download-band download-redirect-band">
+  <div class="container container--narrow">
+    <div class="download-stage download-redirect">
+      <img
+        class="download-stage__icon"
+        src="{{ '/assets/img/app-icon.webp' | relative_url }}"
+        alt=""
+        width="72"
+        height="72"
+        decoding="async"
+      >
+      <h1 data-dl-heading>Download TameTV</h1>
+      <p class="download-stage__sub" data-dl-sub>
+        Available for iPhone, iPad (iOS 17+), and Android (8.0+).
+      </p>
+
+      <p class="download-redirect__notice" data-dl-notice hidden></p>
+
+      <div class="download-redirect__primary" data-dl-primary hidden>
+        <a class="btn-ember" href="{{ '/#download' | relative_url }}" rel="noopener" data-dl-cta>Open store</a>
+      </div>
+
+      <div class="download-stage__badges download-redirect__badges">
+        {% include store-badge.html %}
+      </div>
+
+      <a class="download-redirect__home inline-link" href="{{ '/' | relative_url }}" data-dl-home>
+        Back to TameTV
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var state = window.__TAMETV_DOWNLOAD__ || { platform: "other", target: "", inAppBlocked: false };
+  var baseUrl = {{ site.baseurl | default: "" | jsonify }};
+  var badges = {
+    en: {
+      play: {{ '/assets/img/badges/google-play-en.webp' | relative_url | jsonify }},
+      apple: {{ '/assets/img/badges/app-store-en.svg' | relative_url | jsonify }},
+      appleWidth: 168
+    },
+    zh: {
+      play: {{ '/assets/img/badges/google-play-zh.webp' | relative_url | jsonify }},
+      apple: {{ '/assets/img/badges/app-store-zh.svg' | relative_url | jsonify }},
+      appleWidth: 152
+    },
+    ja: {
+      play: {{ '/assets/img/badges/google-play-ja.webp' | relative_url | jsonify }},
+      apple: {{ '/assets/img/badges/app-store-ja.svg' | relative_url | jsonify }},
+      appleWidth: 152
+    },
+    de: {
+      play: {{ '/assets/img/badges/google-play-de.webp' | relative_url | jsonify }},
+      apple: {{ '/assets/img/badges/app-store-de.svg' | relative_url | jsonify }},
+      appleWidth: 168
+    }
+  };
+  var copy = {
+    en: {
+      htmlLang: "en",
+      homeUrl: "{{ '/' | relative_url }}",
+      badgeLang: "en",
+      heading: "Download TameTV",
+      sub: "Available for iPhone, iPad (iOS 17+), and Android (8.0+).",
+      openingIos: "Opening the App Store\u2026 If nothing happened, use the button below.",
+      openingAndroid: "Opening Google Play\u2026 If nothing happened, use the button below.",
+      ctaIos: "Open in App Store",
+      ctaAndroid: "Open in Google Play",
+      inAppNotice: "This in-app browser may block store redirects. Tap the top-right menu (\u00b7\u00b7\u00b7) and choose Open in Browser to continue to Google Play.",
+      home: "Back to TameTV"
+    },
+    zh: {
+      htmlLang: "zh-Hans",
+      homeUrl: "{{ '/zh/' | relative_url }}",
+      badgeLang: "zh",
+      heading: "\u4e0b\u8f7d TameTV",
+      sub: "\u652f\u6301 iPhone\u3001iPad\uff08iOS 17+\uff09\u548c Android\uff088.0+\uff09\u3002",
+      openingIos: "\u6b63\u5728\u524d\u5f80 App Store\u2026 \u5982\u672a\u81ea\u52a8\u8df3\u8f6c\uff0c\u8bf7\u70b9\u51fb\u4e0b\u65b9\u6309\u94ae\u3002",
+      openingAndroid: "\u6b63\u5728\u524d\u5f80 Google Play\u2026 \u5982\u672a\u81ea\u52a8\u8df3\u8f6c\uff0c\u8bf7\u70b9\u51fb\u4e0b\u65b9\u6309\u94ae\u3002",
+      ctaIos: "\u524d\u5f80 App Store",
+      ctaAndroid: "\u524d\u5f80 Google Play",
+      inAppNotice: "\u5f53\u524d\u5185\u7f6e\u6d4f\u89c8\u5668\u53ef\u80fd\u62e6\u622a\u5e94\u7528\u5546\u5e97\u8df3\u8f6c\uff0c\u8bf7\u70b9\u51fb\u53f3\u4e0a\u89d2\u300c\u00b7\u00b7\u00b7\u300d\u9009\u62e9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u6253\u5f00\u300d\uff0c\u5373\u53ef\u81ea\u52a8\u8df3\u8f6c Google Play\u3002",
+      home: "\u8fd4\u56de TameTV \u5b98\u7f51"
+    },
+    "zh-hant": {
+      htmlLang: "zh-Hant",
+      homeUrl: "{{ '/zh-hant/' | relative_url }}",
+      badgeLang: "en",
+      heading: "\u4e0b\u8f09 TameTV",
+      sub: "\u652f\u63f4 iPhone\u3001iPad\uff08iOS 17+\uff09\u8207 Android\uff088.0+\uff09\u3002",
+      openingIos: "\u6b63\u5728\u524d\u5f80 App Store\u2026 \u5982\u672a\u81ea\u52d5\u8df3\u8f49\uff0c\u8acb\u9ede\u9078\u4e0b\u65b9\u6309\u9215\u3002",
+      openingAndroid: "\u6b63\u5728\u524d\u5f80 Google Play\u2026 \u5982\u672a\u81ea\u52d5\u8df3\u8f49\uff0c\u8acb\u9ede\u9078\u4e0b\u65b9\u6309\u9215\u3002",
+      ctaIos: "\u524d\u5f80 App Store",
+      ctaAndroid: "\u524d\u5f80 Google Play",
+      inAppNotice: "\u76ee\u524d\u7684\u5167\u5efa\u700f\u89bd\u5668\u53ef\u80fd\u6703\u963b\u64cb\u5546\u5e97\u8df3\u8f49\uff0c\u8acb\u9ede\u9078\u53f3\u4e0a\u89d2\u300c\u00b7\u00b7\u00b7\u300d\u4e26\u9078\u64c7\u300c\u5728\u700f\u89bd\u5668\u4e2d\u958b\u555f\u300d\uff0c\u5373\u53ef\u81ea\u52d5\u524d\u5f80 Google Play\u3002",
+      home: "\u8fd4\u56de TameTV \u5b98\u7db2"
+    },
+    ja: {
+      htmlLang: "ja",
+      homeUrl: "{{ '/ja/' | relative_url }}",
+      badgeLang: "ja",
+      heading: "TameTV\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9",
+      sub: "iPhone\u30fbiPad\uff08iOS 17\u4ee5\u964d\uff09\u3068Android\uff088.0\u4ee5\u964d\uff09\u306b\u5bfe\u5fdc\u3002",
+      openingIos: "App Store\u3092\u958b\u3044\u3066\u3044\u307e\u3059\u2026 \u81ea\u52d5\u3067\u958b\u304b\u306a\u3044\u5834\u5408\u306f\u4e0b\u306e\u30dc\u30bf\u30f3\u3092\u30bf\u30c3\u30d7\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+      openingAndroid: "Google Play\u3092\u958b\u3044\u3066\u3044\u307e\u3059\u2026 \u81ea\u52d5\u3067\u958b\u304b\u306a\u3044\u5834\u5408\u306f\u4e0b\u306e\u30dc\u30bf\u30f3\u3092\u30bf\u30c3\u30d7\u3057\u3066\u304f\u3060\u3055\u3044\u3002",
+      ctaIos: "App Store\u3092\u958b\u304f",
+      ctaAndroid: "Google Play\u3092\u958b\u304f",
+      inAppNotice: "\u30a2\u30d7\u30ea\u5185\u30d6\u30e9\u30a6\u30b6\u3067\u306f\u81ea\u52d5\u79fb\u52d5\u304c\u30d6\u30ed\u30c3\u30af\u3055\u308c\u308b\u3053\u3068\u304c\u3042\u308a\u307e\u3059\u3002\u53f3\u4e0a\u306e\u30e1\u30cb\u30e5\u30fc\u304b\u3089\u30d6\u30e9\u30a6\u30b6\u3067\u958b\u3044\u3066\u304f\u3060\u3055\u3044\u3002",
+      home: "TameTV \u30c8\u30c3\u30d7\u3078"
+    },
+    ko: {
+      htmlLang: "ko",
+      homeUrl: "{{ '/ko/' | relative_url }}",
+      badgeLang: "en",
+      heading: "TameTV \ub2e4\uc6b4\ub85c\ub4dc",
+      sub: "iPhone, iPad(iOS 17+) \ubc0f Android(8.0+)\uc5d0\uc11c \uc0ac\uc6a9\ud560 \uc218 \uc788\uc2b5\ub2c8\ub2e4.",
+      openingIos: "App Store\ub85c \uc774\ub3d9 \uc911\u2026 \uc790\ub3d9\uc73c\ub85c \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc544\ub798 \ubc84\ud2bc\uc744 \ub20c\ub7ec \uc8fc\uc138\uc694.",
+      openingAndroid: "Google Play\ub85c \uc774\ub3d9 \uc911\u2026 \uc790\ub3d9\uc73c\ub85c \uc5f4\ub9ac\uc9c0 \uc54a\uc73c\uba74 \uc544\ub798 \ubc84\ud2bc\uc744 \ub20c\ub7ec \uc8fc\uc138\uc694.",
+      ctaIos: "App Store \uc5f4\uae30",
+      ctaAndroid: "Google Play \uc5f4\uae30",
+      inAppNotice: "\uc571 \ub0b4 \ube0c\ub77c\uc6b0\uc800\uc5d0\uc11c\ub294 \uc2a4\ud1a0\uc5b4 \uc774\ub3d9\uc774 \ucc28\ub2e8\ub420 \uc218 \uc788\uc2b5\ub2c8\ub2e4. \uc624\ub978\ucabd \uc0c1\ub2e8 \uba54\ub274\uc5d0\uc11c \uae30\ubcf8 \ube0c\ub77c\uc6b0\uc800\ub85c \uc5f4\uc5b4 \uc8fc\uc138\uc694.",
+      home: "TameTV \ud648\uc73c\ub85c"
+    },
+    de: {
+      htmlLang: "de",
+      homeUrl: "{{ '/de/' | relative_url }}",
+      badgeLang: "de",
+      heading: "TameTV herunterladen",
+      sub: "F\u00fcr iPhone, iPad (iOS 17+) und Android (8.0+).",
+      openingIos: "App Store wird ge\u00f6ffnet\u2026 Falls nichts passiert, tippe unten auf den Button.",
+      openingAndroid: "Google Play wird ge\u00f6ffnet\u2026 Falls nichts passiert, tippe unten auf den Button.",
+      ctaIos: "Im App Store \u00f6ffnen",
+      ctaAndroid: "In Google Play \u00f6ffnen",
+      inAppNotice: "Dieser In-App-Browser blockiert m\u00f6glicherweise Store-Weiterleitungen. Tippe oben rechts auf das Men\u00fc und w\u00e4hle \u201eIm Browser \u00f6ffnen\u201c.",
+      home: "Zur\u00fcck zu TameTV"
+    },
+    fr: {
+      htmlLang: "fr",
+      homeUrl: "{{ '/fr/' | relative_url }}",
+      badgeLang: "en",
+      heading: "T\u00e9l\u00e9charger TameTV",
+      sub: "Disponible sur iPhone, iPad (iOS 17+) et Android (8.0+).",
+      openingIos: "Ouverture de l\u2019App Store\u2026 Si rien ne se passe, utilisez le bouton ci-dessous.",
+      openingAndroid: "Ouverture de Google Play\u2026 Si rien ne se passe, utilisez le bouton ci-dessous.",
+      ctaIos: "Ouvrir dans l\u2019App Store",
+      ctaAndroid: "Ouvrir dans Google Play",
+      inAppNotice: "Ce navigateur int\u00e9gr\u00e9 peut bloquer la redirection vers le store. Ouvrez le menu en haut \u00e0 droite et choisissez \u00ab Ouvrir dans le navigateur \u00bb.",
+      home: "Retour \u00e0 TameTV"
+    },
+    es: {
+      htmlLang: "es",
+      homeUrl: "{{ '/es/' | relative_url }}",
+      badgeLang: "en",
+      heading: "Descargar TameTV",
+      sub: "Disponible para iPhone, iPad (iOS 17+) y Android (8.0+).",
+      openingIos: "Abriendo el App Store\u2026 Si no se abre, usa el bot\u00f3n de abajo.",
+      openingAndroid: "Abriendo Google Play\u2026 Si no se abre, usa el bot\u00f3n de abajo.",
+      ctaIos: "Abrir en App Store",
+      ctaAndroid: "Abrir en Google Play",
+      inAppNotice: "Este navegador integrado puede bloquear los enlaces de la tienda. Toca el men\u00fa superior derecho y elige Abrir en el navegador.",
+      home: "Volver a TameTV"
+    },
+    "pt-br": {
+      htmlLang: "pt-BR",
+      homeUrl: "{{ '/pt-br/' | relative_url }}",
+      badgeLang: "en",
+      heading: "Baixar TameTV",
+      sub: "Dispon\u00edvel para iPhone, iPad (iOS 17+) e Android (8.0+).",
+      openingIos: "Abrindo a App Store\u2026 Se n\u00e3o abrir automaticamente, use o bot\u00e3o abaixo.",
+      openingAndroid: "Abrindo o Google Play\u2026 Se n\u00e3o abrir automaticamente, use o bot\u00e3o abaixo.",
+      ctaIos: "Abrir na App Store",
+      ctaAndroid: "Abrir no Google Play",
+      inAppNotice: "Este navegador integrado pode bloquear redirecionamentos para a loja. Toque no menu superior direito e escolha Abrir no navegador.",
+      home: "Voltar para o TameTV"
+    },
+    ru: {
+      htmlLang: "ru",
+      homeUrl: "{{ '/ru/' | relative_url }}",
+      badgeLang: "en",
+      heading: "\u0421\u043a\u0430\u0447\u0430\u0442\u044c TameTV",
+      sub: "\u0414\u043e\u0441\u0442\u0443\u043f\u043d\u043e \u0434\u043b\u044f iPhone, iPad (iOS 17+) \u0438 Android (8.0+).",
+      openingIos: "\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u043c App Store\u2026 \u0415\u0441\u043b\u0438 \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u043d\u0435 \u043f\u0440\u043e\u0438\u0437\u043e\u0448\u0451\u043b, \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u043d\u0438\u0436\u0435.",
+      openingAndroid: "\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u043c Google Play\u2026 \u0415\u0441\u043b\u0438 \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u043d\u0435 \u043f\u0440\u043e\u0438\u0437\u043e\u0448\u0451\u043b, \u043d\u0430\u0436\u043c\u0438\u0442\u0435 \u043a\u043d\u043e\u043f\u043a\u0443 \u043d\u0438\u0436\u0435.",
+      ctaIos: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0432 App Store",
+      ctaAndroid: "\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0432 Google Play",
+      inAppNotice: "\u0412\u0441\u0442\u0440\u043e\u0435\u043d\u043d\u044b\u0439 \u0431\u0440\u0430\u0443\u0437\u0435\u0440 \u043c\u043e\u0436\u0435\u0442 \u0431\u043b\u043e\u043a\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u0432 \u043c\u0430\u0433\u0430\u0437\u0438\u043d. \u041d\u0430\u0436\u043c\u0438\u0442\u0435 \u043c\u0435\u043d\u044e \u0432 \u043f\u0440\u0430\u0432\u043e\u043c \u0432\u0435\u0440\u0445\u043d\u0435\u043c \u0443\u0433\u043b\u0443 \u0438 \u0432\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u00ab\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0432 \u0431\u0440\u0430\u0443\u0437\u0435\u0440\u0435\u00bb.",
+      home: "\u0412\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u043d\u0430 TameTV"
+    },
+    id: {
+      htmlLang: "id",
+      homeUrl: "{{ '/id/' | relative_url }}",
+      badgeLang: "en",
+      heading: "Unduh TameTV",
+      sub: "Tersedia untuk iPhone, iPad (iOS 17+), dan Android (8.0+).",
+      openingIos: "Membuka App Store\u2026 Jika tidak terbuka otomatis, ketuk tombol di bawah.",
+      openingAndroid: "Membuka Google Play\u2026 Jika tidak terbuka otomatis, ketuk tombol di bawah.",
+      ctaIos: "Buka di App Store",
+      ctaAndroid: "Buka di Google Play",
+      inAppNotice: "Browser dalam aplikasi ini mungkin memblokir pengalihan toko. Ketuk menu kanan atas lalu pilih Buka di Browser untuk melanjutkan ke Google Play.",
+      home: "Kembali ke TameTV"
+    }
+  };
+
+  function localeFromReferrer() {
+    if (!document.referrer) return "";
+    try {
+      var ref = new URL(document.referrer);
+      if (ref.origin !== location.origin) return "";
+      var path = ref.pathname;
+      if (baseUrl && path.indexOf(baseUrl) === 0) {
+        path = path.slice(baseUrl.length);
+      }
+      var segment = (path.replace(/^\/+/, "").split("/")[0] || "").toLowerCase();
+      return Object.prototype.hasOwnProperty.call(copy, segment) ? segment : "";
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function resolveLocale() {
+    var fromRef = localeFromReferrer();
+    if (fromRef) return fromRef;
+    var langs = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) {
+      var tag = String(langs[i] || "").toLowerCase();
+      if (!tag) continue;
+      if (tag === "zh-tw" || tag === "zh-hk" || tag === "zh-mo" || tag.indexOf("zh-hant") === 0) return "zh-hant";
+      if (tag.indexOf("zh") === 0) return "zh";
+      if (tag.indexOf("pt") === 0) return "pt-br";
+      if (tag.indexOf("in") === 0 || tag.indexOf("id") === 0) return "id";
+      var primary = tag.split("-")[0];
+      if (Object.prototype.hasOwnProperty.call(copy, primary)) return primary;
+    }
+    return "en";
+  }
+
+  var locale = resolveLocale();
+  var t = copy[locale] || copy.en;
+  document.documentElement.lang = t.htmlLang;
+
+  var headingEl = document.querySelector("[data-dl-heading]");
+  var subEl = document.querySelector("[data-dl-sub]");
+  var noticeEl = document.querySelector("[data-dl-notice]");
+  var primaryEl = document.querySelector("[data-dl-primary]");
+  var ctaEl = document.querySelector("[data-dl-cta]");
+  var homeEl = document.querySelector("[data-dl-home]");
+
+  if (headingEl) headingEl.textContent = t.heading;
+  if (homeEl) {
+    homeEl.textContent = t.home;
+    homeEl.setAttribute("href", t.homeUrl);
+  }
+
+  var badgeSet = badges[t.badgeLang] || badges.en;
+  var playImg = document.querySelector(".download-redirect__badges .store-play img");
+  if (playImg) playImg.setAttribute("src", badgeSet.play);
+  var appleImg = document.querySelector(".download-redirect__badges .store-badge img");
+  if (appleImg) {
+    appleImg.setAttribute("src", badgeSet.apple);
+    appleImg.setAttribute("width", String(badgeSet.appleWidth));
+  }
+
+  if (state.inAppBlocked) {
+    if (subEl) subEl.textContent = t.sub;
+    if (noticeEl) {
+      noticeEl.textContent = t.inAppNotice;
+      noticeEl.hidden = false;
+    }
+  } else if (state.target) {
+    if (subEl) subEl.textContent = state.platform === "ios" ? t.openingIos : t.openingAndroid;
+    if (ctaEl && primaryEl) {
+      ctaEl.setAttribute("href", state.target);
+      ctaEl.textContent = state.platform === "ios" ? t.ctaIos : t.ctaAndroid;
+      primaryEl.hidden = false;
+    }
+  } else if (subEl) {
+    subEl.textContent = t.sub;
+  }
+})();
+</script>

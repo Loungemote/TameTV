@@ -1,41 +1,77 @@
-{%- comment -%} On a translated home page (page.i18n) the menu uses that page's text and its own sections. {%- endcomment -%}
 {%- assign t = site.data.home[page.i18n].nav | default: site.data.home.en.nav -%}
-{%- assign f = site.data.home[page.i18n].footer | default: site.data.home.en.footer -%}
 {%- assign home = '/' | relative_url -%}
 {%- assign here = home -%}
-{%- if page.i18n %}{% assign here = page.url | relative_url %}{% endif -%}
+{%- assign download_href = '/#download' | relative_url -%}
+{%- if page.i18n -%}
+  {%- assign here = page.url | relative_url -%}
+  {%- assign download_href = '#download' -%}
+{%- endif -%}
+{%- assign current_i18n = page.i18n | default: "en" -%}
+{%- assign current_lang = "English" %}{%- assign short_lang = "EN" -%}
+{%- for lang in site.data.languages -%}
+  {%- if current_i18n == lang.i18n -%}
+    {%- assign current_lang = lang.label -%}
+    {%- assign short_lang = lang.short -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
 <header class="site-header" data-header>
-  <div class="container site-header__inner">
-    <a class="brand" href="{{ here }}" aria-label="{{ site.title | escape }}">
-      {% include logo.html id="header" size=30 %}
-      <span>{{ site.title | escape }}</span>
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
-      <span class="visually-hidden">{{ t.menu | default: "Menu" }}</span>
-      <span class="nav-toggle__bars" aria-hidden="true"><i></i><i></i></span>
-    </button>
-    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
-      <ul>
-        <li><a href="{{ here }}#tune-up">{{ t.tune }}</a></li>
-        <li><a href="{{ here }}#family">{{ t.family }}</a></li>
-        <li><a href="{{ here }}#features">{{ t.features }}</a></li>
-        <li><a href="{{ here }}#tvs">{{ t.tvs }}</a></li>
-        <li><a href="{{ here }}#pro">{{ t.pro }}</a></li>
-        <li><a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}{% if page.i18n and page.i18n != "en" %} hreflang="en"{% endif %}>{{ t.support }}</a></li>
-      </ul>
-      {%- comment -%} The language menu: each language's home page. English pages without a translation link to them too. {%- endcomment %}
-      {%- assign current = "English" %}{% assign short = "EN" %}
-      {%- for lang in site.data.languages %}{% if page.i18n == lang.i18n %}{% assign current = lang.label %}{% assign short = lang.short %}{% endif %}{% endfor %}
-      <details class="lang" data-lang>
-        <summary aria-label="{{ f.language | escape }}: {{ current }}">{% include icon.html name="globe" %}<span aria-hidden="true">{{ short }}</span></summary>
-        <ul class="lang__menu">
-          <li><a href="{{ home }}" hreflang="en" lang="en"{% if page.i18n == nil or page.i18n == "en" %} aria-current="true"{% endif %}>English</a></li>
-          {%- for lang in site.data.languages %}
-          <li><a href="{{ lang.url | relative_url }}" hreflang="{{ lang.hreflang }}" lang="{{ lang.hreflang }}"{% if page.i18n == lang.i18n %} aria-current="true"{% endif %}>{{ lang.label }}</a></li>
-          {%- endfor %}
-        </ul>
-      </details>
-      <a class="button button--ember button--small" href="{{ here }}#download" data-get-app data-ios="{{ site.app_store_url | escape }}" data-android="{{ site.google_play_url | escape }}">{{ t.get }}</a>
-    </nav>
+  <div class="site-header__bar">
+    <div class="container site-header__inner">
+      <a class="brand" href="{{ here }}">
+        {% include logo.html id="header" size=28 %}
+        <span class="brand__name">{{ site.title | escape }}</span>
+      </a>
+
+      <nav class="site-nav" aria-label="{{ t.primary_label | default: 'Primary' | escape }}">
+        <button
+          class="nav-toggle"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          {% include icon.html name="menu" %}
+          <span class="visually-hidden">{{ t.menu | default: "Menu" }}</span>
+        </button>
+
+        <div id="site-menu" class="site-menu" popover="auto" data-nav-menu>
+          <ul class="site-menu__list">
+            <li><a href="{{ here }}#features">{{ t.features | default: "Features" }}</a></li>
+            <li><a href="{{ here }}#tvs">{{ t.tvs | default: "TVs" }}</a></li>
+            <li><a href="{{ here }}#pricing">{{ t.pricing | default: "Pricing" }}</a></li>
+            <li><a href="{{ '/support/' | relative_url }}"{% if page.url == '/support/' %} aria-current="page"{% endif %}{% if page.i18n and page.i18n != "en" %} hreflang="en"{% endif %}>{{ t.support | default: "Support" }}</a></li>
+          </ul>
+
+          <a class="header-cta" href="{{ download_href }}">
+            <span>{{ t.download | default: "Download" }}</span>
+            {% include icon.html name="download" %}
+          </a>
+
+          <div class="lang-picker" data-lang-picker>
+            <button
+              class="lang-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label="{{ t.language | default: 'Language' | escape }}: {{ current_lang }}"
+              popovertarget="lang-menu"
+              data-lang-trigger
+            >
+              {% include icon.html name="translate" class="lang-trigger__icon" %}
+              <span aria-hidden="true">{{ short_lang }}</span>
+              {% include icon.html name="chev-down" class="lang-trigger__chev" %}
+            </button>
+            <ul id="lang-menu" class="lang-menu" data-lang-menu>
+              {%- for lang in site.data.languages %}
+              <li><a href="{{ lang.url | relative_url }}" hreflang="{{ lang.hreflang }}" lang="{{ lang.hreflang }}"{% if page.i18n == lang.i18n %} aria-current="true"{% endif %}>{{ lang.label }}</a></li>
+              {%- endfor %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
   </div>
 </header>

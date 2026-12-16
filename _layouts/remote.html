@@ -1,10 +1,6 @@
 ---
 layout: page
 ---
-{%- comment -%}
-  One TV platform (_remotes/*.md). The file's Markdown is the guide; this layout adds the platform's FAQ
-  (front matter `faq`, also the FAQPage structured data in head.html), links to the other platforms and the download.
-{%- endcomment -%}
 {{ content }}
 
 {%- if page.faq %}
@@ -16,8 +12,8 @@ layout: page
 {%- endif %}
 
 <h2 id="download">Get TameTV</h2>
-<p>The basic remote is free, with no ads and no account. TameTV Pro adds voice search, the phone keyboard, apps, the touchpad, casting, Quiet Ads and more. Android needs Android 8.0 or later. iPhone and iPad need iOS 17 or iPadOS 17 or later.</p>
-{% include store-badge.html %}
+<p>Start free with daily basic remote presses, Privacy Tune-up, and the Simple layout, with no ads and no account. TameTV Pro adds unlimited remote control, voice search, the phone keyboard, apps, the touchpad, casting, Quiet Ads, and more. Android needs Android 8.0 or later. iPhone and iPad need iOS 17 or iPadOS 17 or later.</p>
+{% include store-badge.html lazy=true %}
 
 <h2 id="other-tvs">Other TVs</h2>
 <ul>

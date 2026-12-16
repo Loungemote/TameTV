@@ -1,1140 +1,895 @@
-// TameTV site: progressive enhancement only. Every page works and reads in full without this file. With it, the
-// hero's remote drives the TV beside it, sections come in as they scroll into view, and looping art rests while it's
-// off screen. With Reduce Motion on, every state still changes but nothing travels.
-(function () {
+/* TameTV Web v2: Progressive Enhancement & Live 1.6.3 Interactive Stage
+   1. Sticky header fallback + daylight adaptation over Grandparent Mode band
+   2. Responsive navbar popover & language picker sync + anchor-positioning fallback
+   3. Live 1.6.3 Remote + 4K OLED TV interactive stage (Remote, Touchpad, Apps, Cast, Keyboard)
+   4. Accessible Everyday Speed showcase tabs with ambient mood sync */
+
+(() => {
   "use strict";
 
-  var root = document.documentElement;
-  if (!root.classList.contains("js")) {
-    // The head gave up waiting for this script (slow network) and showed everything; keep it shown.
-    root.classList.add("js", "is-late");
-  }
-  root.classList.add("is-live");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var canObserve = "IntersectionObserver" in window;
-
-  function calm() {
-    return motionQuery.matches;
-  }
-
-  function $(selector, scope) {
-    return (scope || document).querySelector(selector);
-  }
-
-  function $$(selector, scope) {
-    return Array.prototype.slice.call((scope || document).querySelectorAll(selector));
-  }
-
-  function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
+  /* ------------------------------------------------------------------ 1. Sticky Header & Light Band */
+  const header = document.querySelector("[data-header]");
+  const sentinel = document.querySelector("[data-header-sentinel]");
+  if (header && sentinel) {
+    const useStuckFallback = !CSS.supports("container-type", "scroll-state");
+    const syncScrolled = (scrolled) => {
+      header.classList.toggle("is-scrolled", scrolled);
+      if (useStuckFallback) header.classList.toggle("is-stuck", scrolled);
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        syncScrolled(!entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    observer.observe(sentinel);
+    syncScrolled(window.scrollY > 4);
   }
 
-  function easeOut(p) {
-    return 1 - Math.pow(1 - p, 3);
-  }
-
-  function restart(el, className) {
-    el.classList.remove(className);
-    void el.offsetWidth;
-    el.classList.add(className);
-  }
-
-  // ---------------------------------------------------------------- header
-
-  var header = $("[data-header]");
-  var toggle = $("[data-nav-toggle]");
-  var nav = $("[data-nav]");
-
-  // Over the family section's light sheet the header turns light too, so its links stay readable.
-  var daySheet = $(".family__sheet");
-
-  if (header) {
-    var scrolled = null;
-    var day = null;
-    var onScroll = function () {
-      var now = window.scrollY > 8;
-      if (now !== scrolled) {
-        scrolled = now;
-        header.classList.toggle("is-scrolled", now);
-      }
-      if (daySheet) {
-        var box = daySheet.getBoundingClientRect();
-        var under = box.top < 32 && box.bottom > 32;
-        if (under !== day) {
-          day = under;
-          header.classList.toggle("is-day", under);
-        }
+  const lightBand = document.querySelector("[data-light-band]");
+  if (header && lightBand) {
+    let ticking = false;
+    const updateHeaderTheme = () => {
+      ticking = false;
+      const rect = lightBand.getBoundingClientRect();
+      const headerHeight = header.offsetHeight || 64;
+      const overLight = rect.top <= headerHeight + 2 && rect.bottom >= headerHeight * 0.5;
+      header.classList.toggle("is-over-light", overLight);
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateHeaderTheme);
       }
     };
-    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    updateHeaderTheme();
   }
 
-  function setNav(open) {
-    nav.classList.toggle("is-open", open);
-    header.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", String(open));
+  /* ------------------------------------------------------------------ 2. Responsive Navbar & Language Picker */
+  const navMenu = document.querySelector("[data-nav-menu]");
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const langTrigger = document.querySelector("[data-lang-trigger]");
+  const langMenu = document.querySelector("[data-lang-menu]");
+  const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+  const supportsAnchorArea = CSS.supports("position-area", "block-end");
+  const wideQuery = window.matchMedia("(min-width: 768px)");
+
+  function positionLangFallback() {
+    if (!langTrigger || !langMenu || supportsAnchorArea || !wideQuery.matches) return;
+    const rect = langTrigger.getBoundingClientRect();
+    const menuRect = langMenu.getBoundingClientRect();
+    const gap = 8;
+    let top = rect.bottom + gap;
+    if (top + menuRect.height > window.innerHeight - 12) {
+      top = Math.max(12, rect.top - menuRect.height - gap);
+    }
+    const left = Math.max(
+      12,
+      Math.min(rect.right - menuRect.width, window.innerWidth - menuRect.width - 12)
+    );
+    langMenu.style.top = `${top}px`;
+    langMenu.style.left = `${left}px`;
   }
 
-  if (toggle && nav && header) {
-    toggle.addEventListener("click", function () {
-      setNav(toggle.getAttribute("aria-expanded") !== "true");
+  function syncNavLayout() {
+    const isWide = wideQuery.matches;
+
+    if (navMenu) {
+      if (isWide) {
+        if (navMenu.matches?.(":popover-open")) navMenu.hidePopover?.();
+        navMenu.removeAttribute("popover");
+        navToggle?.setAttribute("aria-expanded", "false");
+      } else if (supportsPopover) {
+        navMenu.setAttribute("popover", "auto");
+      }
+    }
+
+    if (langMenu && langTrigger) {
+      langMenu.style.top = "";
+      langMenu.style.left = "";
+      if (isWide && supportsPopover) {
+        langMenu.setAttribute("popover", "auto");
+        langMenu.hidden = false;
+      } else {
+        if (langMenu.matches?.(":popover-open")) langMenu.hidePopover?.();
+        langMenu.removeAttribute("popover");
+        langMenu.hidden = true;
+      }
+      langTrigger.setAttribute("aria-expanded", "false");
+    }
+  }
+
+  if (navMenu && navToggle) {
+    navMenu.addEventListener("toggle", (event) => {
+      navToggle.setAttribute("aria-expanded", String(event.newState === "open"));
     });
-    nav.addEventListener("click", function (event) {
-      if (event.target.closest("a")) setNav(false);
-    });
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
-        setNav(false);
-        toggle.focus();
+
+    navMenu.addEventListener("click", (event) => {
+      const link = event.target.closest("a");
+      if (link && !wideQuery.matches && navMenu.matches?.(":popover-open")) {
+        navMenu.hidePopover?.();
       }
     });
-    var wide = window.matchMedia("(min-width: 1081px)");
-    if (wide.addEventListener) {
-      wide.addEventListener("change", function () {
-        if (wide.matches) setNav(false);
+
+    if (!supportsPopover) {
+      navToggle.addEventListener("click", () => {
+        const open = navToggle.getAttribute("aria-expanded") === "true";
+        navMenu.classList.toggle(":popover-open", !open);
+        navToggle.setAttribute("aria-expanded", String(!open));
       });
     }
   }
 
-  // On a phone, Get the app opens this phone's store; elsewhere it scrolls to the store badges and QR codes.
-  var agent = navigator.userAgent;
-  var onIOS = /iPhone|iPad|iPod/.test(agent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var onAndroid = /Android/.test(agent);
-  $$("[data-get-app]").forEach(function (link) {
-    var store = onIOS ? link.getAttribute("data-ios") : onAndroid ? link.getAttribute("data-android") : "";
-    if (store) {
-      link.href = store;
-      link.rel = "noopener";
-    }
+  if (langTrigger && langMenu) {
+    langMenu.addEventListener("toggle", (event) => {
+      const open = event.newState === "open";
+      langTrigger.setAttribute("aria-expanded", String(open));
+      if (open) positionLangFallback();
+    });
+
+    langTrigger.addEventListener("click", () => {
+      if (!wideQuery.matches || !supportsPopover) {
+        const nextHidden = !langMenu.hidden;
+        langMenu.hidden = nextHidden;
+        langTrigger.setAttribute("aria-expanded", String(!nextHidden));
+      }
+    });
+  }
+
+  syncNavLayout();
+  wideQuery.addEventListener("change", syncNavLayout);
+  window.addEventListener("resize", () => {
+    if (langMenu?.matches?.(":popover-open")) positionLangFallback();
   });
 
-  // The language menu closes on a click elsewhere and on Escape.
-  var lang = $("[data-lang]");
-  if (lang) {
-    document.addEventListener("click", function (event) {
-      if (lang.open && !lang.contains(event.target)) lang.open = false;
-    });
-    lang.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && lang.open) {
-        event.stopPropagation();
-        lang.open = false;
-        $("summary", lang).focus();
-      }
-    });
-  }
+  /* ------------------------------------------------------------------ 3. Live 1.6.3 Interactive Stage */
+  const stage = document.querySelector("[data-live-stage]");
+  if (stage) {
+    const tvName = stage.dataset.tvName || "OLED TV";
+    const stageTabs = Array.from(stage.querySelectorAll("[data-stage-tab]"));
+    const stagePanels = Array.from(stage.querySelectorAll("[data-stage-panel]"));
+    const phoneTabs = Array.from(stage.querySelectorAll("[data-phone-tab]"));
+    const signalPulse = stage.querySelector("[data-signal-pulse]");
 
-  // The menu marks the section on screen (home pages: the links to this page's own sections).
-  if (nav && canObserve) {
-    var spied = [];
-    $$("a[href*='#']", nav).forEach(function (link) {
-      if (link.pathname !== window.location.pathname || link.hash === "#download") return;
-      var section = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      if (section) spied.push({ link: link, section: section, on: false });
-    });
-    if (spied.length) {
-      var spy = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            spied.forEach(function (item) {
-              if (item.section === entry.target) item.on = entry.isIntersecting;
-            });
-          });
-          spied.forEach(function (item) {
-            item.link.classList.toggle("is-current", item.on);
-          });
-        },
-        { rootMargin: "-45% 0px -50% 0px" }
-      );
-      spied.forEach(function (item) {
-        spy.observe(item.section);
-      });
+    // TV elements
+    const tvEl = stage.querySelector("[data-oled-tv]");
+    const tvArts = Array.from(stage.querySelectorAll("[data-tv-art]"));
+    const tvOsdTop = stage.querySelector("[data-tv-osd-top]");
+    const tvVol = stage.querySelector("[data-tv-vol]");
+    const tvVolFill = stage.querySelector("[data-tv-vol-fill]");
+    const tvVolNum = stage.querySelector("[data-tv-vol-num]");
+    const tvBannerTile = stage.querySelector("[data-tv-banner-tile]");
+    const tvBannerName = stage.querySelector("[data-tv-banner-name]");
+    const tvSearchText = stage.querySelector("[data-tv-search-text]");
+    const tvCastLabel = stage.querySelector("[data-tv-cast-label]");
+    const tvScrubber = stage.querySelector("[data-tv-scrubber]");
+    const tvProgress = stage.querySelector("[data-tv-progress]");
+    const tvTime = stage.querySelector("[data-tv-time]");
+    const tvCards = Array.from(stage.querySelectorAll("[data-tv-card]"));
+
+    // Remote view elements
+    const receiptEl = stage.querySelector("[data-receipt]");
+    const appsReceiptEl = stage.querySelector("[data-apps-receipt]");
+    const statusPill = stage.querySelector("[data-status-pill]");
+    const statusText = stage.querySelector("[data-status-text]");
+    const connectedLabel = statusText ? statusText.textContent : "Connected";
+    const powerBtn = stage.querySelector('[data-act="power"]');
+    const inputBtn = stage.querySelector("[data-input-label]");
+    const sleepBtn = stage.querySelector("[data-sleep-label]");
+    const chToggleBtn = stage.querySelector('[data-act="toggle-ch"]');
+    const muteBtn = stage.querySelector('[data-act="mute"]');
+    const mediaPill = stage.querySelector("[data-media-pill]");
+    const chPill = stage.querySelector("[data-ch-pill]");
+    const micBtn = stage.querySelector('[data-act="mic"]');
+    const centerEl = stage.querySelector("[data-center-mode]");
+    const dpadEl = stage.querySelector("[data-dpad]");
+    const touchpadEl = stage.querySelector("[data-touchpad]");
+    const touchpadCursor = stage.querySelector("[data-touchpad-cursor]");
+    const touchpadTrail = stage.querySelector("[data-touchpad-trail]");
+    const padToggleBtn = stage.querySelector('[data-act="toggle-pad"]');
+
+    // Cast & Keyboard elements
+    const castPreviewImg = stage.querySelector("[data-cast-preview-img]");
+    const castCountEl = stage.querySelector("[data-cast-count]");
+    const castThumbs = Array.from(stage.querySelectorAll("[data-cast-idx]"));
+    const castToggleBtn = stage.querySelector("[data-cast-toggle]");
+    const kbInput = stage.querySelector("[data-kb-input]");
+    const kbModes = Array.from(stage.querySelectorAll("[data-kb-type]"));
+
+    const stageI18nEl = stage.querySelector("[data-stage-i18n]");
+    let rawStageI18n = {};
+    if (stageI18nEl) {
+      try {
+        rawStageI18n = JSON.parse(stageI18nEl.textContent || "{}") || {};
+      } catch (_) {
+        rawStageI18n = {};
+      }
     }
-  }
-
-  // ---------------------------------------------------------------- reveal on scroll
-
-  function reveal(el) {
-    el.classList.add("is-in");
-  }
-
-  var revealables = $$("[data-reveal]");
-  if (!canObserve || root.classList.contains("is-late")) {
-    revealables.forEach(reveal);
-  } else {
-    var revealer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          reveal(entry.target);
-          revealer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -12% 0px" }
-    );
-    revealables.forEach(function (el) {
-      revealer.observe(el);
-    });
-
-    // Looping art rests while it's off screen.
-    var rester = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          entry.target.classList.toggle("is-away", !entry.isIntersecting);
-        });
-      },
-      { rootMargin: "10% 0px" }
-    );
-    revealables.concat($$(".hero, .brands")).forEach(function (el) {
-      rester.observe(el);
-    });
-  }
-
-  // ---------------------------------------------------------------- the family sheet rises into place
-
-  var sheetSection = $("[data-sheet]");
-  var sheet = sheetSection && $(".family__sheet", sheetSection);
-  if (sheet) {
-    var sheetQueued = false;
-    var drawSheet = function () {
-      sheetQueued = false;
-      if (calm()) {
-        sheet.style.removeProperty("--sheet");
-        return;
-      }
-      var top = sheetSection.getBoundingClientRect().top;
-      var height = window.innerHeight;
-      if (top > height * 1.2 || top < -height) return;
-      var p = clamp((height - top) / (height * 0.7), 0, 1);
-      sheet.style.setProperty("--sheet", (0.94 + 0.06 * easeOut(p)).toFixed(4));
+    const ui = {
+      sleep_chip: "Sleep",
+      standby: "Standby",
+      awake_fmt: "{tv} awake",
+      standby_fmt: "{tv} standby",
+      sleep_off: "Sleep timer off",
+      sleep_set_fmt: "Sleep timer {time}",
+      sleep_osd_off: "Sleep off",
+      sleep_osd_fmt: "Sleep {time}",
+      channel_fmt: "Channel {ch}",
+      ch_osd_fmt: "CH {ch}",
+      ch_rocker: "Channel rocker",
+      media_controls: "Media controls",
+      muted: "Muted",
+      volume_fmt: "Volume {vol}",
+      opened_fmt: "Opened {app}",
+      back: "Back",
+      home: "Home",
+      playing: "Playing",
+      paused: "Paused",
+      rewind: "Rewind 10s",
+      forward: "Forward 10s",
+      voice_sample: "Voice: Sci-Fi movies",
+      touchpad: "Swipe touchpad",
+      dpad: "D-pad",
+      slideshow_paused: "Slideshow paused",
+      slideshow_playing: "Slideshow playing",
+      ...rawStageI18n,
     };
-    var queueSheet = function () {
-      if (sheetQueued) return;
-      sheetQueued = true;
-      window.requestAnimationFrame(drawSheet);
-    };
-    window.addEventListener("scroll", queueSheet, { passive: true });
-    window.addEventListener("resize", queueSheet);
-    drawSheet();
-  }
+    const fmt = (tpl, val) => String(tpl).replace(/%?\{[^}]+\}|%[sd]/g, String(val));
 
-  // ---------------------------------------------------------------- pointer light on the TV cards
-
-  if (window.matchMedia("(hover: hover)").matches) {
-    $$(".platform").forEach(function (card) {
-      card.addEventListener("pointermove", function (event) {
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", event.clientX - rect.left + "px");
-        card.style.setProperty("--my", event.clientY - rect.top + "px");
-      });
-    });
-  }
-
-  // ---------------------------------------------------------------- text pages: the section in view in the contents
-
-  var tocLinks = $$(".toc a");
-  if (tocLinks.length && canObserve) {
-    var byId = {};
-    tocLinks.forEach(function (link) {
-      byId[decodeURIComponent(link.hash.slice(1))] = link;
-    });
-    var tocSpy = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          tocLinks.forEach(function (link) {
-            link.classList.remove("is-active");
-          });
-          byId[entry.target.id].classList.add("is-active");
-        });
-      },
-      { rootMargin: "-15% 0px -70% 0px" }
-    );
-    Object.keys(byId).forEach(function (id) {
-      var heading = document.getElementById(id);
-      if (heading) tocSpy.observe(heading);
-    });
-  }
-
-  // ---------------------------------------------------------------- the hero: a remote that drives the TV
-
-  var demo = $("[data-demo]");
-  if (demo) initDemo(demo);
-
-  function initDemo(demo) {
-    var tv = $("[data-tv]", demo);
-    var screen = $("[data-screen]", demo);
-    var remote = $("[data-remote]", demo);
-    var feature = $("[data-feature]", demo);
-    var tiles = $$("[data-tile]", demo);
-    var nexts = $$("[data-next]", demo);
-    var player = $("[data-player]", demo);
-    var finger = $("[data-finger]", demo);
-    var live = $("[data-live]", demo);
-    var glow = $("[data-glow]", demo);
-    var search = $("[data-search]", demo);
-    var searchText = $("[data-search-text]", demo);
-    var results = $$("[data-result]", demo);
-    var touchpad = $("[data-touchpad]", demo);
-    var appsheet = $("[data-appsheet]", demo);
-    var appButtons = $$("button", appsheet);
-    var tip = $("[data-tip]", demo);
-    var acts = {};
-    $$("[data-act]", demo).forEach(function (button) {
-      acts[button.getAttribute("data-act")] = button;
-    });
-    var out = {
-      playerApp: $("[data-player-app]", demo),
-      playerProgress: $("[data-progress]", demo),
-      playerTime: $("[data-player-time]", demo),
-      playerState: $("[data-player-state]", demo),
-      volumeLevel: $("[data-osd-level]", demo),
-      volumeNumber: $("[data-osd-num]", demo),
-      channel: $("[data-osd-channel]", demo),
-      seek: $("[data-osd-seek]", demo),
-      status: $("[data-status-text]", demo),
-      receipt: $("[data-receipt-text]", demo),
-      playingTile: $("[data-playing-tile]", demo),
-      playingApp: $("[data-playing-app]", demo),
-      playingProgress: $("[data-playing-progress]", demo),
-      playingTime: $("[data-playing-time]", demo)
-    };
-    var osd = {
-      volume: $("[data-osd=volume]", demo),
-      channel: $("[data-osd=channel]", demo),
-      seek: $("[data-osd=seek]", demo)
-    };
-    var words = {
-      heard: demo.getAttribute("data-heard"),
-      volume: demo.getAttribute("data-volume"),
-      muted: demo.getAttribute("data-muted"),
-      asleep: demo.getAttribute("data-asleep"),
-      connected: demo.getAttribute("data-status"),
-      listening: demo.getAttribute("data-listening"),
-      said: demo.getAttribute("data-said"),
-      saidNote: demo.getAttribute("data-said-note"),
-      typed: demo.getAttribute("data-typed"),
-      typedNote: demo.getAttribute("data-typed-note"),
-      more: demo.getAttribute("data-more")
-    };
-    var keys = {};
-    $$("[data-key]", demo).forEach(function (button) {
-      keys[button.getAttribute("data-key")] = button;
-    });
-
-    // The app's Demo TV apps (AppModel.demoApps), with where each one's show is up to.
-    var APPS = [
-      { name: "Streamly", a: "#ff6b7f", b: "#b3203f", at: 2530, length: 5880 },
-      { name: "Tubeview", a: "#6d95ff", b: "#2f47c4", at: 384, length: 880 },
-      { name: "Cinemo", a: "#b28bff", b: "#6231cf", at: 4325, length: 7440 },
-      { name: "Kidzone", a: "#6fe0a8", b: "#1c8f62", at: 512, length: 1320 }
+    const APPS = [
+      { name: "Streamly", cls: "r-app__tile--streamly" },
+      { name: "Tubeview", cls: "r-app__tile--tubeview" },
+      { name: "Cinemo", cls: "r-app__tile--cinemo" },
+      { name: "Kidzone", cls: "r-app__tile--kidzone" },
+      { name: "Newsnow", cls: "r-app__tile--newsnow" },
+      { name: "Soundwave", cls: "r-app__tile--soundwave" },
+      { name: "Fitloop", cls: "r-app__tile--fitloop" },
+      { name: "Gamebox", cls: "r-app__tile--gamebox" },
     ];
-    var NEXT_APP = [1, 0, 3]; // whose show each "continue watching" tile is
-    var GLOW_AT = { up: ["50%", "18%"], down: ["50%", "82%"], left: ["18%", "50%"], right: ["82%", "50%"], ok: ["50%", "50%"] };
-    var REPEATS = { up: 1, down: 1, left: 1, right: 1, volup: 1, voldown: 1, rewind: 1, forward: 1 };
-    var SHORTCUTS = {
-      ArrowUp: "up",
-      ArrowDown: "down",
-      ArrowLeft: "left",
-      ArrowRight: "right",
-      Escape: "back",
-      Backspace: "back",
-      h: "home",
-      H: "home",
-      m: "mute",
-      M: "mute",
-      "+": "volup",
-      "=": "volup",
-      "-": "voldown",
-      _: "voldown"
-    };
+    const INPUTS = ["HDMI 2", "Apple TV", "HDMI 1"];
+    const SLEEPS = [ui.sleep_chip || "Sleep", "30 min", "60 min"];
+    const CAST_ARTS = ["road", "alpine", "cosmos"];
 
-    var state = {
-      on: true,
-      playing: -1, // the app on screen, or -1 for the TV's home screen
-      paused: false,
-      last: 0, // the app the remote's Now Playing card shows
-      row: 1, // 0 the featured banner, 1 apps, 2 continue watching
-      col: 0,
-      cols: [0, 0, 0],
-      featureApp: 0,
-      volume: 18,
+    const state = {
+      mode: "remote",
+      power: true,
+      volume: 48,
       muted: false,
-      channel: 1,
-      search: false, // the TV's search is open
-      result: 0 // the search result in focus
+      channel: 12,
+      inputIdx: 0,
+      sleepIdx: 0,
+      chMode: false,
+      touchpad: false,
+      focusedCard: 2,
+      activeApp: 2,
+      playing: true,
+      progress: 0.36,
+      castIdx: 1,
+      castTimer: null,
+      kbPassword: false,
     };
-    var mode = "dpad"; // what the pad shows: the D-pad, the touchpad or the apps
 
-    function clock(seconds) {
-      var h = Math.floor(seconds / 3600);
-      var m = Math.floor((seconds % 3600) / 60);
-      var s = Math.floor(seconds % 60);
-      return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    const appButtons = Array.from(stage.querySelectorAll("[data-launch-app]"));
+
+    let osdTimer = null;
+    let volTimer = null;
+    let scrubTimer = null;
+    let receiptTimer = null;
+    let micTimer = null;
+
+    function firePulse() {
+      if (!signalPulse || reducedMotion.matches) return;
+      signalPulse.classList.remove("is-pulsing");
+      void signalPulse.offsetWidth;
+      signalPulse.classList.add("is-pulsing");
     }
 
-    // -------------------------------------------------------------- what the TV shows
-
-    function focused() {
-      if (state.row === 0) return feature;
-      return state.row === 1 ? tiles[state.col] : nexts[state.col];
-    }
-
-    function focusedApp() {
-      if (state.row === 0) return state.featureApp;
-      return state.row === 1 ? state.col : NEXT_APP[state.col];
-    }
-
-    function paint(app) {
-      demo.style.setProperty("--fa", APPS[app].a);
-      demo.style.setProperty("--fb", APPS[app].b);
-    }
-
-    function drawFocus() {
-      [feature].concat(tiles, nexts).forEach(function (el) {
-        el.classList.remove("is-focus");
-      });
-      focused().classList.add("is-focus");
-      if (state.row !== 0) state.featureApp = focusedApp();
-      if (state.playing < 0) paint(focusedApp());
-    }
-
-    function bump(direction, el) {
-      el = el || focused();
-      var by = { left: ["-0.9cqw", "0"], right: ["0.9cqw", "0"], up: ["0", "-0.9cqw"], down: ["0", "0.9cqw"] }[direction];
-      el.style.setProperty("--bx", by[0]);
-      el.style.setProperty("--by", by[1]);
-      restart(el, "is-bump");
-    }
-
-    function rowLength(row) {
-      return row === 0 ? 1 : row === 1 ? tiles.length : nexts.length;
-    }
-
-    function move(direction) {
-      var row = state.row + (direction === "down" ? 1 : direction === "up" ? -1 : 0);
-      var col = state.col + (direction === "right" ? 1 : direction === "left" ? -1 : 0);
-      if (row !== state.row) {
-        if (row < 0 || row > 2) return bump(direction);
-        if (row === 0) col = 0;
-        else if (state.row === 0) col = state.cols[row];
-        else col = Math.min(rowLength(row) - 1, Math.round(((state.col + 0.5) * rowLength(row)) / rowLength(state.row) - 0.5));
-      }
-      if (col < 0 || col >= rowLength(row)) return bump(direction);
-      state.row = row;
-      state.col = col;
-      state.cols[row] = col;
-      drawFocus();
-    }
-
-    function drawPlaying() {
-      var app = APPS[state.last];
-      var progress = ((app.at / app.length) * 100).toFixed(2) + "%";
-      out.playerProgress.style.width = progress;
-      out.playerTime.textContent = clock(app.at);
-      out.playingProgress.style.width = progress;
-      out.playingTime.textContent = clock(app.at);
-      if (out.playingTile.getAttribute("data-app") !== String(state.last)) {
-        out.playingTile.setAttribute("data-app", String(state.last));
-        out.playingTile.style.setProperty("--fa", app.a);
-        out.playingTile.style.setProperty("--fb", app.b);
-        out.playingTile.innerHTML = "";
-        out.playingTile.appendChild($(".glyph", tiles[state.last]).cloneNode(true));
-        out.playingApp.textContent = app.name;
-        out.playerApp.textContent = app.name;
-      }
-    }
-
-    function open(app, origin) {
-      var from = (origin || focused()).getBoundingClientRect();
-      var box = screen.getBoundingClientRect();
-      player.style.setProperty("--ox", (((from.left + from.width / 2 - box.left) / box.width) * 100).toFixed(1) + "%");
-      player.style.setProperty("--oy", (((from.top + from.height / 2 - box.top) / box.height) * 100).toFixed(1) + "%");
-      closeSearch();
-      state.playing = app;
-      state.last = app;
-      state.paused = false;
-      paint(app);
-      drawPlaying();
-      tv.classList.remove("is-paused");
-      tv.classList.add("is-playing");
-      remote.classList.remove("is-home", "is-paused");
-      return APPS[app].name;
-    }
-
-    function close() {
-      if (state.playing < 0) return false;
-      state.playing = -1;
-      state.paused = false;
-      tv.classList.remove("is-playing", "is-paused");
-      remote.classList.remove("is-paused");
-      remote.classList.add("is-home");
-      drawFocus();
-      return true;
-    }
-
-    // -------------------------------------------------------------- the TV's search: the mic and the keyboard type into it
-
-    var typing = 0;
-    function type(text, done) {
-      var letters = Array.from(text);
-      var count = 0;
-      clearTimeout(typing);
-      if (calm()) {
-        searchText.textContent = text;
-        return done();
-      }
-      searchText.textContent = "";
-      (function next() {
-        searchText.textContent = letters.slice(0, ++count).join("");
-        if (count < letters.length) typing = setTimeout(next, 45 + Math.random() * 45);
-        else typing = setTimeout(done, 220);
-      })();
-    }
-
-    function drawResult() {
-      results.forEach(function (el, i) {
-        el.classList.toggle("is-focus", i === state.result);
-      });
-      paint(state.result);
-    }
-
-    function openSearch(text, note) {
-      close();
-      state.search = true;
-      state.result = 0;
-      drawResult();
-      tv.classList.remove("is-found");
-      tv.classList.add("is-search");
-      type(text, function () {
-        tv.classList.add("is-found");
-      });
-      receipt(note, 2400);
-      return note;
-    }
-
-    function closeSearch() {
-      if (!state.search) return false;
-      state.search = false;
-      clearTimeout(typing);
-      tv.classList.remove("is-search", "is-found");
-      if (state.playing < 0) paint(focusedApp());
-      return true;
-    }
-
-    function moveResult(direction) {
-      var next = state.result + (direction === "right" ? 1 : -1);
-      if (next < 0 || next >= results.length) return bump(direction, results[state.result]);
-      state.result = next;
-      drawResult();
-    }
-
-    function pause() {
-      state.paused = !state.paused;
-      tv.classList.toggle("is-paused", state.paused);
-      remote.classList.toggle("is-paused", state.paused);
-      if (!state.paused) {
-        var badge = out.playerState;
-        badge.classList.add("is-flash", "is-resume");
-        clearTimeout(badge.timer);
-        badge.timer = setTimeout(function () {
-          badge.classList.remove("is-flash", "is-resume");
-        }, 550);
-      }
-    }
-
-    var osdTimers = {};
-    function show(name) {
-      osd[name].classList.add("is-on");
-      clearTimeout(osdTimers[name]);
-      osdTimers[name] = setTimeout(function () {
-        osd[name].classList.remove("is-on");
-      }, 1600);
-    }
-
-    function seek(seconds) {
-      var app = APPS[state.playing];
-      app.at = clamp(app.at + seconds, 0, app.length - 1);
-      drawPlaying();
-      out.seek.textContent = (seconds > 0 ? "+" : "−") + Math.abs(seconds) + " s";
-      show("seek");
-    }
-
-    function drawVolume() {
-      out.volumeLevel.style.width = state.volume + "%";
-      out.volumeNumber.textContent = String(state.volume);
-      osd.volume.classList.toggle("is-muted", state.muted);
-      remote.classList.toggle("is-muted", state.muted);
-    }
-
-    function volume(step) {
-      state.muted = false;
-      state.volume = clamp(state.volume + step, 0, 100);
-      drawVolume();
-      show("volume");
-      return words.volume.replace("{n}", state.volume);
-    }
-
-    function mute() {
-      state.muted = !state.muted;
-      drawVolume();
-      show("volume");
-      return state.muted ? words.muted : words.volume.replace("{n}", state.volume);
-    }
-
-    var powerTimer = 0;
-    function power() {
-      state.on = !state.on;
-      clearTimeout(powerTimer);
-      remote.classList.toggle("is-asleep", !state.on);
-      out.status.textContent = state.on ? words.connected : words.asleep;
-      // .is-waking stays on until the next power off, so the power-on animation never replays by itself.
-      tv.classList.toggle("is-off", !state.on);
-      tv.classList.toggle("is-waking", state.on);
-      if (!state.on) {
-        // Back on, the TV starts on its home screen.
-        clearTimeout(micTimer);
-        remote.classList.remove("is-listening");
-        powerTimer = setTimeout(function () {
-          close();
-          closeSearch();
-          Object.keys(osd).forEach(function (name) {
-            osd[name].classList.remove("is-on");
-          });
-        }, 520);
-      }
-      return state.on ? words.connected : words.asleep;
-    }
-
-    // -------------------------------------------------------------- what the remote shows
-
-    var receiptTimer = 0;
-    function receipt(message, ms) {
-      out.receipt.textContent = message;
-      remote.classList.add("has-receipt");
+    function setReceipt(text) {
+      if (!receiptEl) return;
+      receiptEl.textContent = `✓ ${text}`;
+      receiptEl.classList.add("is-fresh");
       clearTimeout(receiptTimer);
-      receiptTimer = setTimeout(function () {
-        remote.classList.remove("has-receipt");
-      }, ms || 1300);
+      receiptTimer = setTimeout(() => receiptEl.classList.remove("is-fresh"), 900);
     }
 
-    var liveTimer = 0;
-    function announce(message) {
-      clearTimeout(liveTimer);
-      liveTimer = setTimeout(function () {
-        live.textContent = message;
-      }, 450);
+    function showTopOsd(text) {
+      if (!tvOsdTop) return;
+      tvOsdTop.textContent = text;
+      tvOsdTop.classList.add("is-visible");
+      clearTimeout(osdTimer);
+      osdTimer = setTimeout(() => tvOsdTop.classList.remove("is-visible"), 2000);
     }
 
-    function lightUp(key) {
-      if (!GLOW_AT[key]) return;
-      glow.style.setProperty("--gx", GLOW_AT[key][0]);
-      glow.style.setProperty("--gy", GLOW_AT[key][1]);
-      glow.classList.add("is-on");
-      clearTimeout(glow.timer);
-      glow.timer = setTimeout(function () {
-        glow.classList.remove("is-on");
-      }, 140);
+    function showVolHud() {
+      if (!tvVol || !tvVolFill || !tvVolNum) return;
+      const ratio = state.muted ? 0 : state.volume / 100;
+      tvVolFill.style.transform = `scaleX(${ratio})`;
+      tvVolNum.textContent = state.muted ? "0" : String(state.volume);
+      tvVol.classList.add("is-visible");
+      clearTimeout(volTimer);
+      volTimer = setTimeout(() => tvVol.classList.remove("is-visible"), 2200);
     }
 
-    function hold(button) {
-      clearTimeout(button.upTimer);
-      button.classList.add("is-down");
-      button.downAt = Date.now();
+    function showScrubber() {
+      if (!tvScrubber || !tvProgress || !tvTime) return;
+      tvProgress.style.transform = `scaleX(${state.progress.toFixed(2)})`;
+      const totalSec = Math.round(state.progress * 2400);
+      const mins = Math.floor(totalSec / 60);
+      const secs = String(totalSec % 60).padStart(2, "0");
+      tvTime.textContent = `${mins}:${secs}`;
+      tvScrubber.classList.add("is-visible");
+      clearTimeout(scrubTimer);
+      scrubTimer = setTimeout(() => tvScrubber.classList.remove("is-visible"), 2400);
     }
 
-    function letGo(button) {
-      clearTimeout(button.upTimer);
-      button.upTimer = setTimeout(function () {
-        button.classList.remove("is-down");
-      }, Math.max(0, 110 - (Date.now() - (button.downAt || 0))));
+    function setTvArt(artName) {
+      tvArts.forEach((img) => {
+        img.classList.toggle("is-visible", img.dataset.tvArt === artName);
+      });
     }
 
-    // One key press: what the TV does, and the receipt that says it heard.
-    function press(key, ghostly) {
-      if (!ghostly) visitorPressed();
-      lightUp(key);
-      if (!state.on && key !== "power") {
-        restart(keys.power, "is-hint");
-        if (!ghostly) announce(words.asleep);
-        return;
+    function wakeIfStandby() {
+      if (state.power) return;
+      state.power = true;
+      stage.dataset.power = "on";
+      tvEl?.setAttribute("data-power", "on");
+      powerBtn?.setAttribute("aria-pressed", "false");
+      statusPill?.classList.remove("is-standby");
+      if (statusText) statusText.textContent = connectedLabel;
+    }
+
+    function setTvBanner(appIdx) {
+      const app = APPS[appIdx] || APPS[0];
+      if (tvBannerName) tvBannerName.textContent = app.name;
+      if (tvBannerTile) {
+        tvBannerTile.className = `tv-banner__tile ${app.cls}`;
+        const sourceIcon = appButtons[appIdx]?.querySelector(".r-app__tile svg");
+        if (sourceIcon) {
+          tvBannerTile.replaceChildren(sourceIcon.cloneNode(true));
+        }
       }
-      var message = words.heard;
-      var playing = state.playing >= 0;
-      switch (key) {
-        case "power":
-          message = power();
-          if (!ghostly) announce(message);
+    }
+
+    function syncAppGrid(appIdx) {
+      const app = APPS[appIdx] || APPS[0];
+      appButtons.forEach((btn) => {
+        const active = Number(btn.dataset.launchApp) === appIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (appsReceiptEl) appsReceiptEl.textContent = `✓ ${app.name}`;
+    }
+
+    function updateFocusedCard(idx) {
+      state.focusedCard = (idx + tvCards.length) % tvCards.length;
+      state.activeApp = state.focusedCard;
+      tvCards.forEach((card, i) => {
+        card.classList.toggle("is-focused", i === state.focusedCard);
+      });
+      setTvBanner(state.focusedCard);
+      syncAppGrid(state.focusedCard);
+    }
+
+    function openActiveApp() {
+      const appIdx = state.activeApp;
+      const app = APPS[appIdx] || APPS[0];
+      tvCards.forEach((card, i) => {
+        card.classList.toggle("is-focused", appIdx < tvCards.length && i === appIdx);
+      });
+      setTvBanner(appIdx);
+      syncAppGrid(appIdx);
+      setReceipt(fmt(ui.opened_fmt, app.name));
+      showTopOsd(app.name);
+      showScrubber();
+    }
+
+    function updateCast(idx) {
+      state.castIdx = (idx + castThumbs.length) % castThumbs.length;
+      const thumb = castThumbs[state.castIdx];
+      const src = thumb?.dataset.castSrc;
+      if (castPreviewImg && src) castPreviewImg.src = src;
+      if (castCountEl) castCountEl.textContent = `${state.castIdx + 1} / ${castThumbs.length}`;
+      if (tvCastLabel) tvCastLabel.textContent = `${tvName} · ${state.castIdx + 1} / ${castThumbs.length}`;
+      castThumbs.forEach((btn, i) => {
+        const active = i === state.castIdx;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      if (state.mode === "cast") {
+        setTvArt(CAST_ARTS[state.castIdx]);
+      }
+    }
+
+    function stopSlideshow() {
+      if (state.castTimer) {
+        clearInterval(state.castTimer);
+        state.castTimer = null;
+      }
+      castToggleBtn?.setAttribute("aria-pressed", "false");
+    }
+
+    function syncKeyboardToTv() {
+      if (!kbInput || !tvSearchText) return;
+      const raw = kbInput.value;
+      if (!raw) {
+        tvSearchText.textContent = "...";
+      } else {
+        tvSearchText.textContent = state.kbPassword ? "•".repeat(raw.length) : raw;
+      }
+    }
+
+    function setMode(mode, { focusTab = false, focusInput = false } = {}) {
+      if (!["remote", "apps", "cast", "keyboard"].includes(mode)) return;
+      state.mode = mode;
+      stage.dataset.mode = mode;
+
+      if (mode !== "cast") stopSlideshow();
+      tvVol?.classList.remove("is-visible");
+      tvOsdTop?.classList.remove("is-visible");
+
+      stageTabs.forEach((tab) => {
+        const active = tab.dataset.stageTab === mode;
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+        tab.toggleAttribute("focusgroupstart", active);
+        if (active && focusTab) tab.focus();
+      });
+
+      stagePanels.forEach((panel) => {
+        const active = panel.dataset.stagePanel === mode;
+        if (active) {
+          panel.hidden = false;
+          panel.tabIndex = 0;
+        } else {
+          panel.hidden = "until-found";
+          panel.removeAttribute("tabindex");
+        }
+      });
+
+      phoneTabs.forEach((btn) => {
+        const active = btn.dataset.phoneTab === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      wakeIfStandby();
+      if (mode === "remote") setTvArt("road");
+      else if (mode === "apps") setTvArt("cosmos");
+      else if (mode === "cast") setTvArt(CAST_ARTS[state.castIdx]);
+      else if (mode === "keyboard") {
+        setTvArt("cosmos");
+        syncKeyboardToTv();
+        if (focusInput && kbInput) kbInput.focus({ preventScroll: true });
+      }
+      firePulse();
+    }
+
+    // Top Segmented Tabs
+    stageTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => setMode(tab.dataset.stageTab));
+      tab.addEventListener("keydown", (event) => {
+        let next = null;
+        if (event.key === "ArrowRight") next = (index + 1) % stageTabs.length;
+        else if (event.key === "ArrowLeft") next = (index - 1 + stageTabs.length) % stageTabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = stageTabs.length - 1;
+        if (next !== null) {
+          event.preventDefault();
+          setMode(stageTabs[next].dataset.stageTab, { focusTab: true });
+        }
+      });
+    });
+
+    stagePanels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => setMode(panel.dataset.stagePanel));
+    });
+
+    // Phone 5-tab Liquid Glass Bar
+    phoneTabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.phoneTab;
+        if (target === "settings") {
+          setMode("remote");
+          setReceipt(`${tvName} · ${INPUTS[state.inputIdx]} · Wi-Fi`);
+          showTopOsd(`${tvName} · Wi-Fi`);
           return;
-        case "up":
-        case "down":
-          if (playing) break;
-          if (state.search) bump(key, results[state.result]);
-          else move(key);
-          break;
-        case "left":
-        case "right":
-          if (playing) seek(key === "left" ? -10 : 10);
-          else if (state.search) moveResult(key);
-          else move(key);
-          break;
-        case "ok":
-        case "playpause":
-          if (playing) pause();
-          else {
-            var name = state.search ? open(state.result, results[state.result]) : open(focusedApp());
-            if (!ghostly) announce(name);
-          }
-          break;
-        case "back":
-          if (!close() && !closeSearch() && state.row !== 1) {
-            state.row = 1;
-            state.col = state.cols[1];
-            drawFocus();
-          }
-          break;
-        case "home":
-          close();
-          closeSearch();
-          state.row = 1;
-          state.col = 0;
-          state.cols[1] = 0;
-          drawFocus();
-          break;
-        case "channel":
-          state.channel = (state.channel % 99) + 1;
-          out.channel.textContent = String(state.channel);
-          show("channel");
-          break;
-        case "mute":
-          message = mute();
-          break;
-        case "volup":
-        case "voldown":
-          message = volume(key === "volup" ? 1 : -1);
-          break;
-        case "rewind":
-        case "forward":
-          if (playing) seek(key === "rewind" ? -10 : 10);
-          break;
-      }
-      receipt(message);
-      if (!ghostly && message !== words.heard) announce(message);
-    }
-
-    // -------------------------------------------------------------- the mic, the dock and what the pad shows
-
-    var micTimer = 0;
-    function listen() {
-      remote.classList.add("is-listening");
-      receipt(words.listening, 4000);
-      announce(words.listening);
-      clearTimeout(micTimer);
-      micTimer = setTimeout(
-        function () {
-          remote.classList.remove("is-listening");
-          announce(openSearch(words.said, words.saidNote));
-        },
-        calm() ? 300 : 1400
-      );
-    }
-
-    function setMode(next) {
-      if (appsheet.contains(document.activeElement) && next !== "apps") acts.apps.focus({ preventScroll: true });
-      mode = next;
-      remote.setAttribute("data-mode", next);
-      ["dpad", "touchpad", "apps"].forEach(function (name) {
-        acts[name].setAttribute("aria-pressed", String(name === next));
-      });
-      appButtons.forEach(function (button) {
-        button.setAttribute("tabindex", next === "apps" ? "0" : "-1");
-      });
-    }
-
-    var tipTimer = 0;
-    function showTip() {
-      tip.classList.add("is-on");
-      announce(words.more);
-      clearTimeout(tipTimer);
-      tipTimer = setTimeout(function () {
-        tip.classList.remove("is-on");
-      }, 2600);
-    }
-
-    function asleep() {
-      if (state.on) return false;
-      restart(keys.power, "is-hint");
-      announce(words.asleep);
-      return true;
-    }
-
-    function act(name, button) {
-      visitorPressed();
-      hold(button);
-      letGo(button);
-      if (name === "dpad" || name === "touchpad") return setMode(name);
-      if (name === "apps") return setMode(mode === "apps" ? "dpad" : "apps");
-      if (name === "more") return showTip();
-      if (asleep()) return;
-      if (name === "mic") listen();
-      if (name === "keyboard") announce(openSearch(words.typed, words.typedNote));
-    }
-
-    remote.addEventListener("click", function (event) {
-      var button = event.target.closest("[data-act]");
-      if (button) act(button.getAttribute("data-act"), button);
-    });
-
-    appButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        visitorPressed();
-        if (asleep()) return;
-        var app = Number(button.getAttribute("data-app"));
-        announce(open(app, tiles[app]));
-        receipt(words.heard);
-        setTimeout(function () {
-          if (mode === "apps") setMode("dpad");
-        }, 450);
-      });
-    });
-
-    // The touchpad: a swipe moves one step, a tap is OK.
-    var swipe = null;
-    function drawDot(event) {
-      var box = touchpad.getBoundingClientRect();
-      touchpad.style.setProperty("--tx", event.clientX - box.left + "px");
-      touchpad.style.setProperty("--ty", event.clientY - box.top + "px");
-    }
-    touchpad.addEventListener("pointerdown", function (event) {
-      if (event.pointerType === "mouse" && event.button !== 0) return;
-      visitorPressed();
-      swipe = { id: event.pointerId, x: event.clientX, y: event.clientY };
-      if (touchpad.setPointerCapture) touchpad.setPointerCapture(event.pointerId);
-      drawDot(event);
-      touchpad.classList.add("is-touching");
-    });
-    touchpad.addEventListener("pointermove", function (event) {
-      if (swipe && event.pointerId === swipe.id) drawDot(event);
-    });
-    touchpad.addEventListener("pointerup", function (event) {
-      if (!swipe || event.pointerId !== swipe.id) return;
-      var dx = event.clientX - swipe.x;
-      var dy = event.clientY - swipe.y;
-      swipe = null;
-      touchpad.classList.remove("is-touching");
-      if (Math.abs(dx) < 14 && Math.abs(dy) < 14) press("ok");
-      else if (Math.abs(dx) > Math.abs(dy)) press(dx > 0 ? "right" : "left");
-      else press(dy > 0 ? "down" : "up");
-    });
-    touchpad.addEventListener("pointercancel", function () {
-      swipe = null;
-      touchpad.classList.remove("is-touching");
-    });
-
-    // -------------------------------------------------------------- playback runs while the demo is on screen
-
-    var inView = !canObserve;
-    var ticker = 0;
-    function tick() {
-      if (state.playing < 0 || state.paused || !state.on) return;
-      var app = APPS[state.playing];
-      app.at = app.at + 1 >= app.length ? 0 : app.at + 1;
-      drawPlaying();
-    }
-    function runClock() {
-      var should = inView && !document.hidden;
-      if (should && !ticker) ticker = setInterval(tick, 1000);
-      if (!should && ticker) {
-        clearInterval(ticker);
-        ticker = 0;
-      }
-    }
-
-    // -------------------------------------------------------------- pointer, touch and keyboard
-
-    // Keyboard users get one stop in the remote (OK); arrows, Escape, H, M and +/− press the other keys.
-    Object.keys(keys).forEach(function (name) {
-      if (name !== "ok") keys[name].setAttribute("tabindex", "-1");
-    });
-    Object.keys(SHORTCUTS).forEach(function (shortcut) {
-      var button = keys[SHORTCUTS[shortcut]];
-      if (!button || /^[a-z_=]$/.test(shortcut)) return;
-      var list = button.getAttribute("aria-keyshortcuts");
-      button.setAttribute("aria-keyshortcuts", list ? list + " " + shortcut : shortcut);
-    });
-
-    var held = null;
-    var lastRelease = { button: null, at: 0 };
-
-    function fire() {
-      held.fired = true;
-      press(held.key);
-      if (held.touch && navigator.vibrate) {
-        try {
-          navigator.vibrate(8);
-        } catch (error) {
-          /* no haptics here */
         }
-      }
-    }
-
-    function release(sent) {
-      if (!held) return;
-      clearTimeout(held.wait);
-      clearInterval(held.repeat);
-      if (sent && held.touch && !held.fired) fire();
-      letGo(held.button);
-      lastRelease = { button: held.button, at: Date.now() };
-      held = null;
-    }
-
-    remote.addEventListener("pointerdown", function (event) {
-      var button = event.target.closest("[data-key]");
-      if (!button || (event.pointerType === "mouse" && event.button !== 0)) return;
-      release(false);
-      held = {
-        button: button,
-        key: button.getAttribute("data-key"),
-        id: event.pointerId,
-        touch: event.pointerType !== "mouse",
-        fired: false
-      };
-      hold(button);
-      // A mouse presses at once. A finger presses when it lifts, so a scroll that starts on the remote presses nothing.
-      if (!held.touch) fire();
-      if (REPEATS[held.key]) {
-        held.wait = setTimeout(function () {
-          if (!held) return;
-          if (!held.fired) fire();
-          held.repeat = setInterval(function () {
-            if (held) press(held.key);
-          }, 110);
-        }, 420);
-      }
+        setMode(target);
+      });
     });
 
-    document.addEventListener("pointerup", function (event) {
-      if (held && event.pointerId === held.id) release(true);
-    });
-    document.addEventListener("pointercancel", function (event) {
-      if (held && event.pointerId === held.id) release(false);
-    });
-    remote.addEventListener("contextmenu", function (event) {
-      if (event.target.closest("[data-key]")) event.preventDefault();
-    });
+    // Remote Key Actions
+    stage.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-act]");
+      if (!btn) return;
+      const act = btn.dataset.act;
 
-    // Enter or Space on a focused key, and a screen reader's activation, arrive as a click.
-    remote.addEventListener("click", function (event) {
-      var button = event.target.closest("[data-key]");
-      if (!button) return;
-      if (lastRelease.button === button && Date.now() - lastRelease.at < 600) return;
-      hold(button);
-      letGo(button);
-      press(button.getAttribute("data-key"));
-    });
-
-    remote.addEventListener("keydown", function (event) {
-      if (event.altKey || event.ctrlKey || event.metaKey) return;
-      var key = SHORTCUTS[event.key];
-      if (!key || !keys[key]) return;
-      event.preventDefault();
-      if (GLOW_AT[key] && mode !== "dpad") setMode("dpad");
-      hold(keys[key]);
-      press(key);
-      if (GLOW_AT[key] && document.activeElement !== keys.ok) keys.ok.focus({ preventScroll: true });
-    });
-    remote.addEventListener("keyup", function (event) {
-      var key = SHORTCUTS[event.key];
-      if (key && keys[key]) letGo(keys[key]);
-    });
-
-    // -------------------------------------------------------------- the invitation and the ghost finger
-
-    var visitor = false; // the visitor has pressed a key
-    var ghost = { token: 0, timer: 0, runs: 0, active: false, blocked: false };
-    var inviteTimer = 0;
-    var SCRIPT = [
-      ["right", 650],
-      ["right", 700],
-      ["ok", 2500],
-      ["volup", 260],
-      ["volup", 260],
-      ["volup", 1500],
-      ["back", 1100],
-      ["left", 420],
-      ["left", 900]
-    ];
-
-    function invite(on) {
-      demo.classList.toggle("is-inviting", on && !visitor && state.on);
-    }
-
-    function visitorPressed() {
-      if (visitor) return;
-      visitor = true;
-      stopGhost();
-      invite(false);
-    }
-
-    function placeFinger(button, jump) {
-      var box = remote.getBoundingClientRect();
-      var target = button.getBoundingClientRect();
-      if (jump) finger.style.transition = "none";
-      finger.style.left = target.left + target.width / 2 - box.left + "px";
-      finger.style.top = target.top + target.height / 2 - box.top + "px";
-      if (jump) {
-        void finger.offsetWidth;
-        finger.style.transition = "";
-      }
-    }
-
-    function later(fn, ms) {
-      clearTimeout(ghost.timer);
-      ghost.timer = setTimeout(fn, ms);
-    }
-
-    function startGhost() {
-      if (visitor || ghost.blocked || ghost.active || ghost.runs >= 2 || calm() || !inView || document.hidden) return;
-      if (demo.matches(":hover")) return later(startGhost, 2500);
-      ghost.active = true;
-      ghost.runs += 1;
-      var token = ++ghost.token;
-      var step = 0;
-      invite(false);
-      placeFinger(keys[SCRIPT[0][0]], true);
-      finger.classList.add("is-on");
-      (function next() {
-        if (token !== ghost.token) return;
-        if (step >= SCRIPT.length) return endGhost();
-        var move = SCRIPT[step++];
-        var button = keys[move[0]];
-        placeFinger(button, false);
-        later(function () {
-          if (token !== ghost.token) return;
-          restart(finger, "is-tap");
-          hold(button);
-          letGo(button);
-          press(move[0], true);
-          later(next, move[1]);
-        }, step === 1 ? 650 : 480);
-      })();
-    }
-
-    function endGhost() {
-      ghost.active = false;
-      finger.classList.remove("is-on");
-      if (visitor) return;
-      invite(true);
-      later(startGhost, 12000);
-    }
-
-    // Quietly put the TV back the way it started (when the ghost is cut off before the visitor has pressed anything).
-    function reset() {
-      close();
-      closeSearch();
-      state.row = 1;
-      state.col = 0;
-      state.cols = [0, 0, 0];
-      state.volume = 18;
-      drawVolume();
-      drawFocus();
-    }
-
-    function stopGhost() {
-      ghost.token += 1;
-      clearTimeout(ghost.timer);
-      if (!ghost.active) return;
-      ghost.active = false;
-      finger.classList.remove("is-on");
-      if (!visitor) reset();
-    }
-
-    remote.addEventListener("focusin", function () {
-      ghost.blocked = true;
-      stopGhost();
-    });
-
-    var seen = false;
-    function onView(visible) {
-      inView = visible;
-      runClock();
-      clearTimeout(inviteTimer);
-      if (!visible) {
-        stopGhost();
+      if (act === "power") {
+        state.power = !state.power;
+        stage.dataset.power = state.power ? "on" : "off";
+        tvEl?.setAttribute("data-power", state.power ? "on" : "off");
+        powerBtn?.setAttribute("aria-pressed", String(!state.power));
+        statusPill?.classList.toggle("is-standby", !state.power);
+        if (statusText) statusText.textContent = state.power ? connectedLabel : ui.standby;
+        setReceipt(fmt(state.power ? ui.awake_fmt : ui.standby_fmt, tvName));
+        firePulse();
         return;
       }
-      if (visitor) return;
-      // First look: the TV turns on, then the remote asks for OK; a little later a ghost finger shows an evening.
-      inviteTimer = setTimeout(
-        function () {
-          invite(true);
-          later(startGhost, 5500);
-        },
-        seen ? 600 : 2200
-      );
-      seen = true;
-    }
 
-    if (canObserve) {
-      new IntersectionObserver(
-        function (entries) {
-          onView(entries[entries.length - 1].isIntersecting);
-        },
-        { threshold: 0.35 }
-      ).observe(demo);
-    } else {
-      onView(true);
-    }
+      wakeIfStandby();
+      firePulse();
 
-    document.addEventListener("visibilitychange", function () {
-      runClock();
-      if (document.hidden) stopGhost();
-      else if (inView && !visitor) later(startGhost, 4000);
+      switch (act) {
+        case "input": {
+          state.inputIdx = (state.inputIdx + 1) % INPUTS.length;
+          const label = INPUTS[state.inputIdx];
+          const span = inputBtn?.querySelector("span");
+          if (span) span.textContent = label;
+          setReceipt(label);
+          showTopOsd(label);
+          break;
+        }
+        case "sleep": {
+          state.sleepIdx = (state.sleepIdx + 1) % SLEEPS.length;
+          const label = SLEEPS[state.sleepIdx];
+          const span = sleepBtn?.querySelector("span");
+          if (span) span.textContent = label;
+          setReceipt(state.sleepIdx === 0 ? ui.sleep_off : fmt(ui.sleep_set_fmt, label));
+          showTopOsd(state.sleepIdx === 0 ? ui.sleep_osd_off : fmt(ui.sleep_osd_fmt, label));
+          break;
+        }
+        case "numpad": {
+          state.channel = (state.channel % 40) + 1;
+          setReceipt(fmt(ui.channel_fmt, state.channel));
+          showTopOsd(fmt(ui.ch_osd_fmt, state.channel));
+          break;
+        }
+        case "toggle-ch": {
+          state.chMode = !state.chMode;
+          chToggleBtn?.setAttribute("aria-pressed", String(state.chMode));
+          if (mediaPill) mediaPill.hidden = state.chMode;
+          if (chPill) chPill.hidden = !state.chMode;
+          setReceipt(state.chMode ? ui.ch_rocker : ui.media_controls);
+          break;
+        }
+        case "open-keyboard": {
+          setMode("keyboard", { focusInput: true });
+          break;
+        }
+        case "mute": {
+          state.muted = !state.muted;
+          muteBtn?.setAttribute("aria-pressed", String(state.muted));
+          setReceipt(state.muted ? ui.muted : fmt(ui.volume_fmt, state.volume));
+          showVolHud();
+          break;
+        }
+        case "vol-up": {
+          state.muted = false;
+          muteBtn?.setAttribute("aria-pressed", "false");
+          state.volume = Math.min(100, state.volume + 4);
+          setReceipt(fmt(ui.volume_fmt, state.volume));
+          showVolHud();
+          break;
+        }
+        case "vol-down": {
+          state.muted = false;
+          muteBtn?.setAttribute("aria-pressed", "false");
+          state.volume = Math.max(0, state.volume - 4);
+          setReceipt(fmt(ui.volume_fmt, state.volume));
+          showVolHud();
+          break;
+        }
+        case "left":
+        case "up": {
+          updateFocusedCard(state.focusedCard - 1);
+          setReceipt(APPS[state.focusedCard].name);
+          break;
+        }
+        case "right":
+        case "down": {
+          updateFocusedCard(state.focusedCard + 1);
+          setReceipt(APPS[state.focusedCard].name);
+          break;
+        }
+        case "ok": {
+          openActiveApp();
+          break;
+        }
+        case "back": {
+          setReceipt(ui.back);
+          showTopOsd(ui.back);
+          break;
+        }
+        case "home": {
+          updateFocusedCard(2);
+          setTvArt("road");
+          setReceipt(ui.home);
+          showTopOsd(ui.home);
+          break;
+        }
+        case "playpause": {
+          state.playing = !state.playing;
+          setReceipt(state.playing ? ui.playing : ui.paused);
+          showTopOsd(state.playing ? ui.playing : ui.paused);
+          showScrubber();
+          break;
+        }
+        case "rewind": {
+          state.progress = Math.max(0.05, state.progress - 0.1);
+          setReceipt(ui.rewind);
+          showScrubber();
+          break;
+        }
+        case "forward": {
+          state.progress = Math.min(0.95, state.progress + 0.1);
+          setReceipt(ui.forward);
+          showScrubber();
+          break;
+        }
+        case "ch-up": {
+          state.channel = Math.min(99, state.channel + 1);
+          setReceipt(fmt(ui.channel_fmt, state.channel));
+          showTopOsd(fmt(ui.ch_osd_fmt, state.channel));
+          break;
+        }
+        case "ch-down": {
+          state.channel = Math.max(1, state.channel - 1);
+          setReceipt(fmt(ui.channel_fmt, state.channel));
+          showTopOsd(fmt(ui.ch_osd_fmt, state.channel));
+          break;
+        }
+        case "mic": {
+          micBtn?.classList.add("is-listening");
+          setReceipt(ui.voice_sample);
+          showTopOsd(ui.voice_sample);
+          clearTimeout(micTimer);
+          micTimer = setTimeout(() => micBtn?.classList.remove("is-listening"), 1100);
+          break;
+        }
+        case "toggle-pad": {
+          state.touchpad = !state.touchpad;
+          if (centerEl) centerEl.dataset.centerMode = state.touchpad ? "touchpad" : "dpad";
+          if (dpadEl) dpadEl.hidden = state.touchpad;
+          if (touchpadEl) touchpadEl.hidden = !state.touchpad;
+          padToggleBtn?.setAttribute("aria-pressed", String(state.touchpad));
+          const toPad = padToggleBtn?.querySelector(".r-pad-toggle__to-pad");
+          const toDpad = padToggleBtn?.querySelector(".r-pad-toggle__to-dpad");
+          if (toPad) toPad.hidden = state.touchpad;
+          if (toDpad) toDpad.hidden = !state.touchpad;
+          setReceipt(state.touchpad ? ui.touchpad : ui.dpad);
+          break;
+        }
+        default:
+          break;
+      }
     });
 
-    if (motionQuery.addEventListener) {
-      motionQuery.addEventListener("change", function () {
-        if (calm()) stopGhost();
-      });
-    }
+    // Interactive Touchpad Drag & Tap
+    if (touchpadEl && touchpadCursor) {
+      let dragging = false;
+      let startX = 0;
+      let lastStepX = 0;
+      let moved = false;
 
-    // The TV leans a little away from a mouse pointer; the remote stays put under it.
-    var hero = demo.closest(".hero");
-    if (hero && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      var leanQueued = false;
-      var lean = { x: 0, y: 0 };
-      var drawLean = function () {
-        leanQueued = false;
-        demo.style.setProperty("--sx", lean.x.toFixed(3));
-        demo.style.setProperty("--sy", lean.y.toFixed(3));
+      const moveCursor = (clientX, clientY) => {
+        const rect = touchpadEl.getBoundingClientRect();
+        const x = Math.max(16, Math.min(rect.width - 16, clientX - rect.left));
+        const y = Math.max(16, Math.min(rect.height - 28, clientY - rect.top));
+        touchpadCursor.style.left = `${x}px`;
+        touchpadCursor.style.top = `${y}px`;
+        if (touchpadTrail) {
+          touchpadTrail.style.opacity = "0.85";
+          touchpadTrail.style.left = `${Math.max(8, x - 90)}px`;
+          touchpadTrail.style.top = `${y - 9}px`;
+        }
       };
-      hero.addEventListener("pointermove", function (event) {
-        if (event.pointerType !== "mouse" || calm()) return;
-        var box = hero.getBoundingClientRect();
-        lean.x = clamp(((event.clientX - box.left) / box.width) * 2 - 1, -1, 1);
-        lean.y = clamp(((event.clientY - box.top) / box.height) * 2 - 1, -1, 1);
-        if (!leanQueued) {
-          leanQueued = true;
-          window.requestAnimationFrame(drawLean);
+
+      touchpadEl.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        moved = false;
+        startX = event.clientX;
+        lastStepX = event.clientX;
+        touchpadEl.setPointerCapture?.(event.pointerId);
+        moveCursor(event.clientX, event.clientY);
+      });
+
+      touchpadEl.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        moveCursor(event.clientX, event.clientY);
+        if (Math.abs(event.clientX - startX) > 10) moved = true;
+        const delta = event.clientX - lastStepX;
+        if (Math.abs(delta) >= 44) {
+          lastStepX = event.clientX;
+          wakeIfStandby();
+          updateFocusedCard(state.focusedCard + (delta > 0 ? 1 : -1));
+          setReceipt(APPS[state.focusedCard].name);
+          firePulse();
         }
       });
-      hero.addEventListener("pointerleave", function () {
-        lean.x = 0;
-        lean.y = 0;
-        drawLean();
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) {
+          wakeIfStandby();
+          openActiveApp();
+          firePulse();
+        }
+      };
+      touchpadEl.addEventListener("pointerup", endDrag);
+      touchpadEl.addEventListener("pointercancel", () => { dragging = false; });
+    }
+
+    // Apps Grid Launch
+    appButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.launchApp);
+        const app = APPS[idx] || APPS[0];
+        state.activeApp = idx;
+        wakeIfStandby();
+        if (idx < tvCards.length) {
+          state.focusedCard = idx;
+          tvCards.forEach((card, i) => {
+            card.classList.toggle("is-focused", i === idx);
+          });
+        } else {
+          tvCards.forEach((card) => card.classList.remove("is-focused"));
+        }
+        setTvBanner(idx);
+        syncAppGrid(idx);
+        setReceipt(fmt(ui.opened_fmt, app.name));
+        showTopOsd(app.name);
+        firePulse();
+      });
+    });
+
+    // Cast Thumbs & Slideshow
+    castThumbs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSlideshow();
+        updateCast(Number(btn.dataset.castIdx));
+        firePulse();
+      });
+    });
+
+    stage.querySelectorAll("[data-cast-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSlideshow();
+        updateCast(state.castIdx + Number(btn.dataset.castStep));
+        firePulse();
+      });
+    });
+
+    castToggleBtn?.addEventListener("click", () => {
+      if (state.castTimer) {
+        stopSlideshow();
+        showTopOsd(ui.slideshow_paused);
+      } else {
+        castToggleBtn.setAttribute("aria-pressed", "true");
+        showTopOsd(ui.slideshow_playing);
+        state.castTimer = setInterval(() => {
+          updateCast(state.castIdx + 1);
+        }, reducedMotion.matches ? 5000 : 3000);
+      }
+    });
+
+    // Live Keyboard Typing & Quick Chips
+    if (kbInput) {
+      kbInput.addEventListener("input", () => {
+        wakeIfStandby();
+        syncKeyboardToTv();
       });
     }
 
-    demo.addEventListener("animationend", function (event) {
-      var done = { bump: "is-bump", tap: "is-tap", hint: "is-hint" }[event.animationName];
-      if (done) event.target.classList.remove(done);
+    kbModes.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const type = btn.dataset.kbType;
+        if (type === "clear") {
+          if (kbInput) {
+            kbInput.value = "";
+            kbInput.focus({ preventScroll: true });
+          }
+          syncKeyboardToTv();
+          firePulse();
+          return;
+        }
+        state.kbPassword = type === "password";
+        if (kbInput) kbInput.type = state.kbPassword ? "password" : "text";
+        kbModes.forEach((other) => {
+          if (other.dataset.kbType === "clear") return;
+          const active = other === btn;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+        syncKeyboardToTv();
+        firePulse();
+      });
     });
 
-    remote.classList.add("is-home");
-    setMode("dpad");
-    drawFocus();
-    drawPlaying();
-    drawVolume();
+    stage.querySelectorAll("[data-kb-chip]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        if (!kbInput) return;
+        kbInput.value = chip.dataset.kbChip || "";
+        wakeIfStandby();
+        syncKeyboardToTv();
+        firePulse();
+      });
+    });
+
+    stage.querySelectorAll(".r-kb-row span").forEach((keyEl) => {
+      keyEl.addEventListener("click", () => {
+        if (!kbInput) return;
+        const ch = keyEl.textContent || "";
+        if (kbInput.value.length < 28) {
+          kbInput.value += kbInput.value.length === 0 ? ch : ch.toLowerCase();
+          syncKeyboardToTv();
+        }
+      });
+    });
   }
+
+  /* ------------------------------------------------------------------ 4. Everyday Speed Showcase Tabs */
+  document.querySelectorAll("[data-tabs]").forEach((root) => {
+    const tablist = root.querySelector('[role="tablist"]');
+    const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+    if (!tablist || tabs.length === 0 || tabs.length !== panels.length) return;
+    const moodHost = root.closest("[data-everyday-mood]");
+
+    function selectTab(index, { focus = false } = {}) {
+      const targetIndex = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => {
+        const selected = i === targetIndex;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        tab.toggleAttribute("focusgroupstart", selected);
+
+        const panel = panels[i];
+        if (selected) {
+          panel.hidden = false;
+          panel.tabIndex = 0;
+        } else {
+          panel.hidden = "until-found";
+          panel.removeAttribute("tabindex");
+        }
+      });
+
+      const activeTab = tabs[targetIndex];
+      if (moodHost && activeTab.dataset.mood) {
+        moodHost.dataset.everydayMood = activeTab.dataset.mood;
+      }
+      activeTab.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+      if (focus) activeTab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(index));
+
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          selectTab(index + 1, { focus: true });
+        } else if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          selectTab(index - 1, { focus: true });
+        } else if (event.key === "Home") {
+          event.preventDefault();
+          selectTab(0, { focus: true });
+        } else if (event.key === "End") {
+          event.preventDefault();
+          selectTab(tabs.length - 1, { focus: true });
+        }
+      });
+    });
+
+    panels.forEach((panel, index) => {
+      panel.addEventListener("beforematch", () => {
+        selectTab(index);
+      });
+    });
+  });
 })();

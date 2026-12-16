@@ -1,22 +1,22 @@
-# Shared and platform-specific features for MobileApplication structured data (1.5.0: the basic remote is free).
+# Shared and platform-specific features for MobileApplication structured data (iOS 1.6.3 / Android 1.6.1).
+ios_version: "1.6.3"
+ios_os: "iOS 17.0+, iPadOS 17.0+"
+android_version: "1.6.1"
+android_os: "Android 8.0+"
 features:
-- Wi-Fi TV remote for Samsung, LG, Roku, Fire TV, Android TV, Google TV, Vizio, Sony,
-  Panasonic, Xiaomi, Hisense and Philips TVs, and Apple TV
-- 'Free basic remote: directional pad, OK, Back, Home, volume, mute, channel, power
-  and playback keys'
-- Automatic TV discovery on the local network, and adding a TV by IP address
-- Turning a TV on over Wi-Fi
-- Tune-up guides for the TV's own privacy, ad, picture and sound settings, with Camera
-  Assist
-- Simple layout with big keys
-- 'TameTV Pro: voice search, phone keyboard, apps in one tap and swipe touchpad'
-- 'TameTV Pro: casting photos, slideshows, videos, files and links'
-- 'TameTV Pro: Quiet Ads, number keys and inputs, Find Remote and a sleep timer'
-- No account, no ads and no infrared blaster
+- Wi-Fi TV remote for Roku, Samsung, LG, Android TV, Google TV, Amazon Fire TV, Vizio, Sony, Panasonic, Xiaomi, Hisense, Philips, Vestel, and Apple TV
+- Free to start with 10 basic remote presses per day, plus free TV setup, Demo TV, Simple layout, Privacy Tune-up, Clean Up This TV, Home Network Privacy check, TV Photo ID, Night Volume Limit, and Wake-on-LAN
+- Automatic TV discovery on the local network and adding a TV by IP address
+- TV privacy tune-up guides with Camera Assist to turn off ad tracking and motion smoothing
+- 'TameTV Pro: unlimited remote presses, voice search, phone keyboard with AutoFill, apps in one tap, and swipe touchpad'
+- 'TameTV Pro: casting local photos, slideshows, videos, audio, and links to Chromecast, Roku, LG, and DLNA receivers'
+- 'TameTV Pro: Quiet Ads, Watch Together, Grandparent Mode, Kids TV Time, Find Remote on Roku, and a sleep timer'
+- No account, no ads, and no infrared blaster
 android_features:
-- Demo TV on Android
+- Demo TV, Quick Settings tiles, and Lock Screen controls on Android 8.0+
+- Bluetooth Backup remote on Android 9.0+
 - Guide to Android system screen casting on compatible phones and TVs
 ios_features:
-- Demo TV and iPad split-view layout
-- 'TameTV Pro: Lock Screen remote, Help Family over FaceTime, Siri and Shortcuts'
+- Demo TV, iPad split-view layout, and Apple Family Sharing on iOS 17.0+ and iPadOS 17.0+
+- 'TameTV Pro: Lock Screen and Dynamic Island Live Activity, Control Center controls, Help Family over FaceTime, Siri, Shortcuts, HomeKit Scenes, and iCloud Keychain sync'
 - Guide to AirPlay mirroring on compatible TVs

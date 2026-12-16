@@ -1,181 +1,275 @@
-# Home page copy for TameTV 1.5.0. Keep release status, platform features and privacy facts in step across all
-# languages, and with the 1.5.0 store copy (docs/app-store/metadata.json and android/docs/play-store in the app repo).
-# Every language has the same keys. Brand names stay in Latin script, as in the app.
+# Home page copy (English) aligned with TameTV 1.6.3.
+title: "TameTV: Universal Wi-Fi TV Remote for iPhone, iPad & Android"
+description: "Universal Wi-Fi TV remote, one-tap TV apps, local media casting, and Grandparent Mode for 13 major TV platforms. No ads, no account."
+skip_to_content: "Skip to content"
+
 nav:
-  tune: Tune-up
-  family: Family
-  features: Features
-  tvs: TVs
-  pro: Free & Pro
-  faq: FAQ
-  support: Support
-  get: Get the app
-  menu: Menu
+  features: "Features"
+  tvs: "Supported TVs"
+  pricing: "Pricing"
+  support: "Support"
+  download: "Download"
+  language: "Language"
+  menu: "Menu"
+  primary_label: "Primary"
+
 hero:
-  title: Your phone is <em>the&nbsp;TV&nbsp;remote</em>.
-  lead: A free Wi-Fi remote for Samsung, LG, Roku, Fire&nbsp;TV, Google&nbsp;TV, Apple&nbsp;TV, Panasonic and more.
-  works_with: Works with
-  trust: ["Basic keys free", "No ads", "No account"]
-  alt: "The TameTV remote: a directional pad with an OK button, and volume, channel and playback keys."
-# The playable remote in the hero. TVs are named by kind, not by room (most homes have one TV) and not by a real
-# brand's model, since the TV beside the remote is made up; the same names are on the site's app screens.
-demo:
-  label: Try the remote
-  tv_label: A TV that answers the remote
-  tv: OLED TV
-  status: Connected
-  model: 4K
-  heard: TV heard that
-  volume: Volume is {n}
-  muted: Muted
-  asleep: Asleep
-  press: Press OK
-  # The mic and the dock: what each one does in the demo. `said` and `typed` appear in the TV's search; the notes on the remote.
-  listening: Listening…
-  said: cooking shows
-  said_note: "“cooking shows”"
-  typed: nature
-  typed_note: Typed on your phone
-  search: Search
-  touch_hint: Swipe to move · Tap for OK
-  more: Sleep timer, Find Remote, Scenes and more
-  keys:
-    power: Power
-    back: Back
-    home: Home
-    channel: Channel up
-    mute: Mute
-    up: Up
-    down: Down
-    left: Left
-    right: Right
-    ok: OK
-    voldown: Volume down
-    volup: Volume up
-    rewind: Rewind
-    playpause: Play or pause
-    forward: Fast forward
-    mic: Voice search
-    dpad: D-pad
-    touchpad: Touchpad
-    keyboard: Keyboard
-    apps: Apps
-    more: More
-connect:
-  title: Open it. It just works.
-  lead: TameTV finds your TV on the Wi-Fi by itself. Approve it once, and the keys you press every night are free.
-  searching: Searching this Wi-Fi
-  awake: On now
-  others: ["4K TV", "HD TV"]
-  steps:
-    - { title: "It finds your TV", text: "Same Wi-Fi, and that's all. No infrared blaster, no hub, no sign-up." }
-    - { title: "Approve it once", text: "Select Allow on the TV, or scan the code it shows with your camera." }
-    - { title: "Every basic key is free", text: "D-pad, volume, power and playback, with no trial clock. Many TVs tell your phone they heard you." }
-  note: Can't find it? Pick your brand, and TameTV shows you the setting to turn on.
-# The first of the two big promises: the TV works for you again.
-tune:
-  title: Make your TV <em>yours again</em>.
-  lead: Smart TVs share what you watch and fill the home screen with ads. Tune-up walks you through your TV's own menus to turn that off, step by step. Free on Samsung, LG, Roku, Google TV and more.
-  checks: ["Stop sharing what you watch", "Limit ad tracking", "Turn off motion smoothing", "Network debugging is off"]
-  alt: "Tune-up: seven of ten things done, with privacy, picture and sound checks and what to do next."
-  items:
-    - { icon: "camera", title: "Camera Assist", text: "Point your phone at the TV's menu, and it shows which key to press next." }
-    - { icon: "eyeoff", title: "Clean up this TV", text: "On Google TV and Android TV, turn off the ad and tracking apps you don't use. Nothing is deleted." }
-    - { icon: "shield", title: "See what your router blocks", text: "Check which of your TV's tracking addresses your home network already blocks, and how to block the rest." }
-    - { icon: "bell", title: "A heads-up when it matters", text: "After an ADB cleanup, check that casting still works. Hear about it when network debugging stays on." }
-# The second big promise: everyone at home can use the TV.
-family:
-  title: Easy for everyone at home.
-  lead: For the people who just want the TV on, and the ones who call you when it isn't.
-  cards:
-    - { kind: "help", title: "Help family over FaceTime", text: "On a call, press the keys on a relative's TV from your phone. Being helped is free.", note: "iPhone and iPad" }
-    - { kind: "simple", title: "Grandparent mode", text: "Big keys with their names on them, and nothing else on screen to get lost in.", key: "Louder" }
-    - { kind: "kids", title: "Kids' TV time", text: "Set a bedtime for school nights and one for weekends. The TV turns off on time.", time: "8:30 PM", note: "On iPhone, with a Shortcuts automation" }
-# What TameTV Pro adds, in one grid. `wide` cells take two columns; `screen` cells show an app screen.
-features:
-  title: More than a remote.
-  lead: TameTV Pro adds what a plastic remote never could.
-  watch:
-    title: One tap to watch
-    text: TameTV turns on the TV, picks the right input and wakes your Apple TV or Roku. Volume still goes to the TV.
-    button: Watch
-    steps: ["TV on", "HDMI 2", "Apple TV awake"]
-  cells:
-    - { screen: "talk", title: "Tap to talk", text: "Say an app, a show or two things at once.", alt: "Tap to talk: the words appear as they're heard." }
-    - { screen: "keyboard", title: "The keyboard opens itself", text: "When the TV asks for text, type it on your phone, with AutoFill.", alt: "The phone keyboard, opened by itself when the TV's search asked for text." }
-    - { screen: "lock-screen", title: "A remote on your Lock Screen", text: "Pause and turn it down without unlocking. On Android, in Quick Settings.", alt: "A mini remote on the iPhone Lock Screen with mute, volume and play." }
-    - { screen: "quiet-ads", title: "Quiet Ads", text: "A loud ad turns the TV down, and the show turns it back up. It listens for loudness only.", alt: "Quiet Ads: a loudness graph and the ad it turned down two steps." }
-    - { art: "scenes", title: "Movie Night", text: "The TV, the box and, on iPhone, the lights, in one tap.", pills: ["Movie Night", "Bedtime", "All TVs Off"] }
-    - { art: "link", title: "Send it to the TV", text: "Share a YouTube video from your phone. It plays in the TV's own app." }
-    - { art: "devices", title: "Pair once", text: "Pair on your iPhone, and your iPad and Mac have the TV too, through iCloud." }
-pro:
-  title: Free where it counts.
-  lead: The keys you press every night are free. TameTV Pro adds the rest.
-  free_title: Free
-  free:
-    - D-pad, OK, Back and Home
-    - Volume, mute and channel
-    - Power and playback keys
-    - A simple layout with big keys
-    - Every TV at home, a tap apart
-    - Tune-up and Camera Assist guides
-    - Being helped over FaceTime
-  pro_title: TameTV Pro
-  pro_intro: Everything above, plus
-  pro:
-    - Apps in one tap
-    - Swipe touchpad
-    - Casting photos, videos and links
-    - Number keys, inputs and menus
-    - Listen on your phone, on Roku
-    - Siri and Shortcuts
-    - Find Remote and a sleep timer
-    - Reminders before a game or show
-  note: Help Family, the Lock Screen remote, Siri and Shortcuts are on iPhone and iPad. Pro is a weekly plan with a 3-day free trial for eligible new subscribers, a yearly plan or a one-time lifetime purchase. Prices appear before you pay.
-privacy:
-  title: No account. <em>No ads.</em>
-  lead: A remote has no reason to know who you are.
-  link: Read the privacy policy
-  items:
-    - { icon: "wifi", title: "Keys stay on your Wi-Fi", text: "They go straight from your phone to your TV, except while you help family over FaceTime." }
-    - { icon: "mic", title: "Camera and mic work on your phone", text: "Camera Assist and Quiet Ads work on the phone and save no images or sound. Voice search uses your phone's own speech recognition." }
-    - { icon: "lock", title: "Pairing stays with you", text: "Pairing keys live in the iOS Keychain or Android Keystore. They're never sent to us." }
-  note: On iPhone and iPad, usage statistics and crash reports are on by default; turn them off in Settings > Privacy > Share Usage Data. On Android they're sent only if you turn that setting on. Google Cast and, on Android, Google's text recognition send their own diagnostics to Google.
+  h1_line1: "Your phone."
+  h1_line2: "Your TV remote."
+  sub: "Control 13 TV platforms over Wi-Fi: apps, casting & keyboard. No ads, no account."
+  cta_label: "Get TameTV"
+  platform_note: "iOS 17+ · Android 8.0+ · Free to start"
+  stage:
+    modes:
+      - id: "remote"
+        label: "Remote"
+      - id: "apps"
+        label: "Apps"
+      - id: "cast"
+        label: "Cast"
+      - id: "keyboard"
+        label: "Keyboard"
+    hint: "Try tapping the remote or switching tabs"
+    tv_name: "OLED TV"
+    connected: "Connected"
+    receipt_ready: "Ready over local Wi-Fi"
+    touchpad_hint: "Swipe to move · Tap for OK"
+    keyboard_placeholder: "Type to search on TV..."
+    keyboard_chips:
+      - "Sci-Fi"
+      - "Live Sports"
+      - "Cooking"
+    tabs:
+      remote: "Remote"
+      apps: "Apps"
+      cast: "Cast"
+      tools: "Tools"
+      more: "More"
+    ui:
+      sleep_chip: "Sleep"
+      ch_short: "CH"
+      ok_short: "OK"
+      local_wifi: "Local Wi-Fi"
+      kb_text: "Text"
+      kb_pass: "Pass"
+      kb_clear: "Clear"
+      default_search: "Cosmos"
+      standby: "Standby"
+      awake_fmt: "{tv} awake"
+      standby_fmt: "{tv} standby"
+      sleep_off: "Sleep timer off"
+      sleep_set_fmt: "Sleep timer {time}"
+      sleep_osd_off: "Sleep off"
+      sleep_osd_fmt: "Sleep {time}"
+      channel_fmt: "Channel {ch}"
+      ch_osd_fmt: "CH {ch}"
+      ch_rocker: "Channel rocker"
+      media_controls: "Media controls"
+      muted: "Muted"
+      volume_fmt: "Volume {vol}"
+      opened_fmt: "Opened {app}"
+      back: "Back"
+      home: "Home"
+      playing: "Playing"
+      paused: "Paused"
+      rewind: "Rewind 10s"
+      forward: "Forward 10s"
+      voice_sample: "Voice: Sci-Fi movies"
+      touchpad: "Swipe touchpad"
+      dpad: "D-pad"
+      slideshow_paused: "Slideshow paused"
+      slideshow_playing: "Slideshow playing"
+      aria:
+        power: "Power"
+        numpad: "Number keys"
+        back: "Back"
+        home: "Home"
+        ch_toggle: "Channel toggle"
+        keyboard: "Keyboard"
+        mute: "Mute"
+        up: "Up"
+        right: "Right"
+        down: "Down"
+        left: "Left"
+        ok: "OK"
+        touchpad: "Swipe touchpad"
+        toggle_touchpad: "Toggle touchpad"
+        rewind: "Rewind"
+        play_pause: "Play or Pause"
+        forward: "Fast forward"
+        ch_down: "Channel down"
+        ch_up: "Channel up"
+        voice: "Voice search"
+        vol_down: "Volume down"
+        vol_up: "Volume up"
+        photo_road: "Sunset road photo"
+        photo_alpine: "Alpine lake photo"
+        photo_cosmos: "Cosmos photo"
+        prev_photo: "Previous photo"
+        slideshow_toggle: "Play or pause slideshow"
+        next_photo: "Next photo"
+        input_type: "Input type"
+        app_tabs: "TameTV app tabs"
+
+chapters:
+  apps:
+    line1: "Open TV apps"
+    line2: "in one tap."
+    lead: "Launch any installed TV app or search shows straight from your phone without clicking through slow TV menus."
+    image: "/assets/img/v163/apps-screen.webp"
+    tv_image: "/assets/img/v163/tv-cosmos.webp"
+    alt: "TameTV 1.6.3 Apps screen showing a quick search bar and one-tap TV app icons."
+  cast:
+    line1: "Cast photos"
+    line2: "and videos."
+    lead: "Send photos, slideshows, videos, files, and links straight over your home Wi-Fi with zero cloud uploads."
+    image: "/assets/img/v163/cast-screen.webp"
+    tv_image: "/assets/img/v163/tv-alpine.webp"
+    alt: "TameTV 1.6.3 Cast screen showing Photos, Videos, Files, and Links cards over local Wi-Fi."
+  everyday:
+    h2_line1: "Faster than"
+    h2_line2: "plastic keys."
+    lead: "Everyday tools designed around how people actually watch TV."
+    items:
+      - id: "keyboard"
+        tab: "Phone Keyboard"
+        title: "Type with your phone."
+        body: "Use your phone keyboard, AutoFill, instant paste, and on-device voice search on the TV."
+        image: "/assets/img/v163/type-visual.webp"
+        alt: "TameTV Type on TV sheet typing a search directly into an OLED TV search bar."
+      - id: "swipe"
+        tab: "Swipe Touchpad"
+        title: "Swipe instead of tapping."
+        body: "Glide across a responsive gesture pad, tap for OK, or swipe and hold to scroll fast."
+        image: "/assets/img/v163/swipe-visual.webp"
+        alt: "TameTV 1.6.3 swipe touchpad with an amber gesture trail."
+      - id: "lock"
+        tab: "Lock Screen"
+        title: "Pause from the Lock Screen."
+        body: "Mute, pause, or change volume right from iOS Lock Screen, Dynamic Island, and Control Center."
+        image: "/assets/img/v163/lock-visual.webp"
+        alt: "TameTV mini remote on the iPhone Lock Screen with mute, volume, and play-pause controls."
+      - id: "box"
+        tab: "TV + Box"
+        title: "One remote for TV and box."
+        body: "Pair TV volume with Apple TV, Roku, Fire TV, or Google TV in one view."
+        image: "/assets/img/v163/box-visual.webp"
+        alt: "TameTV controlling an Apple TV 4K paired with an OLED TV showing a Ready to watch status."
+  grandparent:
+    line1: "Bigger buttons."
+    line2: "Fewer choices."
+    lead: "Switch to a high-contrast light remote with extra-large labeled buttons for power, volume, channels, and two favorite apps."
+    footnote: "Hold the lock button for 3 seconds to exit. Help family remotely over FaceTime on iPhone and iPad."
+    image: "/assets/img/v163/grandparent-screen.webp"
+    alt: "TameTV 1.6.3 Grandparent Mode showing extra-large labeled TV On/Off, Quieter, Louder, Channel, and two favorite app buttons."
+
 tvs:
-  title: Works with the TV you have.
-  lead: TameTV speaks each TV's own network language, so there's nothing to plug in.
-  footnote: Roku TV, Google TV and Fire TV models from TCL, Insignia, Toshiba, Sharp and others work too. Casting isn't available on Fire TV; Apple TV takes photos and videos over AirPlay. Samsung TVs from 2014 and 2015, and TVs that only take infrared, aren't supported.
+  h2: "Works with 13 smart TV platforms."
+  lead: "Talks directly to your TV over home Wi-Fi with no IR blaster or TV maker account. Pick a brand for setup details."
+  subbrands_note: "Also works with TCL, Sharp, Insignia, onn, Philco, and AOC models running Roku TV, Google TV, or Fire TV, plus Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken, and Medion sets running Vestel. Infrared-only TVs and 2014 to 2015 Samsung models are not supported."
+  platforms:
+    roku-remote:
+      name: "Roku"
+      detail: "Roku TVs and Roku streaming players"
+    samsung-tv-remote:
+      name: "Samsung"
+      detail: "Tizen TVs (2016+) and 2010–2013 smart TVs"
+    lg-tv-remote:
+      name: "LG"
+      detail: "Smart TVs with webOS"
+    android-tv-remote:
+      name: "Android TV and Google TV"
+      detail: "TVs and streaming sticks (TCL, Sony, Philips, Chromecast, and more)"
+    fire-tv-remote:
+      name: "Amazon Fire TV"
+      detail: "Fire TV streaming devices and TVs"
+    vizio-tv-remote:
+      name: "Vizio"
+      detail: "SmartCast TVs"
+    sony-tv-remote:
+      name: "Sony"
+      detail: "Bravia TVs"
+    panasonic-tv-remote:
+      name: "Panasonic"
+      detail: "VIERA TVs (2011+)"
+    xiaomi-tv-remote:
+      name: "Xiaomi"
+      detail: "TVs with PatchWall"
+    hisense-tv-remote:
+      name: "Hisense"
+      detail: "TVs with VIDAA"
+    philips-tv-remote:
+      name: "Philips"
+      detail: "TVs with Titan OS or Saphi"
+    vestel-tv-remote:
+      name: "Vestel"
+      detail: "Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken, and Medion smart TVs"
+    apple-tv-remote:
+      name: "Apple TV"
+      detail: "Apple TV HD and Apple TV 4K"
+
+pricing:
+  h2: "Free to start. Simple Pro plans."
+  lead: "Zero in-app ads and no account required. Upgrade only when you want unlimited presses and Pro tools."
+  free:
+    title: "Free"
+    summary: "No account, no ads, no time limit"
+    items:
+      - "10 free basic remote presses per day (D-pad, OK, Back, Home, volume, mute, channel, power, playback, and Input)"
+      - "Automatic Wi-Fi discovery, TV pairing, multi-TV switching, and full Demo TV"
+      - "Simple large-button layout, Wake-on-LAN, Night Volume Limit, and TV Photo ID"
+      - "Privacy Tune-up, Clean Up This TV, and Home Network Privacy check"
+      - "Receive live TV help from family over FaceTime on iPhone and iPad"
+  pro:
+    title: "TameTV Pro"
+    summary: "Weekly, Yearly, or one-time Lifetime"
+    items:
+      - "Unlimited remote presses across every saved TV"
+      - "Phone keyboard with AutoFill, voice search, one-tap TV apps, and swipe touchpad"
+      - "Local Wi-Fi casting for photos, slideshows, videos, files, and links"
+      - "Grandparent Mode, Watch Together (TV + box), Kids' TV Time, Sleep Timer, and Scenes"
+      - "iOS Lock Screen, Dynamic Island, Control Center, Siri, Shortcuts, iCloud sync, and Apple Family Sharing (up to 6 people)"
+  note: "Local prices and eligible offers are shown in the App Store or Google Play before you confirm. Purchases do not transfer between iOS and Android."
+  privacy:
+    title: "Local Wi-Fi control, zero accounts"
+    body: "Remote commands travel directly over your home Wi-Fi, and pairing keys stay in your iOS Keychain or Android Keystore. Optional Firebase and Sentry diagnostics can be turned off in Settings > Privacy > Share Usage Data (off by default on Android, on by default on iOS). App Store builds include purchase verification and attribution gated by Apple's tracking prompt, and Google Cast reports its own diagnostics."
+    link_label: "Read the full Privacy Policy"
+
 faq:
-  title: Questions, answered.
-  more: Something else? Email us at
+  h2: "Common questions"
   items:
-    - q: Is TameTV free?
-      a: Yes, the basic remote is free and has no ads, with no trial clock. The D-pad, OK, Back, Home, volume, mute, channel, power and playback keys, the simple layout, Tune-up and Camera Assist's guided mode are free. TameTV Pro adds voice search, the phone keyboard, apps, the touchpad, casting, Quiet Ads and more. Choose a weekly plan with a 3-day trial for eligible new subscribers, a yearly plan or a one-time lifetime purchase. Prices and offers appear before payment.
-    - q: Which TVs work with TameTV?
-      a: Samsung smart TVs from 2010 to 2013 and from 2016 on, LG webOS TVs, Sony Bravia, Panasonic VIERA from 2011 on, Xiaomi TVs with PatchWall, Hisense TVs with VIDAA, Philips TVs with Titan OS or Saphi, Android TV and Google TV devices, Roku, Amazon Fire TV, Vizio SmartCast, and Apple TV HD and Apple TV 4K. Roku TV, Google TV and Fire TV models from other brands, such as TCL, Insignia, Toshiba and Sharp, work too. Samsung TVs from 2014 and 2015, and TVs that only take infrared, are not supported.
-    - q: The app can't find my TV. What should I do?
-      a: Keep the TV on and connect it to the same Wi-Fi as your phone; guest networks can block discovery. On Android, allow Nearby devices when asked. On iOS, turn on TameTV in Settings > Privacy & Security > Local Network. If the TV still doesn't show up, pick its brand in the app to see the setting to turn on, or add the TV by its IP address.
-    - q: Can I turn my TV on with my phone?
-      a: On many TVs, yes. First turn on the TV's network wake setting, such as Power On with Mobile on Samsung, Turn on via Wi-Fi on LG, Fast TV start on Roku TV or Powered On by Apps on Panasonic. Samsung TVs from 2010 to 2013 can't be turned on over the network.
-    - q: What does Tune-up change on my TV?
-      a: Nothing by itself. Tune-up shows the menu path for each setting, such as the one that shares what you watch, and says what you lose by turning it off. You make the change with the remote, and Camera Assist can show the next key. In Pro's automatic mode, TameTV presses the keys and asks before the final change.
-    - q: What data does TameTV collect?
-      a: There's no account and no ads. Remote commands go directly from your phone to the TV, and pairing records stay on your device. On iOS, Firebase usage and crash reports are on by default and can be turned off in Settings > Privacy > Share Usage Data; on Android they're off unless you turn that setting on. Google Cast collects separate diagnostics. See the privacy policy for details.
-cta:
-  title: Put the remote away.
-  meta: Android 8.0+ · iOS 17+ · iPadOS 17+
-  scan_android: Android · Scan to download
-  scan_ios: iPhone and iPad · Scan to download
-description: Free Wi-Fi TV remote for Android, iPhone and iPad. Control Samsung, LG, Roku, Fire TV, Google TV, Apple TV, Panasonic and more. No ads, no account.
+    - q: "What is free in TameTV, and what needs TameTV Pro?"
+      a: "TV setup, Demo TV, Simple layout, Wake-on-LAN, Night Volume Limit, TV Photo ID, Privacy Tune-up, Clean Up This TV, Home Network Privacy check, receiving FaceTime help, and 10 free basic remote presses per day are always free with no ads. TameTV Pro unlocks unlimited presses plus the phone keyboard, voice search, one-tap apps, swipe touchpad, local casting, Grandparent Mode, Watch Together, and iOS Lock Screen controls via Weekly, Yearly, or one-time Lifetime plans (with Apple Family Sharing on iOS)."
+    - q: "Which TVs and streaming boxes work with TameTV?"
+      a: "TameTV supports 13 major TV platforms: Roku, Samsung (Tizen 2016+ and 2010–2013 models), LG webOS, Android TV and Google TV, Amazon Fire TV, Vizio SmartCast, Sony Bravia, Panasonic VIERA (2011+), Xiaomi PatchWall, Hisense VIDAA, Philips (Titan OS and Saphi), Vestel (Toshiba, Hitachi, JVC, Bush, Finlux, Telefunken, Medion), and Apple TV (HD and 4K). Roku TV, Google TV, and Fire TV models from TCL, Sharp, Insignia, onn, Philco, and AOC work too. Infrared-only TVs and 2014 to 2015 Samsung models are not supported."
+    - q: "Why can't TameTV find my TV?"
+      a: "Make sure your TV is powered on and on the same Wi-Fi network as your phone, not a guest network. Allow Local Network access on iOS or Nearby Devices on Android. On Roku, set Control by mobile apps to Default or Permissive; on Vestel TVs, enable Virtual Remote or SmartCenter. You can also add any TV manually by IP address."
+    - q: "Can TameTV turn my TV on over Wi-Fi?"
+      a: "Yes, on TVs that support network wake. Turn on Power On with Mobile (Samsung), Turn on via Wi-Fi or Mobile TV On (LG), Fast TV start (Roku TV), or Powered On by Apps (Panasonic). Samsung TVs from 2010 to 2013 cannot wake over Wi-Fi."
+    - q: "Can I cast photos and videos to Fire TV or Apple TV?"
+      a: "TameTV casts local photos, slideshows, videos, files, and links to Chromecast, Google Cast, Roku, LG, and DLNA receivers over home Wi-Fi. Casting to Fire TV is not supported, and Apple TV receives media through Apple's built-in AirPlay."
+  support_prompt: "Need help with your TV?"
+  support_link: "Visit Support"
+  email_link_prefix: "or email"
+
+download:
+  h2: "Download TameTV"
+  sub: "Available for iPhone, iPad (iOS 17+), and Android (8.0+)."
+  qr_title: "Scan to download"
+  qr_note: "For iOS & Android"
+  qr_ios: "iPhone and iPad · Scan to download"
+  qr_android: "Android · Scan to download"
+
 badge:
-  stores_label: App downloads
-  play_label: Get TameTV for Android on Google Play
-  app_store_label: Download TameTV for iPhone and iPad on the App Store
-  ios_soon: iPhone and iPad version coming soon
+  stores_label: "App downloads"
+  play_label: "Get TameTV for Android on Google Play"
+  app_store_label: "Download TameTV for iPhone and iPad on the App Store"
+  ios_soon: "iPhone and iPad version coming soon"
+
 footer:
-  tagline: A free Wi-Fi remote for Android, iPhone and iPad.
-  product: Product
-  help: Help
-  legal: Legal
-  language: Language
-  all_tvs: All TVs
+  tagline: "Universal Wi-Fi TV remote and local media caster for iPhone, iPad, and Android."
+  nav_label: "Footer"
+  support: "Support"
+  privacy: "Privacy"
+  terms: "Terms"
+  contact: "Contact"

@@ -1,305 +1,300 @@
 ---
 layout: default
 ---
-{%- comment -%}
-  The home page in every language. The page sets `i18n` (a file in _data/home/; en.yml is the English page), and a
-  translated page also `lang`, `og_locale` and `alternates: true`. Every language shows the same sections from its
-  data file. Brand names stay in Latin script, as in the app. Motion is progressive: without JavaScript, or with
-  Reduce Motion on, every section shows its final state.
-{%- endcomment -%}
 {%- assign t = site.data.home[page.i18n] -%}
+{%- assign ch = t.chapters -%}
 
 <section class="hero" id="top">
-  <div class="hero__ambient" aria-hidden="true"><span></span><span></span></div>
-  <div class="container hero__grid">
+  <div class="container hero__inner">
     <div class="hero__copy">
-      <h1 class="hero__title" data-rise>{{ t.hero.title }}</h1>
-      <p class="hero__lead" data-rise style="--d: 1">{{ t.hero.lead }}</p>
-      <div class="hero__actions" data-rise style="--d: 2">
-        {% include store-badge.html %}
+      <h1 class="hero__title">
+        <span class="hero__line1">{{ t.hero.h1_line1 }}</span>
+        <span class="hero__line2">{{ t.hero.h1_line2 }}</span>
+      </h1>
+      <p class="hero__sub">{{ t.hero.sub }}</p>
+      <div class="hero__cta">
+        <a class="btn-ember" href="#download">
+          <span>{{ t.hero.cta_label }}</span>
+          {% include icon.html name="download" %}
+        </a>
+        <p class="hero__note">{{ t.hero.platform_note }}</p>
       </div>
-      <ul class="hero__trust" data-rise style="--d: 3">
-        {%- for item in t.hero.trust %}
-        <li>{% include icon.html name="check" %}{{ item }}</li>
-        {%- endfor %}
-      </ul>
     </div>
-    <div class="hero__stage" data-rise style="--d: 1">
-      {% include demo.html %}
-    </div>
+
+    {% include hero-remote.html %}
   </div>
 </section>
 
-{%- comment -%}
-  Works with: every brand and system, each linked to its remote page. TV brands that ship Roku TV, Google TV or Fire TV
-  link to the TV list, whose footnote names them. Brand names are plain text, never logos.
-{%- endcomment -%}
-{%- assign brands = "Samsung:/samsung-tv-remote/|LG:/lg-tv-remote/|Roku:/roku-remote/|Fire TV:/fire-tv-remote/|Google TV:/android-tv-remote/|Apple TV:/apple-tv-remote/|Sony:/sony-tv-remote/|Panasonic:/panasonic-tv-remote/|Vizio:/vizio-tv-remote/|Hisense:/hisense-tv-remote/|Philips:/philips-tv-remote/|Xiaomi:/xiaomi-tv-remote/|Android TV:/android-tv-remote/|TCL:#tvs|Insignia:#tvs|Toshiba:#tvs|Sharp:#tvs|Chromecast:/android-tv-remote/" | split: "|" %}
-<section class="brands" aria-label="{{ t.hero.works_with }}">
-  <h2 class="brands__label">{{ t.hero.works_with }}</h2>
-  <div class="marquee" data-marquee>
-    {%- for copy in (1..2) %}
-    <ul class="marquee__track"{% if copy == 2 %} aria-hidden="true"{% endif %}>
-      {%- for brand in brands %}
-      {%- assign pair = brand | split: ":" %}
-      {%- if pair[1] contains "#" %}{% assign href = pair[1] %}{% else %}{% assign href = pair[1] | relative_url %}{% endif %}
-      <li><a href="{{ href }}"{% if copy == 2 %} tabindex="-1"{% endif %}{% if page.i18n != "en" and pair[1] contains "/" %} hreflang="en"{% endif %}>{{ pair[0] }}</a></li>
-      {%- endfor %}
-    </ul>
-    {%- endfor %}
-  </div>
-</section>
+<div id="features">
+  <!-- Chapter 1: One-Tap TV Apps (Cinema Violet) -->
+  <section class="chapter chapter--apps">
+    <div class="container chapter__grid">
+      <div class="chapter__copy reveal">
+        <h2 class="chapter__title">
+          <span class="chapter__line1">{{ ch.apps.line1 }}</span>
+          <span class="chapter__line2">{{ ch.apps.line2 }}</span>
+        </h2>
+        <p class="chapter__lead">{{ ch.apps.lead }}</p>
+      </div>
 
-{%- comment -%} Hidden ids keep links to the old site's sections (#how-it-works, #features, #devices, #remote) working. {%- endcomment %}
-<section class="section connect" id="connect">
-  <span id="how-it-works" aria-hidden="true"></span>
-  <div class="container">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.connect.title }}</h2>
-      <p>{{ t.connect.lead }}</p>
-    </header>
-    <ol class="steps" data-reveal="group">
-      {%- for step in t.connect.steps %}
-      <li class="step" style="--i: {{ forloop.index0 }}">
-        <div class="step__art step__art--{{ forloop.index }}" aria-hidden="true">
-          {%- if forloop.index == 1 %}
-          <span class="wave"></span><span class="wave"></span><span class="wave"></span>
-          <span class="step__icon">{% include icon.html name="wifi" %}</span>
-          {%- elsif forloop.index == 2 %}
-          <span class="found">
-            <span class="found__head"><i class="spinner"></i>{{ t.connect.searching }}</span>
-            <span class="found__row found__row--on">{% include icon.html name="tv" %}<b>{{ t.demo.tv }}</b><em>{% include icon.html name="power" %}{{ t.connect.awake }}</em></span>
-            {%- for other in t.connect.others %}
-            <span class="found__row" style="--r: {{ forloop.index }}">{% include icon.html name="tv" %}<b>{{ other }}</b><em>{% include icon.html name="moon" %}{{ t.demo.asleep }}</em></span>
-            {%- endfor %}
-          </span>
-          {%- else %}
-          <span class="mini-ok"><span>OK</span></span>
-          <span class="receipt-chip">{% include icon.html name="check" %}{{ t.demo.heard }}</span>
-          {%- endif %}
+      <div class="chapter__visual chapter__visual--layered reveal">
+        <div class="chapter__glow" aria-hidden="true"></div>
+        <div class="chapter__tv-backdrop">
+          <img
+            src="{{ ch.apps.tv_image | default: '/assets/img/v163/tv-cosmos.webp' | relative_url }}"
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
         </div>
-        <span class="step__num" aria-hidden="true">{{ forloop.index }}</span>
-        <h3>{{ step.title }}</h3>
-        <p>{{ step.text }}</p>
-      </li>
-      {%- endfor %}
-    </ol>
-    <p class="note" data-reveal>{% include icon.html name="search" %}{{ t.connect.note }}</p>
-  </div>
-</section>
-
-<section class="section tune" id="tune-up">
-  <div class="container tune__grid">
-    <div class="tune__copy">
-      <header class="section__head section__head--left" data-reveal>
-        <h2>{{ t.tune.title }}</h2>
-        <p>{{ t.tune.lead }}</p>
-      </header>
-      <ul class="tune__items" data-reveal="group">
-        {%- for item in t.tune.items %}
-        <li style="--i: {{ forloop.index0 }}">
-          <span class="tile-icon">{% include icon.html name=item.icon %}</span>
-          <div><h3>{{ item.title }}</h3><p>{{ item.text }}</p></div>
-        </li>
-        {%- endfor %}
-      </ul>
+        <div class="chapter__phone-overlap">
+          {% include phone.html src=ch.apps.image alt=ch.apps.alt width=780 height=1696 class="device-frame--chapter" %}
+        </div>
+      </div>
     </div>
-    <div class="tune__art" data-reveal="art">
-      <div class="tune__halo" aria-hidden="true"></div>
-      {% include phone.html screen="tune-up" alt=t.tune.alt class="phone--tune" %}
-      <ul class="done-card" aria-hidden="true">
-        {%- for check in t.tune.checks %}
-        <li style="--i: {{ forloop.index0 }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>{{ check }}</li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section class="family" id="family" data-sheet>
-  <div class="family__sheet">
+  <!-- Chapter 2: Local Wi-Fi Casting (Glacial Cyan) -->
+  <section class="chapter chapter--cast">
+    <div class="container chapter__grid chapter__grid--reverse">
+      <div class="chapter__copy reveal">
+        <h2 class="chapter__title">
+          <span class="chapter__line1">{{ ch.cast.line1 }}</span>
+          <span class="chapter__line2">{{ ch.cast.line2 }}</span>
+        </h2>
+        <p class="chapter__lead">{{ ch.cast.lead }}</p>
+      </div>
+
+      <div class="chapter__visual chapter__visual--layered chapter__visual--flip reveal">
+        <div class="chapter__glow" aria-hidden="true"></div>
+        <div class="chapter__tv-backdrop">
+          <img
+            src="{{ ch.cast.tv_image | default: '/assets/img/v163/tv-alpine.webp' | relative_url }}"
+            alt=""
+            width="1280"
+            height="720"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <div class="chapter__phone-overlap">
+          {% include phone.html src=ch.cast.image alt=ch.cast.alt width=780 height=1696 class="device-frame--chapter" %}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 3: Everyday Speed Showcase (Interactive 4-Tab Visual Stage) -->
+  <section class="chapter chapter--everyday" data-everyday-mood="keyboard">
     <div class="container">
-      <header class="section__head" data-reveal>
-        <h2>{{ t.family.title }}</h2>
-        <p>{{ t.family.lead }}</p>
+      <header class="chapter__head reveal">
+        <h2 class="chapter__title">
+          <span class="chapter__line1">{{ ch.everyday.h2_line1 }}</span>
+          <span class="chapter__line2">{{ ch.everyday.h2_line2 }}</span>
+        </h2>
+        <p class="chapter__lead">{{ ch.everyday.lead }}</p>
       </header>
-      <ul class="family__grid" data-reveal="group">
-        {%- for card in t.family.cards %}
-        <li class="fcard fcard--{{ card.kind }}" style="--i: {{ forloop.index0 }}">
-          <div class="fcard__art" aria-hidden="true">
-            {%- case card.kind -%}
-            {%- when "help" %}
-            <span class="help"><span class="help__phone">{% include icon.html name="phone" %}</span><svg class="help__arc" viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M18 64 C 60 -10, 140 -10, 182 64"/></svg><span class="help__dot"></span><span class="help__tv">{% include icon.html name="tv" %}</span><span class="help__pill">{% include icon.html name="shareplay" %}FaceTime</span></span>
-            {%- when "simple" %}
-            <span class="gpa"><span class="bigkey">{% include icon.html name="speaker" %}{{ card.key }}</span><span class="gpa__lock">{% include icon.html name="lock" %}</span></span>
-            {%- when "kids" %}
-            <span class="sleep"><svg viewBox="0 0 120 120"><circle class="sleep__track" cx="60" cy="60" r="50"/><circle class="sleep__fill" cx="60" cy="60" r="50" pathLength="100"/></svg><span class="sleep__label">{% include icon.html name="moon" %}<b>{{ card.time }}</b></span></span>
-            {%- endcase %}
-          </div>
-          <h3>{{ card.title }}</h3>
-          <p>{{ card.text }}</p>
-          {%- if card.note %}<span class="fcard__note">{{ card.note }}</span>{% endif %}
-        </li>
-        {%- endfor %}
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section class="section features" id="features">
-  <span id="remote" aria-hidden="true"></span>
-  <div class="container">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.features.title }}</h2>
-      <p>{{ t.features.lead }}</p>
-    </header>
-    {%- assign w = t.features.watch %}
-    <ul class="bento" data-reveal="group">
-      <li class="bento__cell bento__cell--watch" style="--i: 0">
-        <div class="bento__copy">
-          <h3>{{ w.title }}</h3>
-          <p>{{ w.text }}</p>
-        </div>
-        <div class="watch" aria-hidden="true">
-          <span class="watch__tv"><span class="watch__screen"><i></i></span></span>
-          <span class="watch__box"><i></i></span>
-          <span class="watch__cable"></span>
-          <span class="watch__card">
-            <span class="watch__button">{% include icon.html name="play" %}{{ w.button }}</span>
-            <span class="watch__steps">
-              {%- for step in w.steps %}
-              <span style="--s: {{ forloop.index0 }}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>{{ step }}</span>
-              {%- endfor %}
-            </span>
-          </span>
-        </div>
-      </li>
-      {%- for c in t.features.cells %}
-      <li class="bento__cell bento__cell--{% if c.screen %}screen bento__cell--{{ c.screen }}{% else %}art{% endif %}" style="--i: {{ forloop.index }}">
-        {%- if c.screen %}
-        <div class="bento__shot">{% include phone.html screen=c.screen alt=c.alt class="phone--bento" %}</div>
-        {%- else %}
-        <div class="bento__art bento__art--{{ c.art }}" aria-hidden="true">
-          {%- case c.art -%}
-          {%- when "scenes" %}
-          <span class="scenes">
-            {%- for pill in c.pills %}
-            <span class="scenes__pill" style="--p: {{ forloop.index0 }}">{% if forloop.index == 1 %}{% include icon.html name="sofa" %}{% elsif forloop.index == 2 %}{% include icon.html name="moon" %}{% else %}{% include icon.html name="power" %}{% endif %}{{ pill }}</span>
+      <div class="everyday-stage reveal" data-tabs data-everyday-tabs>
+        <div class="everyday-stage__controls">
+          <div
+            class="segmented"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="{{ ch.everyday.h2_line1 }} {{ ch.everyday.h2_line2 }}"
+          >
+            {%- for item in ch.everyday.items %}
+            <button
+              type="button"
+              role="tab"
+              class="segmented__tab"
+              id="everyday-tab-{{ item.id }}"
+              data-mood="{{ item.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              {% if forloop.first %}focusgroupstart{% endif %}
+            >{{ item.tab }}</button>
             {%- endfor %}
-          </span>
-          {%- when "link" %}
-          <span class="sendlink"><span class="sendlink__phone">{% include icon.html name="phone" %}</span><span class="sendlink__path"><i></i></span><span class="sendlink__tv">{% include icon.html name="tv" %}<b>{% include icon.html name="f-play" %}</b></span></span>
-          {%- when "devices" %}
-          <span class="devices"><span class="devices__item devices__item--phone">{% include icon.html name="phone" %}</span><span class="devices__item devices__item--tablet">{% include icon.html name="tablet" %}</span><span class="devices__item devices__item--mac"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M1.5 19.5h21"/></svg></span><span class="devices__key">{% include icon.html name="lock" %}</span></span>
-          {%- endcase %}
+          </div>
         </div>
-        {%- endif %}
-        <div class="bento__copy">
-          <h3>{{ c.title }}</h3>
-          <p>{{ c.text }}</p>
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
 
-<section class="section pro" id="pro">
-  <div class="container">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.pro.title }}</h2>
-      <p>{{ t.pro.lead }}</p>
-    </header>
-    <div class="plans" data-reveal="group">
-      <article class="plan plan--free" style="--i: 0">
-        <h3>{{ t.pro.free_title }}</h3>
-        <ul>
-          {%- for item in t.pro.free %}<li>{% include icon.html name="check" %}{{ item }}</li>{%- endfor %}
-        </ul>
-      </article>
-      <article class="plan plan--pro" style="--i: 1">
-        <h3>{{ t.pro.pro_title }}</h3>
-        <p class="plan__intro">{{ t.pro.pro_intro }}</p>
-        <ul>
-          {%- for item in t.pro.pro %}<li>{% include icon.html name="plus" %}{{ item }}</li>{%- endfor %}
-        </ul>
-      </article>
+        <div class="everyday-stage__frame">
+          <div class="everyday-stage__glow" aria-hidden="true"></div>
+          <div class="everyday-stage__panels">
+            {%- for item in ch.everyday.items %}
+            <div
+              class="everyday-panel"
+              role="tabpanel"
+              aria-labelledby="everyday-tab-{{ item.id }}"
+              {% if forloop.first %}tabindex="0"{% else %}hidden="until-found"{% endif %}
+            >
+              <div class="everyday-panel__inner">
+                <div class="everyday-panel__media">
+                  <img
+                    src="{{ item.image | relative_url }}"
+                    alt="{{ item.alt | escape }}"
+                    width="780"
+                    height="1333"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </div>
+                <div class="everyday-panel__copy">
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.body }}</p>
+                </div>
+              </div>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+      </div>
     </div>
-    <p class="footnote" data-reveal>{{ t.pro.note }}</p>
-  </div>
-</section>
+  </section>
 
-<section class="section privacy" id="privacy">
-  <div class="container">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.privacy.title }}</h2>
-      <p>{{ t.privacy.lead }}</p>
-    </header>
-    <ul class="facts" data-reveal="group">
-      {%- for item in t.privacy.items %}
-      <li style="--i: {{ forloop.index0 }}">
-        <span class="tile-icon tile-icon--green">{% include icon.html name=item.icon %}</span>
-        <h3>{{ item.title }}</h3>
-        <p>{{ item.text }}</p>
-      </li>
-      {%- endfor %}
-    </ul>
-    <p class="footnote" data-reveal>{{ t.privacy.note }} <a href="{{ '/privacy/' | relative_url }}" hreflang="en">{{ t.privacy.link }}{% include icon.html name="arrow" %}</a></p>
-  </div>
-</section>
+  <!-- Chapter 4: Grandparent Mode (Full-Bleed Warm Daylight Cream Band) -->
+  <section class="chapter chapter--grandparent" data-light-band>
+    <div class="container chapter__grid">
+      <div class="chapter__copy reveal">
+        <h2 class="chapter__title">
+          <span class="chapter__line1">{{ ch.grandparent.line1 }}</span>
+          <span class="chapter__line2">{{ ch.grandparent.line2 }}</span>
+        </h2>
+        <p class="chapter__lead">{{ ch.grandparent.lead }}</p>
+        {%- if ch.grandparent.footnote %}
+        <p class="chapter__footnote">{{ ch.grandparent.footnote }}</p>
+        {%- endif %}
+      </div>
 
-<section class="section tvs" id="tvs">
-  <span id="devices" aria-hidden="true"></span>
+      <div class="chapter__visual chapter__visual--daylight reveal">
+        {% include phone.html src=ch.grandparent.image alt=ch.grandparent.alt width=780 height=1696 class="device-frame--daylight" %}
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="band tvs" id="tvs">
   <div class="container">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.tvs.title }}</h2>
-      <p>{{ t.tvs.lead }}</p>
+    <header class="band__head reveal">
+      <h2>{{ t.tvs.h2 }}</h2>
+      <p class="band__lead">{{ t.tvs.lead }}</p>
     </header>
-    <ul class="platforms" data-reveal="group">
+
+    <ul class="tv-grid">
       {%- for p in site.data.platforms %}
-      {%- assign local = t.tvs.items[forloop.index0] %}
-      <li style="--i: {{ forloop.index0 }}">
-        <a class="platform" href="{{ p.page | relative_url }}"{% if page.i18n != "en" %} hreflang="en"{% endif %}>
-          <span class="platform__name">{{ local.name | default: p.name }}</span>
-          <span class="platform__detail">{{ local.detail | default: p.detail }}</span>
-          {% include icon.html name="arrow" class="platform__arrow" %}
+      {%- assign slug = p.page | remove: "/" -%}
+      {%- assign lp = t.tvs.platforms[slug] -%}
+      <li>
+        <a class="tv-item" href="{{ p.page | relative_url }}"{% if page.i18n != "en" %} hreflang="en"{% endif %}>
+          <span class="tv-item__top">
+            <span class="tv-item__name">{{ lp.name | default: p.name }}</span>
+            {% include icon.html name="arrow" class="tv-item__arrow" %}
+          </span>
+          <span class="tv-item__detail">{{ lp.detail | default: p.detail }}</span>
         </a>
       </li>
       {%- endfor %}
     </ul>
-    <p class="footnote" data-reveal>{{ t.tvs.footnote }}</p>
+
+    <p class="tvs__note">{{ t.tvs.subbrands_note }}</p>
   </div>
 </section>
 
-<section class="section faq-section" id="faq">
-  <div class="container container--narrow">
-    <header class="section__head" data-reveal>
-      <h2>{{ t.faq.title }}</h2>
+<section class="band pricing" id="pricing">
+  <div class="container">
+    <header class="band__head reveal">
+      <h2>{{ t.pricing.h2 }}</h2>
+      <p class="band__lead">{{ t.pricing.lead }}</p>
     </header>
-    <div class="faq" data-reveal>
+
+    <div class="pricing-split">
+      <div class="pricing-col">
+        <h3>{{ t.pricing.free.title }}</h3>
+        <p class="pricing-col__summary">{{ t.pricing.free.summary }}</p>
+        <ul class="check-list">
+          {%- for item in t.pricing.free.items %}
+          <li>{% include icon.html name="check" class="check-list__icon" %}<span>{{ item }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+
+      <div class="pricing-col pricing-col--pro">
+        <h3>{{ t.pricing.pro.title }}</h3>
+        <p class="pricing-col__summary">{{ t.pricing.pro.summary }}</p>
+        <ul class="check-list check-list--ember">
+          {%- for item in t.pricing.pro.items %}
+          <li>{% include icon.html name="plus" class="check-list__icon" %}<span>{{ item }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+
+    {%- if t.pricing.note %}
+    <p class="pricing__note">{{ t.pricing.note }}</p>
+    {%- endif %}
+
+    <div class="privacy-row">
+      <span class="privacy-row__icon" aria-hidden="true">{% include icon.html name="shield" %}</span>
+      <div class="privacy-row__copy">
+        <h3>{{ t.pricing.privacy.title }}</h3>
+        <p>{{ t.pricing.privacy.body }}</p>
+      </div>
+      <a class="inline-link privacy-row__link" href="{{ '/privacy/' | relative_url }}"{% if page.i18n != "en" %} hreflang="en"{% endif %}>
+        <span>{{ t.pricing.privacy.link_label }}</span>
+        {% include icon.html name="arrow" %}
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band faq-band" id="faq" aria-labelledby="faq-heading">
+  <div class="container container--narrow">
+    <header class="band__head reveal">
+      <h2 id="faq-heading">{{ t.faq.h2 }}</h2>
+    </header>
+
+    <div class="faq-list">
       {%- for item in t.faq.items %}
-      <details class="faq__item">
-        <summary>{{ item.q }}{% include icon.html name="plus" %}</summary>
-        <div class="faq__answer">{{ item.a | markdownify }}</div>
+      <details class="faq-item">
+        <summary>{{ item.q }}</summary>
+        <div class="faq-item__body">{{ item.a | markdownify }}</div>
       </details>
       {%- endfor %}
     </div>
-    <p class="footnote footnote--center" data-reveal>{{ t.faq.more }} <a href="mailto:{{ site.email }}">{{ site.email }}</a> · <a href="{{ '/support/' | relative_url }}"{% if page.i18n != "en" %} hreflang="en"{% endif %}>{{ t.nav.support }}{% include icon.html name="arrow" %}</a></p>
+
+    <p class="faq__foot">
+      {{ t.faq.support_prompt }}
+      <a href="{{ '/support/' | relative_url }}"{% if page.i18n != "en" %} hreflang="en"{% endif %}>{{ t.faq.support_link }}</a>
+      &middot;
+      {{ t.faq.email_link_prefix }}
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    </p>
   </div>
 </section>
 
-<section class="section cta" id="download">
+<section class="band download-band" id="download">
   <div class="container">
-    <div class="cta__card" data-reveal>
-      <div class="cta__glow" aria-hidden="true"></div>
-      <img class="cta__icon" src="{{ '/assets/img/app-icon.webp' | relative_url }}" alt="" width="96" height="96" loading="lazy" decoding="async">
-      <h2>{{ t.cta.title }}</h2>
-      <div class="cta__downloads">
-        {% include download-qr.html store="google_play" %}
-        {% include store-badge.html %}
-        {% include download-qr.html store="app_store" %}
+    <div class="download-stage reveal">
+      <img
+        class="download-stage__icon"
+        src="{{ '/assets/img/app-icon.webp' | relative_url }}"
+        alt=""
+        width="72"
+        height="72"
+        loading="lazy"
+        decoding="async"
+      >
+      <h2>{{ t.download.h2 }}</h2>
+      <p class="download-stage__sub">{{ t.download.sub }}</p>
+
+      <div class="download-stage__actions">
+        <div class="download-stage__badges">
+          {% include store-badge.html lazy=true %}
+        </div>
+        {% include download-qr.html %}
       </div>
-      <p class="cta__meta">{{ t.cta.meta }}</p>
     </div>
   </div>
 </section>
