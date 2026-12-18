@@ -232,7 +232,7 @@ pricing:
   note: "Local prices and eligible offers are shown in the App Store or Google Play before you confirm. Purchases do not transfer between iOS and Android."
   privacy:
     title: "Local Wi-Fi control, zero accounts"
-    body: "Remote commands travel directly over your home Wi-Fi, and pairing keys stay in your iOS Keychain or Android Keystore. Optional Firebase and Sentry diagnostics can be turned off in Settings > Privacy > Share Usage Data (off by default on Android, on by default on iOS). App Store builds include purchase verification and attribution gated by Apple's tracking prompt, and Google Cast reports its own diagnostics."
+    body: "Remote commands travel directly over your home Wi-Fi, and pairing keys stay in your iOS Keychain or Android Keystore. Optional Firebase and Sentry diagnostics can be turned off in Settings > Privacy > Share Usage Data (on by default). App Store builds include purchase verification and attribution gated by Apple's tracking prompt, and Google Cast reports its own diagnostics."
     link_label: "Read the full Privacy Policy"
 
 faq:

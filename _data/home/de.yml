@@ -232,7 +232,7 @@ pricing:
   note: "Lokale Preise und eventuelle Angebote werden vor dem Kauf im App Store oder bei Google Play angezeigt. Käufe sind nicht zwischen iOS und Android übertragbar."
   privacy:
     title: "Lokale WLAN-Steuerung, ohne Konto"
-    body: "Steuerbefehle bleiben direkt in deinem Heim-WLAN, und Kopplungsdaten liegen im iOS-Schlüsselbund oder Android Keystore. Optionale Firebase- und Sentry-Diagnosen lassen sich unter Einstellungen > Datenschutz > Nutzungsdaten teilen abschalten (unter Android standardmäßig aus, unter iOS an). Die App-Store-Version enthält Kaufverwaltung und eine über Apples Tracking-Abfrage (ATT) gesteuerte Zuordnung; Google Cast erhebt eigene Diagnosedaten."
+    body: "Steuerbefehle bleiben direkt in deinem Heim-WLAN, und Kopplungsdaten liegen im iOS-Schlüsselbund oder Android Keystore. Optionale Firebase- und Sentry-Diagnosen lassen sich unter Einstellungen > Datenschutz > Nutzungsdaten teilen abschalten (standardmäßig an). Die App-Store-Version enthält Kaufverwaltung und eine über Apples Tracking-Abfrage (ATT) gesteuerte Zuordnung; Google Cast erhebt eigene Diagnosedaten."
     link_label: "Vollständige Datenschutzerklärung lesen"
 
 faq:

@@ -232,7 +232,7 @@ pricing:
   note: "各地域の価格や対象オファーは購入確定前にApp StoreまたはGoogle Playに表示されます。iOSとAndroidの購入は引き継がれません。"
   privacy:
     title: "自宅Wi-Fiで完結、アカウント不要"
-    body: "リモコン操作は自宅Wi-Fi経由で直接テレビに届き、ペアリング情報はiOSキーチェーンまたはAndroid Keystoreに保存されます。FirebaseとSentryの診断データは「設定 > プライバシー > 使用状況データを共有」でオフにできます（Androidは初期設定オフ、iOSはオン）。App Store版には購入確認とトラッキング許可（ATT）に基づく効果測定が含まれ、Google CastはGoogle独自の診断データを使用します。"
+    body: "リモコン操作は自宅Wi-Fi経由で直接テレビに届き、ペアリング情報はiOSキーチェーンまたはAndroid Keystoreに保存されます。FirebaseとSentryの診断データは「設定 > プライバシー > 使用状況データを共有」でオフにできます（初期設定はオン）。App Store版には購入確認とトラッキング許可（ATT）に基づく効果測定が含まれ、Google CastはGoogle独自の診断データを使用します。"
     link_label: "プライバシーポリシーを読む"
 
 faq:

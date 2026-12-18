@@ -110,7 +110,7 @@ Request refunds through the store that handled payment: [reportaproblem.apple.co
 
 ## Privacy and terms
 
-TameTV has no accounts and shows no in-app ads. Remote commands travel directly over your local Wi-Fi, except during FaceTime help on iOS. Firebase Analytics, Crashlytics, and Sentry troubleshooting logs are controlled by **Settings > Privacy > Share Usage Data** (on by default on iOS, off by default on Android). App Store builds also include purchase management and attribution gated by Apple's tracking prompt (Adjust and Facebook SDK). Google Cast and Android ML Kit collect their own SDK diagnostics. Read our [Privacy Policy]({{ '/privacy/' | relative_url }}) and [Terms of Use]({{ '/terms/' | relative_url }}).
+TameTV has no accounts and shows no in-app ads. Remote commands travel directly over your local Wi-Fi, except during FaceTime help on iOS. Firebase Analytics, Crashlytics, and Sentry troubleshooting logs are controlled by **Settings > Privacy > Share Usage Data** (on by default). App Store builds also include purchase management and attribution gated by Apple's tracking prompt (Adjust and Facebook SDK). Google Cast and Android ML Kit collect their own SDK diagnostics. Read our [Privacy Policy]({{ '/privacy/' | relative_url }}) and [Terms of Use]({{ '/terms/' | relative_url }}).
 
 ---
 

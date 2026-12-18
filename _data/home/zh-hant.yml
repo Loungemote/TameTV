@@ -232,7 +232,7 @@ pricing:
   note: "當地價格與適用優惠會在確認購買前顯示於 App Store 或 Google Play。iOS 與 Android 購買紀錄不跨平台轉移。"
   privacy:
     title: "區域 Wi-Fi 直連，不需帳號"
-    body: "遙控指令直接透過家中 Wi-Fi 傳送，配對金鑰安全儲存在 iOS 鑰匙圈或 Android Keystore。選用的 Firebase 與 Sentry 診斷可在「設定 > 隱私權 > 分享使用資料」中關閉（Android 預設關閉，iOS 預設開啟）。App Store 版本包含購買驗證及受 Apple 追蹤詢問控制的歸因統計，Google Cast 則會回報其自身的診斷資料。"
+    body: "遙控指令直接透過家中 Wi-Fi 傳送，配對金鑰安全儲存在 iOS 鑰匙圈或 Android Keystore。選用的 Firebase 與 Sentry 診斷可在「設定 > 隱私權 > 分享使用資料」中關閉（預設開啟）。App Store 版本包含購買驗證及受 Apple 追蹤詢問控制的歸因統計，Google Cast 則會回報其自身的診斷資料。"
     link_label: "閱讀完整隱私權政策"
 
 faq:

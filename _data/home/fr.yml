@@ -232,7 +232,7 @@ pricing:
   note: "Les tarifs locaux et offres éligibles s'affichent dans l'App Store ou Google Play avant confirmation. Les achats ne se transfèrent pas entre iOS et Android."
   privacy:
     title: "Contrôle en Wi-Fi local, zéro compte"
-    body: "Les commandes circulent directement sur votre Wi-Fi domestique et les clés de jumelage restent dans le trousseau iOS ou le Keystore Android. Les diagnostics optionnels Firebase et Sentry peuvent être désactivés dans Réglages > Confidentialité > Partager les données d'utilisation (désactivés par défaut sur Android, activés par défaut sur iOS). Les versions App Store incluent la vérification des achats et une attribution soumise à l'autorisation de suivi Apple, et Google Cast collecte ses propres diagnostics."
+    body: "Les commandes circulent directement sur votre Wi-Fi domestique et les clés de jumelage restent dans le trousseau iOS ou le Keystore Android. Les diagnostics optionnels Firebase et Sentry peuvent être désactivés dans Réglages > Confidentialité > Partager les données d'utilisation (activés par défaut). Les versions App Store incluent la vérification des achats et une attribution soumise à l'autorisation de suivi Apple, et Google Cast collecte ses propres diagnostics."
     link_label: "Lire la Politique de confidentialité complète"
 
 faq:

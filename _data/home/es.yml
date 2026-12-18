@@ -232,7 +232,7 @@ pricing:
   note: "Los precios locales y ofertas disponibles se muestran en el App Store o Google Play antes de confirmar. Las compras no se transfieren entre iOS y Android."
   privacy:
     title: "Control por Wi-Fi local, cero cuentas"
-    body: "Los comandos viajan directamente por tu Wi-Fi de casa y las claves de emparejamiento se guardan en el Llavero de iOS o Android Keystore. Los diagnósticos opcionales de Firebase y Sentry pueden desactivarse en Ajustes > Privacidad > Compartir datos de uso (desactivados por defecto en Android, activados por defecto en iOS). Las versiones del App Store incluyen verificación de compras y atribución controlada por el aviso de rastreo de Apple, y Google Cast envía sus propios diagnósticos."
+    body: "Los comandos viajan directamente por tu Wi-Fi de casa y las claves de emparejamiento se guardan en el Llavero de iOS o Android Keystore. Los diagnósticos opcionales de Firebase y Sentry pueden desactivarse en Ajustes > Privacidad > Compartir datos de uso (activados por defecto). Las versiones del App Store incluyen verificación de compras y atribución controlada por el aviso de rastreo de Apple, y Google Cast envía sus propios diagnósticos."
     link_label: "Leer la Política de privacidad completa"
 
 faq:

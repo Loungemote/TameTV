@@ -232,7 +232,7 @@ pricing:
   note: "Harga lokal dan penawaran yang berlaku ditampilkan di App Store atau Google Play sebelum Anda mengonfirmasi. Pembelian tidak dapat dipindahkan antara iOS dan Android."
   privacy:
     title: "Kontrol Wi-Fi lokal, tanpa akun"
-    body: "Perintah remote dikirim langsung melalui Wi-Fi rumah Anda, dan kunci pemasangan disimpan di Rantai Kunci iOS atau Android Keystore. Diagnostik Firebase dan Sentry bersifat opsional dan dapat dimatikan di Pengaturan > Privasi > Bagikan Data Penggunaan (nonaktif secara default di Android, aktif secara default di iOS). Versi App Store menyertakan verifikasi pembelian dan atribusi yang mengikuti izin pelacakan Apple, sementara Google Cast melaporkan diagnostiknya sendiri."
+    body: "Perintah remote dikirim langsung melalui Wi-Fi rumah Anda, dan kunci pemasangan disimpan di Rantai Kunci iOS atau Android Keystore. Diagnostik Firebase dan Sentry bersifat opsional dan dapat dimatikan di Pengaturan > Privasi > Bagikan Data Penggunaan (aktif secara default). Versi App Store menyertakan verifikasi pembelian dan atribusi yang mengikuti izin pelacakan Apple, sementara Google Cast melaporkan diagnostiknya sendiri."
     link_label: "Baca Kebijakan Privasi lengkap"
 
 faq:

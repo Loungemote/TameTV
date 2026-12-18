@@ -17,7 +17,7 @@ description: How TameTV handles local TV control, camera and microphone features
 - Remote commands go directly from your phone to the selected TV on your local network. We do not relay them through our servers. When family helps you over FaceTime on iPhone or iPad, their key presses reach your phone through Apple's SharePlay.
 - TameTV can use the camera to read your TV's screen and the microphone for voice features or Quiet Ads. TameTV does not save camera images or audio, and does not send them to us.
 - In Apps, show search queries go to Wikidata. In Reminders, show schedule lookups go to TVmaze.
-- **Share Usage Data** controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. On iPhone and iPad it is on by default and can be turned off in the app; on Android it is off by default and starts only if you turn it on. Firebase Remote Config also fetches non-personal app configuration (such as update notices and daily free key allowance) on iOS and Android.
+- **Share Usage Data** controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. It is on by default, and you can turn it off in the app at any time. On Android versions before 1.6.2 it was off by default. Firebase Remote Config also fetches non-personal app configuration (such as update notices and daily free key allowance) on iOS and Android.
 - iOS App Store builds include a purchase management SDK (BearKit) to load plans and verify purchases, plus Adjust and the Facebook SDK for install and purchase attribution. Advertising identifier (IDFA) collection is gated by Apple's App Tracking Transparency (ATT) prompt; if you decline, TameTV keeps working normally without IDFA.
 - Android Google Play Release builds include a purchase management SDK (`rc1-max-base`) to create checkout orders and verify Play receipts, plus Adjust and the Facebook SDK for install and purchase attribution. Release builds retain Google's Advertising ID permission (`AD_ID`), and you can reset or delete your Advertising ID in Android **Settings > Privacy > Ads**.
 - When iCloud sync is enabled for TameTV Pro on Apple devices, Apple's iCloud Keychain syncs saved TVs and pairing records across your devices.
@@ -82,7 +82,7 @@ Google Cast can send anonymous discovery, session, mobile-device, and app inform
 
 ### Usage data, crash reports, troubleshooting logs, and remote configuration {#android-usage-data-and-crash-reports}
 
-On Android, **Settings > Privacy > Share Usage Data** is off by default. Until you turn it on, the app does not start Firebase Analytics, Firebase Crashlytics, or Sentry troubleshooting logs, and Firebase manifest flags keep automatic screen reporting, `AD_ID` collection by Firebase Analytics, and Google ad personalization signals disabled. One switch controls all three.
+On Android, **Settings > Privacy > Share Usage Data** is on by default starting with version 1.6.2, and you can turn it off at any time. Earlier versions had it off by default; if your app has already saved this setting, updating keeps it. One switch controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. Automatic screen reporting, `AD_ID` collection by Firebase Analytics, and Google ad personalization signals stay disabled either way.
 
 When it is on, the Android app sends:
 
