@@ -1,7 +1,7 @@
-# Shared and platform-specific features for MobileApplication structured data (iOS 1.6.3 / Android 1.6.1).
+# Shared and platform-specific features for MobileApplication structured data (iOS 1.6.3 / Android 1.6.2).
 ios_version: "1.6.3"
 ios_os: "iOS 17.0+, iPadOS 17.0+"
-android_version: "1.6.1"
+android_version: "1.6.2"
 android_os: "Android 8.0+"
 features:
 - Wi-Fi TV remote for Roku, Samsung, LG, Android TV, Google TV, Amazon Fire TV, Vizio, Sony, Panasonic, Xiaomi, Hisense, Philips, Vestel, and Apple TV

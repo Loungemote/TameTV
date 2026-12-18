@@ -9,7 +9,7 @@ lang: en
 # Every contact link uses this address. It must match `supportEmail` in the app's Links.swift.
 email: tametvapp@outlook.com
 # Shown on the Privacy Policy and the Terms of Use. Change it whenever one of them changes.
-effective_date: December 16, 2026
+effective_date: December 18, 2026
 
 # Store availability is independent for each platform. Only set a URL when that app is live.
 google_play_url: "https://play.google.com/store/apps/details?id=com.pesafy.loungemote"

@@ -4,7 +4,7 @@ title: Privacy Policy
 seo_title: "Privacy Policy: Local Wi-Fi TV Remote App · TameTV"
 permalink: /privacy/
 dated: true
-last_modified_at: 2026-12-16
+last_modified_at: 2026-12-18
 lead: TameTV is a Wi-Fi TV remote for iPhone, iPad, and Android. This policy explains what data each version uses and the controls you have.
 description: How TameTV handles local TV control, camera and microphone features, show search, iCloud Keychain, casting, purchases, diagnostics, and attribution.
 ---
@@ -17,8 +17,9 @@ description: How TameTV handles local TV control, camera and microphone features
 - Remote commands go directly from your phone to the selected TV on your local network. We do not relay them through our servers. When family helps you over FaceTime on iPhone or iPad, their key presses reach your phone through Apple's SharePlay.
 - TameTV can use the camera to read your TV's screen and the microphone for voice features or Quiet Ads. TameTV does not save camera images or audio, and does not send them to us.
 - In Apps, show search queries go to Wikidata. In Reminders, show schedule lookups go to TVmaze.
-- **Share Usage Data** controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. On iPhone and iPad it is on by default and can be turned off in the app; on Android it is off by default and starts only if you turn it on.
-- App Store builds include a purchase management SDK (BearKit) to load plans and verify purchases, plus Adjust and Facebook SDK for install and purchase attribution. Advertising identifier (IDFA) collection is gated by Apple's App Tracking Transparency (ATT) prompt; if you decline, TameTV keeps working normally without IDFA.
+- **Share Usage Data** controls Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs. On iPhone and iPad it is on by default and can be turned off in the app; on Android it is off by default and starts only if you turn it on. Firebase Remote Config also fetches non-personal app configuration (such as update notices and daily free key allowance) on iOS and Android.
+- iOS App Store builds include a purchase management SDK (BearKit) to load plans and verify purchases, plus Adjust and the Facebook SDK for install and purchase attribution. Advertising identifier (IDFA) collection is gated by Apple's App Tracking Transparency (ATT) prompt; if you decline, TameTV keeps working normally without IDFA.
+- Android Google Play Release builds include a purchase management SDK (`rc1-max-base`) to create checkout orders and verify Play receipts, plus Adjust and the Facebook SDK for install and purchase attribution. Release builds retain Google's Advertising ID permission (`AD_ID`), and you can reset or delete your Advertising ID in Android **Settings > Privacy > Ads**.
 - When iCloud sync is enabled for TameTV Pro on Apple devices, Apple's iCloud Keychain syncs saved TVs and pairing records across your devices.
 - Google Cast, and on Android Google's ML Kit text recognition, collect their own SDK diagnostics that Share Usage Data does not control.
 - Apple processes iOS payments. Google Play processes Android payments.
@@ -58,13 +59,20 @@ When you search for a film or series in **Apps**, TameTV sends the search words 
 
 ## Android privacy
 
-### Local data and TV control
+### Local data, background services, and TV control
 
-The Android app stores saved TV names, local network addresses, settings, and playlists on your device. Pairing records use AES-GCM with a non-exportable key in Android Keystore; for an Apple TV they include the keys exchanged when pairing. Android TV client keys also stay in Android Keystore. The app excludes these records from Android backups.
+The Android app is `com.pesafy.loungemote` (with companion TV app `com.pesafy.loungemote.tv`), distributed through the Google Play account of Saleslify Technologies. It stores saved TV names, local network addresses, models, settings, recent cast links, and playlists on your device. Pairing records use AES-GCM with a non-exportable key in Android Keystore; for an Apple TV they include the keys exchanged when pairing, and Android TV client keys stay in Android Keystore. Device-scoped pairing credentials, commercial SDK install identity/invite state, and commerce journal state are excluded from Android cloud backups and device transfers (`allowBackup` is off and data-extraction rules exclude them).
 
 Remove a TV in the app to delete its saved pairing records. Clear recent links and playlists in the app to remove those entries. Android's app-data controls remove all local app records.
 
-Remote keys and typed text go directly to the selected TV over your local Wi-Fi (or over Bluetooth HID if you use Bluetooth Backup on Android 9.0+). For local media casting, the receiver loads the chosen file from a temporary HTTP server on your Android device while TameTV stays in the foreground. Some TV protocols and local media routes use unencrypted local network transport.
+Remote keys and typed text go directly to the selected TV over your local Wi-Fi (or over local Bluetooth HID if you use **Bluetooth Backup** on Android 9.0+; TameTV does not scan for nearby Bluetooth devices). When you use **Reminders**, matching followed sports teams against device Calendar entries (`READ_CALENDAR`) runs strictly on your phone without uploading calendar events.
+
+Two foreground playback services (`mediaPlayback`) run only while active:
+
+- **Local media casting (`CastService`):** When you cast photos, videos, or audio from your Android device, the receiver loads the chosen file from a temporary token-protected local HTTP server on your Wi-Fi IP while TameTV keeps playback running in the background or when the screen is off.
+- **Listen on Phone (`TVSoundService`):** On compatible Roku TVs, TameTV receives the TV's local Wi-Fi RTP audio stream on UDP port 6970 and plays it to your phone or headphones in the background or with the screen off until stopped.
+
+Some local TV protocols, local media routes, and user-entered `http://` media links use unencrypted transport on your home network or playback target, whereas off-device analytics, remote configuration, show lookup, and purchase/attribution SDK endpoints use HTTPS/TLS.
 
 If you save a Tune-up share card, the app saves that single image to your photos.
 
@@ -72,27 +80,33 @@ If you save a Tune-up share card, the app saves that single image to your photos
 
 Google Cast can send anonymous discovery, session, mobile-device, and app information to Google for SDK analytics and performance improvement. Google states that these logs use encrypted transport and that apps and users cannot disable or delete this SDK data. The Share Usage Data switch does not control it. See [Google's Cast SDK disclosure](https://developers.google.com/cast/docs/android_sender/data_disclosure) and [Google's privacy policy](https://policies.google.com/privacy).
 
-### Usage data, crash reports, and troubleshooting logs {#android-usage-data-and-crash-reports}
+### Usage data, crash reports, troubleshooting logs, and remote configuration {#android-usage-data-and-crash-reports}
 
-On Android, **Settings > Privacy > Share Usage Data** is off by default. Until you turn it on, the app does not start Firebase Analytics, Firebase Crashlytics, or Sentry troubleshooting logs. One switch controls all three.
+On Android, **Settings > Privacy > Share Usage Data** is off by default. Until you turn it on, the app does not start Firebase Analytics, Firebase Crashlytics, or Sentry troubleshooting logs, and Firebase manifest flags keep automatic screen reporting, `AD_ID` collection by Firebase Analytics, and Google ad personalization signals disabled. One switch controls all three.
 
 When it is on, the Android app sends:
 
 - usage events to Firebase Analytics, such as which screen opens, whether a TV connection succeeds or fails, session press totals (not specific keys), whether a cast starts, and Tune-up or cleanup check outcomes,
 - the TV platform (such as Google TV or Fire TV) and brand selected in setup guides,
 - crash reports to Firebase Crashlytics: crash stack traces, app and Android versions, device model, and recent app events before the crash,
-- troubleshooting logs to Sentry: app actions, TV platform, button categories, timings, and error categories grouped under a random diagnostic session ID,
+- structured troubleshooting logs to Sentry (with Sentry crash reporting disabled on Android): app actions, TV platform, button categories, timings, error categories, Listen on Phone audio quality telemetry (`tv_sound_quality`), and deduplicated purchase/entitlement funnel states grouped under a random diagnostic session ID,
 - SDK metadata added by Firebase: a random installation identifier, device model, Android version, and coarse country or region derived from IP address.
 
 Android analytics and Sentry reports exclude TV names or model numbers, IP or MAC addresses, Wi-Fi network names, serial numbers, typed or spoken text, TV messages, launched TV app names, camera images or OCR text, cast file names or links, pairing codes or keys, Google Account details, email addresses, and purchase tokens.
 
-The Android app does not use the advertising ID and turns off Google's advertising features. Google retains event-level data for up to 14 months and crash reports for 90 days. Turning off **Share Usage Data** stops further reporting. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
+**Firebase Remote Config** starts automatically in Android Release builds over HTTPS using a Firebase Installations ID solely to fetch non-personal app configuration (daily free allowance, retention offer availability, and app update policy).
 
-### Google Play purchases and support
+Firebase Analytics keeps Google's advertising features and `AD_ID` collection turned off; Google retains event-level data for up to 14 months and crash reports for 90 days. Turning off **Share Usage Data** stops further Analytics, Crashlytics, and Sentry reporting and deletes unsent Crashlytics reports. Commercial purchase and attribution SDKs included in Google Play Release builds are described below. See [Google's privacy policy](https://policies.google.com/privacy) and [how Google uses data from apps that use its services](https://policies.google.com/technologies/partner-sites).
 
-Google Play processes Android payments. The app receives product, purchase-state, purchase-token, and signature information to verify purchases and restore Pro access. We do not receive your payment-card details.
+### Google Play purchases, install attribution, and support
 
-The support address is [{{ site.email }}](mailto:{{ site.email }}). You can review a support message before sending it. The app can attach a diagnostics file with private TV identifiers removed. We use support email only to reply, and you can ask us to delete it.
+Google Play processes Android payments. The app verifies purchase signatures locally, acknowledges completed purchases, and restores Pro access using your Google Play purchase history. We never receive your payment-card details. Active Weekly and Yearly subscribers can also upgrade plans inside the app (**Settings > TameTV Pro > Upgrade Plan** — Weekly to Yearly via Google Play prorated billing, or Weekly/Yearly to one-time Lifetime). Upgrading to Lifetime does not automatically cancel an existing subscription; cancel it in Google Play (**Manage Subscription**).
+
+In Google Play Release builds (physically excluded from non-production test and TV builds), TameTV includes a commercial purchase and attribution SDK (`rc1-max-base`) alongside transitive **Adjust** and **Meta/Facebook Android SDK** (`AdvertiserIDCollectionEnabled=false`, `AutoLogAppEventsEnabled=true`). Independently of **Share Usage Data**, this SDK coordinates Play checkout order creation, receipt verification, vendor install invite code binding, and paywall/purchase funnel events (`paywall_viewed`, `paywall_sub_click`, `paywall_dismissed`, `sub_purchased_c`), while Adjust and the Meta SDK perform install/campaign attribution and automatic app/purchase event logging. Release builds retain the Android Advertising ID permission (`com.google.android.gms.permission.AD_ID`) for attribution, analytics, and fraud prevention; TameTV displays no in-app ads and removes AdMob metadata. You can reset or delete Google's Advertising ID at any time in Android **Settings > Privacy > Ads**.
+
+Google Play In-App Updates and In-App Review communicate with Google Play (`com.android.vending`) when installed from Play to check for updates or show the review prompt.
+
+The support address is [{{ site.email }}](mailto:{{ site.email }}). You can review a support message before sending it. The app can attach a diagnostics file with private TV identifiers removed. We use support email only to reply, and you can ask us to delete it. Anonymous SDK records from Google Cast, ML Kit, or third-party attribution SDKs cannot be deleted per user.
 
 ## iPhone and iPad privacy
 
@@ -191,10 +205,10 @@ This website uses no cookies, no analytics, and no advertising, and loads no thi
 TameTV has no app accounts. You can:
 
 - turn off **Settings > Privacy > Share Usage Data** in the app to stop Firebase Analytics, Firebase Crashlytics, and Sentry troubleshooting logs,
-- decline or revoke tracking permission in iOS **Settings > Privacy & Security > Tracking** to block IDFA collection,
+- decline or revoke tracking permission in iOS **Settings > Privacy & Security > Tracking** to block IDFA collection, or reset or delete your Google Advertising ID in Android **Settings > Privacy > Ads**,
 - turn off **Use on iPad and Mac** (or **Use on iPhone and Mac**) in TameTV settings to stop iCloud Keychain sync,
 - forget a TV in the app to delete its saved pairing data, or clear recent links and playlists,
-- revoke Local Network, Camera, Microphone, Speech Recognition, HomeKit, or Calendar permissions in your device's system settings,
+- revoke Local Network, Camera, Microphone, Speech Recognition, HomeKit, Calendar, or Bluetooth permissions in your device's system settings,
 - delete the app to remove its local data.
 
 If you have emailed us, you can ask for a copy of your messages or ask us to delete them. Depending on where you live (including the EEA, UK, and California), you may have additional rights under local privacy law. Email us to make a request.

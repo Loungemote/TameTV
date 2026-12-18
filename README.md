@@ -2,7 +2,7 @@
 
 The official website for TameTV: the product home page in 11 languages (`en`, `zh-Hans`, `zh-Hant`, `ja`, `ko`, `de`, `fr`, `es`, `pt-BR`, `ru`, and `id`), 13 TV platform setup guides, and public support and legal pages. It is a static Jekyll site with no theme, no JavaScript framework, no build step, and no third-party requests, built directly by GitHub Pages (`github-pages` gem: Jekyll 3.10, kramdown, jekyll-sitemap) from `main`.
 
-Aligned with **TameTV iOS 1.6.3** (iOS 17.0+ / iPadOS 17.0+) and **TameTV Android 1.6.1** (Android 8.0+).
+Aligned with **TameTV iOS 1.6.3** (iOS 17.0+ / iPadOS 17.0+) and **TameTV Android 1.6.2** (Android 8.0+).
 
 | Page | URL | Purpose |
 |---|---|---|
